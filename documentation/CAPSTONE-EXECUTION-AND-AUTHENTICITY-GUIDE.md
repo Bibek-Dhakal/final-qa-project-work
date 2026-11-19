@@ -81,16 +81,17 @@ git remote -v
 1. **Repos to create:**
     - **On your GitHub account (Private):** `final-qa-project-work` (Visibility: **Private**)
     - **On your cousin's GitHub account (Public):** `final-qa-project` (Visibility: **Public**, **0 collaborators**)
-2. **Have your cousin generate a Fine-Grained PAT on their GitHub account. If even your own repo pushing asks for PAT
-   then to follow same procedure to get PAT for your repo too:**
-    - GitHub -> **Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> Generate new
-      token**.
-    - **Resource owner:** Cousin's personal GitHub account.
-    - **Repository access:** **Only select repositories** -> select `final-qa-project`.
-    - **Repository permissions:**
-        - **Contents:** **Read and write** *(required for `git push`)*
-        - **Metadata:** **Read-only** *(auto-selected)*
-3. **Isolate credentials per repo URL** (prevents `403` clashes between your account and your cousin's PAT):
+2. **Generate Fine-Grained PATs (GitHub requires a PAT instead of account passwords for all HTTPS pushes):**
+    - **On your account:** Generate a PAT with read/write **Contents** access to `final-qa-project-work` (for pushing
+      `main` to `origin`).
+    - **On your cousin's account:** Have your cousin go to GitHub -> **Settings -> Developer settings -> Personal access
+      tokens -> Fine-grained tokens -> Generate new token**:
+        - **Resource owner:** Cousin's personal GitHub account.
+        - **Repository access:** **Only select repositories** -> select `final-qa-project`.
+        - **Repository permissions:**
+            - **Contents:** **Read and write** *(required for `git push`)*
+            - **Metadata:** **Read-only** *(auto-selected)*
+3. **Isolate credentials per repo URL** (keeps your PAT and your cousin's PAT stored separately without `403` clashes):
    ```bash
    git checkout -B main
    git config credential.useHttpPath true
@@ -98,9 +99,9 @@ git remote -v
    git remote add public https://<cousin-username>@github.com/<cousin-username>/final-qa-project.git
    git remote -v
    ```
-    - When pushing `main` to `origin`: sign in as `<your-username>`.
-    - When pushing `public` to `public`: when Git asks for password for `<cousin-username>`, **paste the Fine-Grained
-      PAT** (`github_pat_...`).
+    - When pushing `main` to `origin`: enter `<your-username>` and **your** PAT.
+    - When pushing `public` to `public`: enter `<cousin-username>` and **your cousin's** Fine-Grained PAT
+      (`github_pat_...`).
 4. **CRITICAL RULE FOR CASE 2 — Hide Your GitHub Identity on `public`:**
     - HTTPS PATs only authorize the push; GitHub shows whoever is in local `user.name` and `user.email` as the commit
       author & Contributor!
@@ -115,30 +116,47 @@ git remote -v
 
 ---
 
-### Step 3: Back Up `main` to `origin` & Create the Clean `public` Branch
+### Step 3: Back Up `main` to `origin` & Initialize the Clean `public` Branch
 
 1. **Commit your current workbench on `main` and push to `origin` (`final-qa-project-work`):**
    ```bash
    git checkout main
    git add -A
-   git commit -m "chore(workbench): baseline with scripts and guides"
+   git commit -m "chore(workbench): initialize QA capstone workbench with docs, scripts, and automation"
    git push -u origin main
    ```
-2. **Create the clean, history-less orphan `public` branch:**
+2. **Create the clean, history-less `public` branch AND make Commit 1 right away:**
+   > **Why `git rm -rf -- . ':!.gitignore' ':!.env.example'` + immediate Commit 1?**
+   > - `git reset` would leave every file from `main` on disk as an untracked file, blocking `git checkout main`.
+   > - Excluding `.gitignore` and `.env.example` ensures **`.gitignore` is never deleted even for a second** (so `.env`,
+       `node_modules`, and `PATCH.md` stay ignored the entire time) and leaves both files staged for Commit 1.
+   > - Making Commit 1 right away saves `public` as a real branch so switching back to `main` works cleanly.
+
    ```bash
    # Only needed if an old local 'public' branch already exists
    git branch -D public 2>/dev/null || true
 
-   # Creates an orphan 'public' branch with zero commit history (keeps .env safe on disk)
+   # Creates an orphan 'public' branch with zero commit history
    git checkout --orphan public
 
-   # CRITICAL: Unstages everything WITHOUT deleting files on disk!
-   # Never run `git reset --hard`, and never commit before running `git reset`.
-   git reset
+   # Removes all other tracked files from index & disk, keeping .gitignore & .env.example staged
+   # (ignored files like .env and node_modules are never touched)
+   git rm -rf -- . ':!.gitignore' ':!.env.example'
 
-   # Return to your workbench branch
+   # Verify only .gitignore and .env.example are staged
+   git status
+
+   # Commit 1 (Phase 0) right away so 'public' exists as a real branch:
+   # Case 1:
+   git commit -m "chore(repo): initialize gitignore and environment template"
+   # Case 2 (use this instead of the line above):
+   # git -c user.name="<Cousin Name>" -c user.email="<cousin-github-email>" commit -m "chore(repo): initialize gitignore and environment template"
+
+   # Return cleanly to your workbench branch (all files restore automatically)
    git checkout main
    ```
+   *(You don't need your cousin's PAT yet—all commits on `public` stay local until you run
+   `git push -u public public:main` in Part E!)*
 
 ### Golden Rule for Every Phase Below
 
@@ -159,20 +177,20 @@ the public repository!)*
 
 ### Commit 1 — Phase 0: Repository Baseline (`.gitignore` & `.env.example`)
 
+*(Already completed in **Part B Step 3**! Only run this if you later edit `.gitignore` or `.env.example` on `main`.)*
+
 - **On `main` (verify & push to `origin`):**
-    - Confirm `.gitignore` ignores `.env`, `node_modules`, `playwright-report`, and `PATCH.md`.
-    - Confirm `.env.example` contains placeholders only (zero real keys).
   ```bash
   git checkout main
   git add .gitignore .env.example
-  git commit -m "chore(repo): verify gitignore and environment template" || true
+  git commit -m "chore(repo): update gitignore and environment template" || true
   git push origin main
   ```
 - **On `public` (pull clean deliverables & commit):**
   ```bash
   git checkout public
   git checkout main -- .gitignore .env.example
-  git commit -m "chore(repo): initialize gitignore and environment template"
+  git commit -m "chore(repo): update gitignore and environment template"
   git checkout main
   ```
 
