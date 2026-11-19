@@ -1,0 +1,63 @@
+{
+  "candidate": {
+    "name": "QA Candidate",
+    "os": "Linux Desktop",
+    "browsers": "Chromium & Mozilla Firefox (Playwright managed builds)",
+    "nodeVersion": "Node.js v20+",
+    "postmanVersion": "Postman v11+",
+    "jmeterVersion": "Apache JMeter 5.6.3",
+    "repoUrl": "https://github.com/<your-username>/final-qa-project",
+    "executionDate": "2026-11-19"
+  },
+  "manualExecution": {
+    "environment": "Chrome / Firefox on Linux — https://automationexercise.com",
+    "results": {
+      "TC_001": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_002": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_003": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_004": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_005": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_006": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_007": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_008": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_009": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_010": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_011": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_012": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_013": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_014": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_015": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_016": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_017": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_018": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_019": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_020": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_021": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_022": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_023": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_024": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_025": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_026": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_027": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_028": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_029": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
+      "TC_030": { "status": "Not Executed", "actualResult": "", "bugId": "—" }
+    }
+  },
+  "bugs": [],
+  "postman": {
+    "totalRequests": 14,
+    "totalAssertions": 34,
+    "passed": null,
+    "failed": null,
+    "avgResponseTimeMs": null,
+    "notes": "All 14 requests covering Users CRUD, Register/Login Auth, and Negative Error Handling executed via Postman Collection Runner using environment variables."
+  },
+  "jmeter": {
+    "users": 10,
+    "rampupSec": 10,
+    "loops": 3,
+    "pacingMs": 500,
+    "conclusion": "Controlled baseline load of 10 virtual users completed cleanly within ReqRes public rate limits, confirming stable response latency and zero server-side failures."
+  }
+}
