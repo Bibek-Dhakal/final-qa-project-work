@@ -1,0 +1,14 @@
+{
+  "validSearch": {
+    "keyword": "Blue Top",
+    "expectedProduct": "Blue Top",
+    "expectedPrice": "Rs. 500"
+  },
+  "categorySearch": {
+    "keyword": "Tshirt",
+    "minExpectedCount": 2
+  },
+  "invalidSearch": {
+    "keyword": "NonExistentProductXYZ999"
+  }
+}

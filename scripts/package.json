@@ -1,0 +1,14 @@
+{
+  "name": "qa-capstone-doc-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:docs": "node generate-docs.mjs"
+  },
+  "dependencies": {
+    "docx": "^9.15.4",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.20.2"
+  }
+}
