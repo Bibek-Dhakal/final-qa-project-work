@@ -23,7 +23,7 @@ pulled onto `public`.**
 | **Phase 6** | Playwright TS POM + UI + API + Hybrid + Separate HTML Reports    | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                  |
 | **Phase 7** | Root `README.md`, Security Audit, Submission Form                | **100% Ready**                                                     | Fill Name/URL/Date in Submission Form, run `git grep` secret check & clean-clone verify          |
 | **Phase 8** | Live Demo Commands + 9 Defense Answers                           | **100% Ready**                                                     | Clone public `main` to a clean demo folder and practice live defense                             |
-
+docs: enhance PAT generation instructions and clarify repository setup steps
 ---
 
 ## PART B: ONE-TIME DUAL-BRANCH SETUP (CHOOSE CASE 1 OR CASE 2)
