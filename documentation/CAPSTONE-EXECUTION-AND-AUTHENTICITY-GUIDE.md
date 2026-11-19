@@ -148,7 +148,7 @@ git remote -v
       Author and Committer inline with `-c`:
 
 ```bash
-git -c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "<message>"
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "<message>"
 ```
 
 - Also verify all documents (`scripts/report-data.json` `candidate.name`, `Phase-7-Submission-Form.md`, `README.md`, and
@@ -227,7 +227,7 @@ git commit -m "chore(repo): initialize gitignore and environment template"
 Commit 1 on `public` (**Case 2** — run this instead if public repo is on your cousin's account):
 
 ```bash
-git -c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): initialize gitignore and environment template"
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): initialize gitignore and environment template"
 ```
 
 Return cleanly to `main` (all workbench files restore automatically):
@@ -250,7 +250,7 @@ deliverables via `git checkout main -- <files>` -> Commit on `public` -> Switch 
 
 > **Case 2 Reminder:** If the public repo belongs to your cousin, replace `git commit -m "..."` inside every **
 > `public`** step below with
-> `git -c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "..."`.
+> `git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "..."`.
 
 ### Commit 1 — Phase 0: Repository Baseline (`.gitignore` & `.env.example`)
 
@@ -292,7 +292,7 @@ On `public` — pull updated baseline files from `main`:
 git checkout main -- .gitignore .env.example
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "chore(repo): update gitignore and environment template"
@@ -349,7 +349,7 @@ On `public` — pull clean Test Plan deliverables from `main`:
 git checkout main -- documentation/test-plan/Test-Plan.docx documentation/test-plan/Test-Plan.pdf
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "docs(test-plan): add 13-section master test plan"
@@ -404,7 +404,7 @@ On `public` — pull clean Phase 2 deliverables from `main`:
 git checkout main -- documentation/test-scenarios/Test-Scenarios.xlsx documentation/test-scenarios/Test-Scenarios.pdf documentation/test-cases/Test-Cases.xlsx documentation/test-cases/Test-Cases.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
@@ -463,7 +463,7 @@ On `public` — pull clean Phase 3 deliverables from `main`:
 git checkout main -- documentation/execution-reports/Manual-Test-Execution-Report.xlsx documentation/execution-reports/Manual-Test-Execution-Report.pdf documentation/bug-reports/Bug-Reports.xlsx documentation/bug-reports/Bug-Reports.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf evidence/screenshots/
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
@@ -523,7 +523,7 @@ On `public` — pull clean Phase 4 deliverables from `main`:
 git checkout main -- postman/api-collection.json postman/postman-environment.json postman/API-Test-Scenarios.pdf postman/API-Test-Report.pdf postman/api-execution-evidence/
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
@@ -589,7 +589,7 @@ On `public` — pull clean Phase 5 deliverables from `main`:
 git checkout main -- jmeter/performance-test.jmx jmeter/Performance-Test-Report.pdf jmeter/execution-results/
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
@@ -698,7 +698,7 @@ On `public` — pull clean Phase 6 deliverables from `main`:
 git checkout main -- automation/ evidence/reports/
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
@@ -748,7 +748,7 @@ On `public` — pull clean Phase 7 deliverables from `main`:
 git checkout main -- README.md documentation/Phase-7-Submission-Form.md
 ```
 
-On `public` — commit (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
@@ -802,7 +802,7 @@ Pull ONLY that updated file from `main`:
 git checkout main -- <changed-file>
 ```
 
-Commit on `public` (use `-c user.name="pratistha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+Commit on `public` (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
 
 ```bash
 git commit -m "fix(scope): describe fix"
