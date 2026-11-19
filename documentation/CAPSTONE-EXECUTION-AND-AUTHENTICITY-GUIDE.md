@@ -81,7 +81,8 @@ git remote -v
 1. **Repos to create:**
     - **On your GitHub account (Private):** `final-qa-project-work` (Visibility: **Private**)
     - **On your cousin's GitHub account (Public):** `final-qa-project` (Visibility: **Public**, **0 collaborators**)
-2. **Have your cousin generate a Fine-Grained PAT on their GitHub account:**
+2. **Have your cousin generate a Fine-Grained PAT on their GitHub account. If even your own repo pushing asks for PAT
+   then to follow same procedure to get PAT for your repo too:**
     - GitHub -> **Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> Generate new
       token**.
     - **Resource owner:** Cousin's personal GitHub account.
