@@ -921,12 +921,6 @@ Commit on `public` (**Case 2**):
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "fix(scope): describe fix"
 ```
 
-Push the `public` commit:
-
-```bash
-git push public public:main
-```
-
 Push `public` to the public repo's `main` branch:
 
 ```bash
