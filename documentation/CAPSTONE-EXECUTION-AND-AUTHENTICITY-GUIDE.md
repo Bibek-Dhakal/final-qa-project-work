@@ -78,13 +78,13 @@ git checkout -B main
 Add `origin` pointing to your private repo:
 
 ```bash
-git remote add origin [https://github.com/Bibek-Dhakal/final-qa-project-work.git](https://github.com/Bibek-Dhakal/final-qa-project-work.git)
+git remote add origin https://github.com/Bibek-Dhakal/final-qa-project-work.git
 ```
 
 Add `public` pointing to your public repo:
 
 ```bash
-git remote add public [https://github.com/Bibek-Dhakal/final-qa-project.git](https://github.com/Bibek-Dhakal/final-qa-project.git)
+git remote add public https://github.com/Bibek-Dhakal/final-qa-project.git
 ```
 
 Verify both remotes:
@@ -135,7 +135,7 @@ git remote add origin https://Bibek-Dhakal@github.com/Bibek-Dhakal/final-qa-proj
 Add `public` pointing to your cousin's public repo:
 
 ```bash
-git remote add public [https://pratishtha021@github.com/pratishtha021/final-qa-report.git](https://pratishtha021@github.com/pratishtha021/final-qa-report.git)
+git remote add public https://pratishtha021@github.com/pratishtha021/final-qa-report.git
 ```
 
 Verify both remotes:
