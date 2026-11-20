@@ -147,15 +147,22 @@ git remote -v
 * When pushing `main` to `origin`: enter `Bibek-Dhakal` and **your** PAT.
 * When pushing `public` to `public`: enter `pratishtha021` and **your cousin's** Fine-Grained PAT (`github_pat_...`).
 
-4. **CRITICAL RULE FOR CASE 2 — Hide Your GitHub Identity on `public`:**
+4. **CRITICAL RULE FOR CASE 2 — Hide Your GitHub Identity on `public` (Both Author AND Committer):**
 
-* HTTPS PATs only authorize the push; GitHub shows whoever is in local `user.name` and `user.email` as the commit
+* HTTPS PATs only authorize the push; GitHub shows whoever is in local Author and Committer metadata as the commit
   author & Contributor!
-* Keep your own `git config` for commits on `main`, and on **every commit you make on `public**`, override both
-  Author and Committer inline with `-c`:
+* Keep your own `git config` for commits on `main`, and on **every new commit you make on `public`**, override both
+  Committer (`-c user.name` / `-c user.email`) AND Author (`--author`):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "<message>"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "<message>"
+```
+
+* *(Only if you ever need to **fix/amend** the most recent commit's author/committer/message after committing, add
+  `--amend` — never use `--amend` when creating a new phased commit:)*
+
+```bash
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --amend --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "<message>"
 ```
 
 * Also verify all documents (`scripts/report-data.json` `candidate.name`, `Phase-7-Submission-Form.md`, `README.md`, and
@@ -197,10 +204,8 @@ git push -u origin main
 > **Why `git rm -rf -- . ':!.gitignore' ':!.env.example'` + immediate Commit 1?**
 > * `git reset` would leave every file from `main` on disk as an untracked file, blocking `git checkout main`.
 > * Excluding `.gitignore` and `.env.example` ensures **`.gitignore` is never deleted even for a second** (so `.env`,
->   `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
+>     `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
 > * Making Commit 1 right away saves `public` as a real branch so switching back to `main` works cleanly.
->
->
 
 Remove any old local `public` branch if one existed previously:
 
@@ -236,7 +241,7 @@ git commit -m "chore(repo): initialize gitignore and environment template"
 Commit 1 on `public` (**Case 2** — run this instead if public repo is on your cousin's account):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): initialize gitignore and environment template"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "chore(repo): initialize gitignore and environment template"
 ```
 
 Return cleanly to `main` (all workbench files restore automatically):
@@ -261,7 +266,9 @@ git push -u public public:main
 ## PART C: PHASE-BY-PHASE EXECUTION & COMMIT PLAYBOOK
 
 > **Case 2 Reminder:** If the public repo belongs to your cousin, use the second `public` commit block
-> (`git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "..."`) in every step below.
+>
+(`git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "..."`)
+> in every step below.
 
 ### Commit 1 — Phase 0: Repository Baseline (`.gitignore` & `.env.example`)
 
@@ -312,7 +319,7 @@ git commit -m "chore(repo): update gitignore and environment template"
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): update gitignore and environment template"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "chore(repo): update gitignore and environment template"
 ```
 
 On `public` — push to `public`:
@@ -381,7 +388,7 @@ git commit -m "docs(test-plan): add 13-section master test plan"
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-plan): add 13-section master test plan"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(test-plan): add 13-section master test plan"
 ```
 
 On `public` — push to `public`:
@@ -448,7 +455,7 @@ git commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
 ```
 
 On `public` — push to `public`:
@@ -519,7 +526,7 @@ git commit -m "docs(manual-qa): record manual execution results, defects, and ev
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
 ```
 
 On `public` — push to `public`:
@@ -591,7 +598,7 @@ git commit -m "feat(postman): add ReqRes API collection, environment, and runner
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
 ```
 
 On `public` — push to `public`:
@@ -669,7 +676,7 @@ git commit -m "feat(jmeter): add controlled baseline performance plan and HTML d
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
 ```
 
 On `public` — push to `public`:
@@ -790,7 +797,7 @@ git commit -m "feat(automation): implement Playwright TS POM, API services, and 
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
 ```
 
 On `public` — push to `public`:
@@ -852,7 +859,7 @@ git commit -m "docs(capstone): finalize README with deliverable links and submis
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(capstone): finalize README with deliverable links and submission checklist"
 ```
 
 On `public` — push to `public`:
@@ -918,7 +925,7 @@ git commit -m "fix(scope): describe fix"
 Commit on `public` (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "fix(scope): describe fix"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "fix(scope): describe fix"
 ```
 
 Push `public` to the public repo's `main` branch:
@@ -958,10 +965,16 @@ git grep -E "Pending|TEMPLATE|REPLACE_WITH|\[Enter|\[Update|Awaiting" public -- 
 ```
 
 Verify commit history AND Author/Committer emails on `public` (in Case 2, EVERY commit must show ONLY your cousin's
-name & email):
+name & email for both `%an <%ae>` and `%cn <%ce>`):
 
 ```bash
 git log --format="%h %an <%ae> | %cn <%ce> | %s" public
+```
+
+*(If the latest commit on `public` shows the wrong Author/Committer, fix it before pushing with:)*
+
+```bash
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --amend --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "<message>"
 ```
 
 ### 2. Push `public` Branch -> Public Repo (`final-qa-project`) `main` & Verify Tracking
@@ -1005,7 +1018,7 @@ Clone the public repository into a spotless defense folder (replace `<public-own
 `pratishtha021` in Case 2):
 
 ```bash
-git clone [https://github.com/](https://github.com/)<public-owner>/final-qa-project.git ~/capstone-defense-demo
+git clone https://github.com/<public-owner>/final-qa-project.git ~/capstone-defense-demo
 ```
 
 Enter the clean defense folder:
@@ -1075,5 +1088,3 @@ logs in via the UI, adds an item to cart, verifies the price against `/api/searc
 ```bash
 npx playwright show-report
 ```
-
----
