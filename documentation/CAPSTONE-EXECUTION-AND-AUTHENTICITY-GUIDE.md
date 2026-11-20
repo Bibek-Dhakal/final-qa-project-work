@@ -4,7 +4,7 @@
 > workbench).  
 > You will do all testing, doc generation, and edits on **`main`** (backed up to **`origin`** = your private repo
 > `final-qa-project-work`) and selectively pull **only clean final deliverables** onto an orphan **`public`** branch
-> pushed to **`public`** = the public submission repo `final-qa-project` (`main` branch).  
+> pushed to **`public`** = the public submission repo `final-qa-report` (`main` branch).  
 > **`scripts/`, this guide, `Phase-8-Live-Defense-Cheat-Sheet.md`, `PATCH.md`, and intermediate `.md` drafts are NEVER
 pulled onto `public`.**
 
@@ -33,7 +33,7 @@ You keep **only ONE local folder** with **two local branches** and **two remotes
 | Local Branch | Remote Name  | GitHub Target                                         | What Lives Here                                                             |
 |:-------------|:-------------|:------------------------------------------------------|:----------------------------------------------------------------------------|
 | **`main`**   | **`origin`** | Private Repo: `final-qa-project-work` (`main` branch) | **Everything:** `scripts/`, guides, cheat sheets, `.md` drafts, WIP commits |
-| **`public`** | **`public`** | Public Repo: `final-qa-project` (`main` branch)       | **Clean deliverables only:** phased commits with zero helper files          |
+| **`public`** | **`public`** | Public Repo: `final-qa-report` (`main` branch)        | **Clean deliverables only:** phased commits with zero helper files          |
 
 ### Step 1: Prepare Local Environment (Run Once From Repo Root)
 
@@ -65,8 +65,10 @@ git remote -v
 #### Case 1: Both Private & Public Repos Are on Your Own GitHub Account
 
 1. Create two repos on your GitHub account:
-    - **Private repo:** `final-qa-project-work` (Visibility: **Private**)
-    - **Public repo:** `final-qa-project` (Visibility: **Public**)
+
+* **Private repo:** `final-qa-project-work` (Visibility: **Private**)
+* **Public repo:** `final-qa-project` (Visibility: **Public**)
+
 2. Ensure you are on `main`:
 
 ```bash
@@ -76,13 +78,13 @@ git checkout -B main
 Add `origin` pointing to your private repo:
 
 ```bash
-git remote add origin https://github.com/Bibek-Dhakal/final-qa-project-work.git
+git remote add origin [https://github.com/Bibek-Dhakal/final-qa-project-work.git](https://github.com/Bibek-Dhakal/final-qa-project-work.git)
 ```
 
 Add `public` pointing to your public repo:
 
 ```bash
-git remote add public https://github.com/Bibek-Dhakal/final-qa-project.git
+git remote add public [https://github.com/Bibek-Dhakal/final-qa-project.git](https://github.com/Bibek-Dhakal/final-qa-project.git)
 ```
 
 Verify both remotes:
@@ -96,16 +98,20 @@ git remote -v
 #### Case 2: Private Repo on Your Account, Public Repo on Your Cousin's Account (Zero Collaborators)
 
 1. **Repos to create:**
-    - **On your GitHub account (Private):** `final-qa-project-work` (Visibility: **Private**)
-    - **On your cousin's GitHub account (Public):** `final-qa-project` (Visibility: **Public**, **0 collaborators**)
+
+* **On your GitHub account (Private):** `final-qa-project-work` (Visibility: **Private**)
+* **On your cousin's GitHub account (Public):** `final-qa-project` (Visibility: **Public**, **0 collaborators**)
+
 2. **Generate Fine-Grained PATs (GitHub requires a PAT instead of account passwords for all HTTPS pushes):**
-    - **On your account:** Generate a PAT with read/write **Contents** access to `final-qa-project-work` (for pushing
-      `main` to `origin`).
-    - **On your cousin's account:** Have your cousin go to GitHub -> **Settings -> Developer settings -> Personal access
-      tokens -> Fine-grained tokens -> Generate new token**:
-        - **Resource owner:** Cousin's personal GitHub account.
-        - **Repository access:** **Only select repositories** -> select `final-qa-project`.
-        - **Repository permissions:** **Contents: Read and write** and **Metadata: Read-only**.
+
+* **On your account:** Generate a PAT with read/write **Contents** access to `final-qa-project-work` (for pushing
+  `main` to `origin`).
+* **On your cousin's account:** Have your cousin go to GitHub -> **Settings -> Developer settings -> Personal access
+  tokens -> Fine-grained tokens -> Generate new token**:
+* **Resource owner:** Cousin's personal GitHub account.
+* **Repository access:** **Only select repositories** -> select `final-qa-project`.
+* **Repository permissions:** **Contents: Read and write** and **Metadata: Read-only**.
+
 3. **Isolate credentials per repo URL** (keeps your PAT and your cousin's PAT stored separately without `403` clashes):
 
 Ensure you are on `main`:
@@ -129,7 +135,7 @@ git remote add origin https://Bibek-Dhakal@github.com/Bibek-Dhakal/final-qa-proj
 Add `public` pointing to your cousin's public repo:
 
 ```bash
-git remote add public https://pratishtha021@github.com/pratishtha021/final-qa-project.git
+git remote add public [https://pratishtha021@github.com/pratishtha021/final-qa-report.git](https://pratishtha021@github.com/pratishtha021/final-qa-report.git)
 ```
 
 Verify both remotes:
@@ -138,20 +144,21 @@ Verify both remotes:
 git remote -v
 ```
 
-- When pushing `main` to `origin`: enter `Bibek-Dhakal` and **your** PAT.
-- When pushing `public` to `public`: enter `pratishtha021` and **your cousin's** Fine-Grained PAT (`github_pat_...`).
+* When pushing `main` to `origin`: enter `Bibek-Dhakal` and **your** PAT.
+* When pushing `public` to `public`: enter `pratishtha021` and **your cousin's** Fine-Grained PAT (`github_pat_...`).
 
 4. **CRITICAL RULE FOR CASE 2 — Hide Your GitHub Identity on `public`:**
-    - HTTPS PATs only authorize the push; GitHub shows whoever is in local `user.name` and `user.email` as the commit
-      author & Contributor!
-    - Keep your own `git config` for commits on `main`, and on **every commit you make on `public`**, override both
-      Author and Committer inline with `-c`:
+
+* HTTPS PATs only authorize the push; GitHub shows whoever is in local `user.name` and `user.email` as the commit
+  author & Contributor!
+* Keep your own `git config` for commits on `main`, and on **every commit you make on `public**`, override both
+  Author and Committer inline with `-c`:
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "<message>"
 ```
 
-- Also verify all documents (`scripts/report-data.json` `candidate.name`, `Phase-7-Submission-Form.md`, `README.md`, and
+* Also verify all documents (`scripts/report-data.json` `candidate.name`, `Phase-7-Submission-Form.md`, `README.md`, and
   fixture names in `reqres-users.spec.ts` / `api-collection.json`) use your cousin's name and
   `https://github.com/pratishtha021/final-qa-project`.
 
@@ -188,10 +195,12 @@ git push -u origin main
 #### 3B. Create the Clean Orphan `public` Branch & Make Commit 1 Right Away
 
 > **Why `git rm -rf -- . ':!.gitignore' ':!.env.example'` + immediate Commit 1?**
-> - `git reset` would leave every file from `main` on disk as an untracked file, blocking `git checkout main`.
-> - Excluding `.gitignore` and `.env.example` ensures **`.gitignore` is never deleted even for a second** (so `.env`,
-    `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
-> - Making Commit 1 right away saves `public` as a real branch so switching back to `main` works cleanly.
+> * `git reset` would leave every file from `main` on disk as an untracked file, blocking `git checkout main`.
+> * Excluding `.gitignore` and `.env.example` ensures **`.gitignore` is never deleted even for a second** (so `.env`,
+>   `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
+> * Making Commit 1 right away saves `public` as a real branch so switching back to `main` works cleanly.
+>
+>
 
 Remove any old local `public` branch if one existed previously:
 
@@ -242,15 +251,14 @@ in Part E!)*
 ### Golden Rule for Every Phase Below
 
 > **Work on `main` -> Commit on `main` -> `git push origin main` -> Switch to `public` -> Pull ONLY that phase's
-deliverables via `git checkout main -- <files>` -> Commit on `public` -> Switch back to `main`.**
+> deliverables via `git checkout main -- <files>` -> Commit on `public` -> Switch back to `main`.**
 
 ---
 
 ## PART C: PHASE-BY-PHASE EXECUTION & COMMIT PLAYBOOK
 
-> **Case 2 Reminder:** If the public repo belongs to your cousin, replace `git commit -m "..."` inside every **
-> `public`** step below with
-> `git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "..."`.
+> **Case 2 Reminder:** If the public repo belongs to your cousin, use the second `public` commit block
+> (`git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "..."`) in every step below.
 
 ### Commit 1 — Phase 0: Repository Baseline (`.gitignore` & `.env.example`)
 
@@ -292,10 +300,16 @@ On `public` — pull updated baseline files from `main`:
 git checkout main -- .gitignore .env.example
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "chore(repo): update gitignore and environment template"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): update gitignore and environment template"
 ```
 
 Return to `main`:
@@ -349,10 +363,16 @@ On `public` — pull clean Test Plan deliverables from `main`:
 git checkout main -- documentation/test-plan/Test-Plan.docx documentation/test-plan/Test-Plan.pdf
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "docs(test-plan): add 13-section master test plan"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-plan): add 13-section master test plan"
 ```
 
 Return to `main`:
@@ -404,10 +424,16 @@ On `public` — pull clean Phase 2 deliverables from `main`:
 git checkout main -- documentation/test-scenarios/Test-Scenarios.xlsx documentation/test-scenarios/Test-Scenarios.pdf documentation/test-cases/Test-Cases.xlsx documentation/test-cases/Test-Cases.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
 ```
 
 Return to `main`:
@@ -463,10 +489,16 @@ On `public` — pull clean Phase 3 deliverables from `main`:
 git checkout main -- documentation/execution-reports/Manual-Test-Execution-Report.xlsx documentation/execution-reports/Manual-Test-Execution-Report.pdf documentation/bug-reports/Bug-Reports.xlsx documentation/bug-reports/Bug-Reports.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf evidence/screenshots/
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
 ```
 
 Return to `main`:
@@ -523,10 +555,16 @@ On `public` — pull clean Phase 4 deliverables from `main`:
 git checkout main -- postman/api-collection.json postman/postman-environment.json postman/API-Test-Scenarios.pdf postman/API-Test-Report.pdf postman/api-execution-evidence/
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
 ```
 
 Return to `main`:
@@ -589,10 +627,16 @@ On `public` — pull clean Phase 5 deliverables from `main`:
 git checkout main -- jmeter/performance-test.jmx jmeter/Performance-Test-Report.pdf jmeter/execution-results/
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
 ```
 
 Return to `main`:
@@ -698,10 +742,16 @@ On `public` — pull clean Phase 6 deliverables from `main`:
 git checkout main -- automation/ evidence/reports/
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
 ```
 
 Return to `main`:
@@ -748,10 +798,16 @@ On `public` — pull clean Phase 7 deliverables from `main`:
 git checkout main -- README.md documentation/Phase-7-Submission-Form.md
 ```
 
-On `public` — commit (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+On `public` — commit (**Case 1**):
 
 ```bash
 git commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
+```
+
+On `public` — commit (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
 ```
 
 Return to `main`:
@@ -802,10 +858,16 @@ Pull ONLY that updated file from `main`:
 git checkout main -- <changed-file>
 ```
 
-Commit on `public` (use `-c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com"` for Case 2):
+Commit on `public` (**Case 1**):
 
 ```bash
 git commit -m "fix(scope): describe fix"
+```
+
+Commit on `public` (**Case 2**):
+
+```bash
+git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "fix(scope): describe fix"
 ```
 
 Push `public` to the public repo's `main` branch:
@@ -879,8 +941,8 @@ git checkout main
 
 Double-check on GitHub in your browser:
 
-- ONLY `main` exists on `final-qa-project` (`origin` / `final-qa-project-work` keeps your full `main` workbench).
-- For **Case 2**, Settings -> Collaborators on `final-qa-project` shows **0 collaborators**, and every commit avatar
+* ONLY `main` exists on `final-qa-project` (`origin` / `final-qa-project-work` keeps your full `main` workbench).
+* For **Case 2**, Settings -> Collaborators on `final-qa-project` shows **0 collaborators**, and every commit avatar
   belongs cleanly to your cousin.
 
 ### 3. Clean-Clone Verification & Defense Workspace (Critical!)
@@ -892,7 +954,7 @@ Clone the public repository into a spotless defense folder (replace `<public-own
 `pratishtha021` in Case 2):
 
 ```bash
-git clone https://github.com/<public-owner>/final-qa-project.git ~/capstone-defense-demo
+git clone [https://github.com/](https://github.com/)<public-owner>/final-qa-project.git ~/capstone-defense-demo
 ```
 
 Enter the clean defense folder:
