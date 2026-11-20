@@ -245,8 +245,11 @@ Return cleanly to `main` (all workbench files restore automatically):
 git checkout main
 ```
 
-*(You don't need your cousin's PAT yet—all commits on `public` stay local until you run `git push -u public public:main`
-in Part E!)*
+Push the initial public commit:
+
+```bash
+git push -u public public:main
+```
 
 ### Golden Rule for Every Phase Below
 
@@ -312,6 +315,12 @@ On `public` — commit (**Case 2**):
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "chore(repo): update gitignore and environment template"
 ```
 
+On `public` — push to `public`:
+
+```bash
+git push public public:main
+```
+
 Return to `main`:
 
 ```bash
@@ -375,6 +384,12 @@ On `public` — commit (**Case 2**):
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-plan): add 13-section master test plan"
 ```
 
+On `public` — push to `public`:
+
+```bash
+git push public public:main
+```
+
 Return to `main`:
 
 ```bash
@@ -434,6 +449,12 @@ On `public` — commit (**Case 2**):
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(test-design): add test scenarios, 30 test cases, and RTM"
+```
+
+On `public` — push to `public`:
+
+```bash
+git push public public:main
 ```
 
 Return to `main`:
@@ -501,6 +522,12 @@ On `public` — commit (**Case 2**):
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(manual-qa): record manual execution results, defects, and evidence screenshots"
 ```
 
+On `public` — push to `public`:
+
+```bash
+git push public public:main
+```
+
 Return to `main`:
 
 ```bash
@@ -565,6 +592,12 @@ On `public` — commit (**Case 2**):
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(postman): add ReqRes API collection, environment, and runner evidence"
+```
+
+On `public` — push to `public`:
+
+```bash
+git push public public:main
 ```
 
 Return to `main`:
@@ -637,6 +670,12 @@ On `public` — commit (**Case 2**):
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(jmeter): add controlled baseline performance plan and HTML dashboard"
+```
+
+On `public` — push to `public`:
+
+```bash
+git push public public:main
 ```
 
 Return to `main`:
@@ -754,6 +793,12 @@ On `public` — commit (**Case 2**):
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "feat(automation): implement Playwright TS POM, API services, and hybrid suites"
 ```
 
+On `public` — push to `public`:
+
+```bash
+git push public public:main
+```
+
 Return to `main`:
 
 ```bash
@@ -808,6 +853,12 @@ On `public` — commit (**Case 2**):
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
+```
+
+On `public` — push to `public`:
+
+```bash
+git push public public:main
 ```
 
 Return to `main`:
@@ -868,6 +919,12 @@ Commit on `public` (**Case 2**):
 
 ```bash
 git -c user.name="pratishtha021" -c user.email="Pratishthadhakal8@gmail.com" commit -m "fix(scope): describe fix"
+```
+
+Push the `public` commit:
+
+```bash
+git push public public:main
 ```
 
 Push `public` to the public repo's `main` branch:
