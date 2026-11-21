@@ -4,7 +4,7 @@
 > workbench).  
 > You will do all testing, doc generation, and edits on **`main`** (backed up to **`origin`** = your private repo
 > `final-qa-project-work`) and selectively pull **only clean final deliverables** onto an orphan **`public`** branch
-> pushed to **`public`** = the public submission repo `final-qa-report` (`main` branch).  
+> pushed to **`public`** = the public submission repo `final-qa-project` (`main` branch).  
 > **`scripts/`, this guide, `Phase-8-Live-Defense-Cheat-Sheet.md`, `PATCH.md`, and intermediate `.md` drafts are NEVER
 pulled onto `public`.**
 
@@ -33,7 +33,7 @@ You keep **only ONE local folder** with **two local branches** and **two remotes
 | Local Branch | Remote Name  | GitHub Target                                         | What Lives Here                                                             |
 |:-------------|:-------------|:------------------------------------------------------|:----------------------------------------------------------------------------|
 | **`main`**   | **`origin`** | Private Repo: `final-qa-project-work` (`main` branch) | **Everything:** `scripts/`, guides, cheat sheets, `.md` drafts, WIP commits |
-| **`public`** | **`public`** | Public Repo: `final-qa-report` (`main` branch)        | **Clean deliverables only:** phased commits with zero helper files          |
+| **`public`** | **`public`** | Public Repo: `final-qa-project` (`main` branch)       | **Clean deliverables only:** phased commits with zero helper files          |
 
 ### Step 1: Prepare Local Environment (Run Once From Repo Root)
 
@@ -135,7 +135,7 @@ git remote add origin https://Bibek-Dhakal@github.com/Bibek-Dhakal/final-qa-proj
 Add `public` pointing to your cousin's public repo:
 
 ```bash
-git remote add public https://pratishtha021@github.com/pratishtha021/final-qa-report.git
+git remote add public https://pratishtha021@github.com/pratishtha021/final-qa-project.git
 ```
 
 Verify both remotes:
@@ -204,7 +204,7 @@ git push -u origin main
 > **Why `git rm -rf -- . ':!.gitignore' ':!.env.example'` + immediate Commit 1?**
 > * `git reset` would leave every file from `main` on disk as an untracked file, blocking `git checkout main`.
 > * Excluding `.gitignore` and `.env.example` ensures **`.gitignore` is never deleted even for a second** (so `.env`,
->     `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
+>   `node_modules`, and `PATCH.md` stay ignored) and leaves both files staged for Commit 1.
 > * Making Commit 1 right away saves `public` as a real branch so switching back to `main` works cleanly.
 
 Remove any old local `public` branch if one existed previously:
