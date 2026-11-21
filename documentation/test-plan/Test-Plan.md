@@ -88,7 +88,7 @@ Register/Login, Negative & Auth Error Handling).
 
 ## 9. Test Environment
 
-- **Operating System:** Linux (Desktop) / Cross-platform Windows & macOS compatible
+- **Operating System:** macOS
 - **Browsers:** Chromium (Latest Playwright build), Mozilla Firefox (Latest Playwright build)
 - **URLs:** `https://automationexercise.com` | `https://reqres.in`
 - **Runtime & Tools:** Node.js v20+, TypeScript 5.x, Playwright Test 1.48+, Postman v11+, Apache JMeter 5.6+

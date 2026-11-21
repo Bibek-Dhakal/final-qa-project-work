@@ -1,7 +1,7 @@
 {
   "candidate": {
     "name": "Pratishtha Dhakal",
-    "os": "Linux Desktop",
+    "os": "macOS",
     "browsers": "Chromium & Mozilla Firefox (Playwright managed builds)",
     "nodeVersion": "Node.js v20+",
     "postmanVersion": "Postman v11+",
@@ -10,41 +10,190 @@
     "executionDate": "2026-11-21"
   },
   "manualExecution": {
-    "environment": "Chrome / Firefox on Linux — https://automationexercise.com",
+    "environment": "Chrome / Firefox on macOS — https://automationexercise.com",
     "results": {
-      "TC_001": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_002": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_003": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_004": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_005": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_006": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_007": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_008": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_009": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_010": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_011": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_012": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_013": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_014": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_015": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_016": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_017": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_018": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_019": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_020": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_021": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_022": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_023": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_024": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_025": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_026": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_027": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_028": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_029": { "status": "Not Executed", "actualResult": "", "bugId": "—" },
-      "TC_030": { "status": "Not Executed", "actualResult": "", "bugId": "—" }
+      "TC_001": {
+        "status": "Pass",
+        "actualResult": "Home page loaded with HTTP 200; Automation Exercise logo, navigation bar, and Features Items rendered cleanly.",
+        "bugId": "—"
+      },
+      "TC_002": {
+        "status": "Pass",
+        "actualResult": "Account created successfully for pratishtha.manual.01@example.com; 'ACCOUNT CREATED!' displayed and navbar showed 'Logged in as Pratishtha QA'.",
+        "bugId": "—"
+      },
+      "TC_003": {
+        "status": "Pass",
+        "actualResult": "Clicked Delete Account; 'ACCOUNT DELETED!' confirmation displayed and user session terminated.",
+        "bugId": "—"
+      },
+      "TC_004": {
+        "status": "Pass",
+        "actualResult": "Registration blocked; red error message 'Email Address already exist!' displayed under New User Signup form.",
+        "bugId": "—"
+      },
+      "TC_005": {
+        "status": "Pass",
+        "actualResult": "Browser HTML5 validation prevented form submission and displayed 'Please fill out this field.' on the empty Name input.",
+        "bugId": "—"
+      },
+      "TC_006": {
+        "status": "Pass",
+        "actualResult": "Browser email validation blocked submission and prompted to include an '@' in the email address.",
+        "bugId": "—"
+      },
+      "TC_007": {
+        "status": "Pass",
+        "actualResult": "Form scrolled to first empty mandatory field (First name) and blocked account creation with HTML5 required validation.",
+        "bugId": "—"
+      },
+      "TC_008": {
+        "status": "Pass",
+        "actualResult": "Authenticated successfully and redirected to Home page; navbar displayed 'Logged in as Pratishtha QA'.",
+        "bugId": "—"
+      },
+      "TC_009": {
+        "status": "Pass",
+        "actualResult": "Login failed as expected; red error message 'Your email or password is incorrect!' displayed.",
+        "bugId": "—"
+      },
+      "TC_010": {
+        "status": "Pass",
+        "actualResult": "Unregistered login rejected; 'Your email or password is incorrect!' displayed.",
+        "bugId": "—"
+      },
+      "TC_011": {
+        "status": "Pass",
+        "actualResult": "HTML5 required validation blocked blank login submission on Email Address input.",
+        "bugId": "—"
+      },
+      "TC_012": {
+        "status": "Pass",
+        "actualResult": "User session terminated; redirected to /login and navbar reverted to 'Signup / Login'.",
+        "bugId": "—"
+      },
+      "TC_013": {
+        "status": "Pass",
+        "actualResult": "/products loaded with 'ALL PRODUCTS' heading and full product catalogue grid with prices and images.",
+        "bugId": "—"
+      },
+      "TC_014": {
+        "status": "Pass",
+        "actualResult": "/product_details/1 displayed Blue Top, Category, Rs. 500, Availability, Condition, and Brand Polo.",
+        "bugId": "—"
+      },
+      "TC_015": {
+        "status": "Pass",
+        "actualResult": "'SEARCHED PRODUCTS' heading appeared and returned matching 'Blue Top' product card.",
+        "bugId": "—"
+      },
+      "TC_016": {
+        "status": "Pass",
+        "actualResult": "Search for 'Tshirt' returned multiple matching T-shirt product cards under SEARCHED PRODUCTS.",
+        "bugId": "—"
+      },
+      "TC_017": {
+        "status": "Pass",
+        "actualResult": "'SEARCHED PRODUCTS' section rendered cleanly with zero product cards and no application error.",
+        "bugId": "—"
+      },
+      "TC_018": {
+        "status": "Pass",
+        "actualResult": "Empty search submitted gracefully with HTTP 200 and no server error or UI crash.",
+        "bugId": "—"
+      },
+      "TC_019": {
+        "status": "Pass",
+        "actualResult": "Navigated to /category_products/1 and displayed 'WOMEN - DRESS PRODUCTS' with filtered dress items.",
+        "bugId": "—"
+      },
+      "TC_020": {
+        "status": "Pass",
+        "actualResult": "Navigated to /brand_products/Polo and displayed 'BRAND - POLO PRODUCTS' with Polo-branded items.",
+        "bugId": "—"
+      },
+      "TC_021": {
+        "status": "Pass",
+        "actualResult": "/view_cart displayed Blue Top with Price Rs. 500, Quantity 1, and Total Rs. 500.",
+        "bugId": "—"
+      },
+      "TC_022": {
+        "status": "Pass",
+        "actualResult": "Cart displayed 2 distinct rows (Blue Top Rs. 500 and Men Tshirt Rs. 400), each with Quantity 1 and matching totals.",
+        "bugId": "—"
+      },
+      "TC_023": {
+        "status": "Pass",
+        "actualResult": "Cart displayed Blue Top with Quantity 4 and calculated Total Rs. 2000 (4 x Rs. 500).",
+        "bugId": "—"
+      },
+      "TC_024": {
+        "status": "Fail",
+        "actualResult": "System accepted negative quantity (-1) on /product_details/1 and added Blue Top with Qty -1 and negative Total Rs. -500 in /view_cart.",
+        "bugId": "BUG_001"
+      },
+      "TC_025": {
+        "status": "Pass",
+        "actualResult": "Clicking the delete button removed items from cart and displayed 'Cart is empty!' message.",
+        "bugId": "—"
+      },
+      "TC_026": {
+        "status": "Pass",
+        "actualResult": "Delivery/Billing addresses verified; valid dummy payment completed and 'ORDER PLACED!' confirmation displayed.",
+        "bugId": "—"
+      },
+      "TC_027": {
+        "status": "Pass",
+        "actualResult": "Guest checkout blocked; modal appeared prompting 'Register / Login account to proceed on checkout.'",
+        "bugId": "—"
+      },
+      "TC_028": {
+        "status": "Pass",
+        "actualResult": "HTML5 required field validation prevented submission and highlighted Name on Card.",
+        "bugId": "—"
+      },
+      "TC_029": {
+        "status": "Fail",
+        "actualResult": "System accepted non-numeric card number ('abc'), non-numeric CVC ('xyz'), and invalid expiry month ('13') and placed the order ('ORDER PLACED!').",
+        "bugId": "BUG_002"
+      },
+      "TC_030": {
+        "status": "Pass",
+        "actualResult": "Clicking 'Download Invoice' downloaded invoice.txt cleanly with non-zero file size containing order details.",
+        "bugId": "—"
+      }
     }
   },
-  "bugs": [],
+  "bugs": [
+    {
+      "bugId": "BUG_001",
+      "summary": "Shopping Cart accepts zero and negative product quantities from Product Detail page",
+      "module": "Shopping Cart",
+      "environment": "Chrome on macOS — https://automationexercise.com",
+      "preconditions": "User is on /product_details/1 (Blue Top, Rs. 500)",
+      "steps": "1. Clear the #quantity input field. 2. Enter -1 (or 0). 3. Click 'Add to cart'. 4. Click 'View Cart'.",
+      "expectedResult": "System rejects non-positive quantities (<= 0) with a clear validation error and prevents adding invalid cart rows.",
+      "actualResult": "Product is added to cart with Quantity -1 and Total Rs. -500 (or 0) without any validation error.",
+      "severity": "Major",
+      "priority": "Medium",
+      "status": "Open",
+      "screenshot": "evidence/screenshots/BUG_001_cart_negative_qty.png"
+    },
+    {
+      "bugId": "BUG_002",
+      "summary": "Payment form accepts non-numeric card/CVC values and invalid expiry month (> 12)",
+      "module": "Checkout & Payment",
+      "environment": "Chrome on macOS — https://automationexercise.com",
+      "preconditions": "Logged-in user has an item in cart and has navigated to /payment",
+      "steps": "1. Enter 'Test User' in Name on Card. 2. Enter 'abc' in Card Number, 'xyz' in CVC, '13' in Expiry Month, and '2028' in Year. 3. Click 'Pay and Confirm Order'.",
+      "expectedResult": "System validates numeric card number length, numeric CVC, and expiry month between 01 and 12, blocking submission on invalid values.",
+      "actualResult": "Form accepts non-numeric card ('abc'), non-numeric CVC ('xyz'), and month '13', redirecting to /payment_done with 'ORDER PLACED!'.",
+      "severity": "Major",
+      "priority": "Medium",
+      "status": "Open",
+      "screenshot": "evidence/screenshots/BUG_002_payment_invalid_card.png"
+    }
+  ],
   "postman": {
     "totalRequests": 14,
     "totalAssertions": 34,

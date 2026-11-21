@@ -36,14 +36,14 @@ test.describe('ReqRes REST API Suite', () => {
     const env = getEnvConfig();
     const client = new ReqResService(request, env.reqresBaseUrl, env.reqresApiKey);
 
-    const createRes = await client.createUser({ name: 'Aswin QA', job: 'QA Engineer' });
+    const createRes = await client.createUser({ name: 'Pratishtha QA', job: 'QA Engineer' });
     expect(createRes.status()).toBe(201);
     const created = await createRes.json();
-    expect(created.name).toBe('Aswin QA');
+    expect(created.name).toBe('Pratishtha QA');
     expect(created.id).toBeTruthy();
     expect(created.createdAt).toBeTruthy();
 
-    const putRes = await client.updateUserPut(2, { name: 'Aswin QA Updated', job: 'Senior SDET' });
+    const putRes = await client.updateUserPut(2, { name: 'Pratishtha QA Updated', job: 'Senior SDET' });
     expect(putRes.status()).toBe(200);
     const putBody = await putRes.json();
     expect(putBody.job).toBe('Senior SDET');

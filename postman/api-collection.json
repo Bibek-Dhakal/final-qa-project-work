@@ -105,7 +105,7 @@
                   "});",
                   "pm.test('Created user echoes payload with id and createdAt', function () {",
                   "    const json = pm.response.json();",
-                  "    pm.expect(json).to.have.property('name', 'Aswin QA');",
+                  "    pm.expect(json).to.have.property('name', 'Pratishtha QA');",
                   "    pm.expect(json).to.have.property('job', 'QA Engineer');",
                   "    pm.expect(json).to.have.property('id');",
                   "    pm.expect(json).to.have.property('createdAt');",
@@ -124,7 +124,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Aswin QA\",\n  \"job\": \"QA Engineer\"\n}"
+              "raw": "{\n  \"name\": \"Pratishtha QA\",\n  \"job\": \"QA Engineer\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/users",
@@ -145,7 +145,7 @@
                   "});",
                   "pm.test('Response contains updated fields and updatedAt', function () {",
                   "    const json = pm.response.json();",
-                  "    pm.expect(json).to.have.property('name', 'Aswin QA Updated');",
+                  "    pm.expect(json).to.have.property('name', 'Pratishtha QA Updated');",
                   "    pm.expect(json).to.have.property('job', 'Senior SDET');",
                   "    pm.expect(json).to.have.property('updatedAt');",
                   "});"
@@ -162,7 +162,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Aswin QA Updated\",\n  \"job\": \"Senior SDET\"\n}"
+              "raw": "{\n  \"name\": \"Pratishtha QA Updated\",\n  \"job\": \"Senior SDET\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/users/2",

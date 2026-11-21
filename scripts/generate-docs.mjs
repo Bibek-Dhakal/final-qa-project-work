@@ -832,15 +832,15 @@ function buildTestPlanMarkdown(reportData) {
   }
   return md
     .replace(
-      '- **Operating System:** Linux (Desktop) / Cross-platform Windows & macOS compatible',
-      `- **Operating System:** ${c.os || 'Linux (Desktop) / Cross-platform Windows & macOS compatible'}`
+      /^- \*\*Operating System:\*\* .+$/m,
+      `- **Operating System:** ${c.os || 'macOS'}`
     )
     .replace(
-      '- **Browsers:** Chromium (Latest Playwright build), Mozilla Firefox (Latest Playwright build)',
+      /^- \*\*Browsers:\*\* .+$/m,
       `- **Browsers:** ${c.browsers || 'Chromium & Mozilla Firefox (Playwright managed builds)'}`
     )
     .replace(
-      '- **Runtime & Tools:** Node.js v20+, TypeScript 5.x, Playwright Test 1.48+, Postman v11+, Apache JMeter 5.6+',
+      /^- \*\*Runtime & Tools:\*\* .+$/m,
       `- **Runtime & Tools:** ${c.nodeVersion || 'Node.js v20+'}, TypeScript, Playwright Test, ${c.postmanVersion || 'Postman v11+'}, ${c.jmeterVersion || 'Apache JMeter 5.6+'}`
     );
 }
@@ -891,7 +891,7 @@ Establish a safe, controlled baseline performance profile for ReqRes (\`GET /api
 
 ## 3. Test Environment
 - **Tool:** ${c.jmeterVersion || 'Apache JMeter 5.6.3'} (Non-GUI CLI Mode)
-- **Client OS / Network:** ${c.os || 'Linux Desktop'} over HTTPS
+- **Client OS / Network:** ${c.os || 'macOS'} over HTTPS
 - **Execution Command:**
 \`\`\`bash
 jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_KEY -Jusers=${jm.users} -Jrampup=${jm.rampupSec} -Jloops=${jm.loops} -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
