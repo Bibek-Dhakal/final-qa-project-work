@@ -3,7 +3,7 @@
 **Document ID:** TP-QA-2026-001  
 **Version:** 1.0  
 **Target Applications:** Automation Exercise (`https://automationexercise.com/`) & ReqRes (`https://reqres.in/`)  
-**Author:** Pratistha Dhakal
+**Author:** Pratishtha Dhakal
 
 ---
 

@@ -1,13 +1,13 @@
 {
   "candidate": {
-    "name": "QA Candidate",
+    "name": "Pratishtha Dhakal",
     "os": "Linux Desktop",
     "browsers": "Chromium & Mozilla Firefox (Playwright managed builds)",
     "nodeVersion": "Node.js v20+",
     "postmanVersion": "Postman v11+",
     "jmeterVersion": "Apache JMeter 5.6.3",
-    "repoUrl": "https://github.com/<your-username>/final-qa-project",
-    "executionDate": "2026-11-19"
+    "repoUrl": "https://github.com/pratishtha021/final-qa-project",
+    "executionDate": "2026-11-21"
   },
   "manualExecution": {
     "environment": "Chrome / Firefox on Linux — https://automationexercise.com",
