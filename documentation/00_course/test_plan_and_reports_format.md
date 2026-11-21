@@ -1,11 +1,11 @@
-# QA PROJECT FORMAT RULES (SAVE & COPY)
+# QA PROJECT FORMAT RULES (FINAL UPDATED VERSION)
 
 ## Global Rules Across All Artifacts
 
 * Follow any exact template given by your course first.
 * Never put passwords, API keys, tokens, or sensitive credentials inside files or Git commits.
-* Keep IDs consistent across all files (`TS_xxx` → `TC_xxx` → `BUG_xxx` / `REQ-xxx`).
-* Never invent fake bugs if none are found; if a test fails, document the real cause instead of deleting/skipping the
+* Keep IDs consistent across all files (`REQ_xxx` → `TS_xxx` → `TC_xxx` → `BUG_xxx`).
+* Never invent fake bugs if none are found; if a test fails, document the real cause instead of deleting or skipping the
   test.
 
 ---
@@ -13,21 +13,27 @@
 ## 1. Test Plan
 
 * **Format:** Structured document (`.md`, `.docx`, or `.pdf`) with clear headings and short supporting tables.
+* **Document Header Block (Top of Page 1):** `Project / Feature`, `Version`, `Prepared By`, `Reviewed By`,
+  `Approved By`, `Date`.
+
 * **Required Sections (1–13 in order):**
 
-1. Project Introduction
-2. Application Overview
-3. Testing Objectives
-4. Scope of Testing
-5. Features to be Tested
-6. Features Not to be Tested
-7. Testing Approach and Strategy
-8. Testing Types
-9. Test Environment
-10. Testing Tools
-11. Roles and Responsibilities
-12. Entry and Exit Criteria
-13. Risks and Assumptions
+1. **Project Introduction**
+2. **Application Overview** (business purpose, user roles, core workflows)
+3. **Testing Objectives**
+4. **Scope of Testing**
+5. **Features to be Tested** (In-Scope modules)
+6. **Features Not to be Tested** (Out-of-Scope items + rationale)
+7. **Testing Approach and Strategy** (include test design techniques such as Boundary Value Analysis, Equivalence
+   Partitioning, State Transition, and Error Guessing, plus defect workflow:
+   `New -> Open -> Fixed -> Retested -> Closed`)
+8. **Testing Types** (Functional, Smoke, Sanity, Regression, UI/UX, API, Controlled Performance, UI/API/Hybrid
+   Automation)
+9. **Test Environment** (browsers/versions, OS, URLs, test accounts/data setup)
+10. **Testing Tools** (Manual tracking, Postman, JMeter, Playwright/Cypress/Selenium, Git/GitHub)
+11. **Roles and Responsibilities**
+12. **Entry and Exit Criteria**
+13. **Risks and Assumptions** (include risk mitigation and high-level schedule/effort estimate)
 
 * **Value Style:** Concrete, realistic scope, clear tool/environment details, and measurable entry/exit conditions.
 
@@ -37,9 +43,8 @@
 
 * **Format:** Table (`.xlsx` sheet or Markdown/Doc table) stating *what* to test at a high level (no click-by-click
   scripts).
-
 * **Columns & Values:**
-* `Scenario ID` — Unique ID (e.g., `TS_001`)
+* `Scenario ID` — Unique ID (e.g., `TS_LOGIN_001` or `TS_001`)
 * `Module / Feature` — Target app feature/flow
 * `Scenario Type` — `Positive`, `Negative`, `Validation`, or `Boundary`
 * `Test Scenario Description` — Clear, meaningful, testable flow statement
@@ -52,32 +57,36 @@
 ## 3. Test Cases
 
 * **Format:** Table (`.xlsx` sheet or Markdown/Doc table) defining *how* to test one specific condition/path at a time.
-
 * **Columns & Values:**
-* `Test Case ID` — Unique ID (e.g., `TC_001`)
+* `Test Case ID` — Unique ID (e.g., `TC_001` or `TC_LOGIN_001`)
 * `Scenario ID` — Linked scenario ID (e.g., `TS_001`)
 * `Module / Feature` — Target module
+* `Test Case Title` — Short title summarizing the exact check
 * `Test Type` — `Positive` or `Negative`
 * `Priority` — `High`, `Medium`, or `Low`
 * `Preconditions` — Setup/state required before execution
-* `Test Data` — Exact inputs, accounts, or options used
+* `Test Data` — Exact browser/URL, accounts, or inputs used
 * `Test Steps` — Numbered, step-by-step execution actions
+* `Post-Condition` — Expected system state after test completion
 * `Expected Result` — Exact expected outcome
 * `Actual Result` — Observed outcome during execution
 * `Status` — `Pass`, `Fail`, or `Blocked`
+* `Remarks / Bug ID` — Notes or linked defect ID (e.g., `BUG_001`) if failed
 
 ---
 
 ## 4. Manual Testing (Test Execution Report)
 
 * **Format:** Summary overview + execution results table (`.md`, `.docx`, `.pdf`, or `.xlsx`).
-* **Summary Block Values:** Total Test Cases, Passed, Failed, Blocked, Pass Rate (%), Environment summary, Key
-  Observations/Blockers, and Evidence references (or coverage explanation if zero bugs were found).
+* **Summary Block Values:** Project/Module Name, Execution Dates, Environment Summary, Total Test Cases, Passed, Failed,
+  Blocked, Pass Rate (%), Abbreviation Legend (if using codes like `TS`, `TC`, `N/A`), Key Observations/Blockers, and
+  Evidence references (or coverage explanation if zero bugs were found).
 
 * **Table Columns & Values:**
 * `Test Case ID` — Matches Test Cases table
 * `Scenario ID` — Linked scenario ID
 * `Module / Feature` — Feature tested
+* `Test Case Title` — Short title from Test Cases table
 * `Environment` — Browser/OS/URL/build used
 * `Actual Result` — What actually happened
 * `Status` — `Pass`, `Fail`, or `Blocked`
@@ -92,14 +101,15 @@
 
 * **Required Fields & Values:**
 * `Bug ID & Title` — Clear title naming component + broken behavior (e.g.,
-  `BUG_001: [Filter] Product sort dropdown fails`)
+  `BUG_001: [Filter] The product filter dropdown does not work on the main dashboard`)
 * `Module / Feature` — Affected feature
-* `Environment & Test Data` — Browser/version, URL, credentials/inputs
 * `Preconditions` — State before reproducing
 * `Steps to Reproduce` — Numbered steps to recreate the defect reliably
 * `Expected Result` — What should happen
 * `Actual Result` — What actually happens
-* `Severity & Priority` — Rating + short reason (e.g., `Severity: Major`, `Priority: High`)
+* `Severity` — Rating (`Blocker`, `Critical`, `Major`, `Minor`) + brief technical/user impact reason
+* `Priority` — Rating (`High`, `Medium`, `Low`) + brief business/urgency reason
+* `Test Data & Environment` — Browser/version, OS, URL, credentials/inputs used
 * `Evidence` — Screenshot/attachment reference
 * `Retest Status` — Status after re-test where possible (e.g., `Open`, `Retested - Failed`, `Retested - Passed`)
 
@@ -111,10 +121,12 @@
   to test cases and defects.
 
 * **Columns & Values:**
+* `SN` — Serial number (`1, 2, 3...`)
 * `Requirement ID` — Requirement or feature flow ID (e.g., `REQ-01`)
-* `Requirement / Flow` — Short description of requirement or workflow
+* `Requirement / Flow Description` — Short description of requirement or workflow
 * `Scenario ID(s)` — Linked scenario ID (s)
 * `Test Case ID(s)` — Linked test case ID (s)
+* `Test Case Title` — Linked test case title (s)
 * `Execution Status` — `Pass`, `Fail`, `Blocked`, or `Pending`
 * `Bug ID(s)` — Linked defect ID (s) or `None`
 
