@@ -16,8 +16,8 @@ pulled onto `public`.**
 |:------------|:------------------------------------------------------------------|:-------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
 | **Phase 0** | Repo structure, `.gitignore`, `.env.example`, `README.md`         | **100% Scaffolded**                                                | Copy `.env.example` -> `.env`, add real ReqRes key, set up `origin` & `public` remotes                                                 |
 | **Phase 1** | **Task 1:** Test Plan (all 13 mandatory sections)                 | **100% Authored** (`Test-Plan.md`)                                 | Set candidate/env details in `scripts/report-data.json`, run `generate:docs`, export `.pdf`                                            |
-| **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Not Executed`)                      |
-| **Phase 3** | **Task 4 (MANUAL):** Execute `TC_001–TC_030` in browser + Bugs    | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `RTM.pdf`**) |
+| **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Pending`)                           |
+| **Phase 3** | **Task 4 (MANUAL):** Execute `TC_001–TC_030` in browser + Bugs    | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
 | **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run Collection Runner, capture PNGs, save runner JSON or update `report-data.json`, regenerate & export `.pdf`                         |
 | **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`10` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                           |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                        |
@@ -37,14 +37,15 @@ pulled onto `public`.**
 | File / Artifact                                                 | First Created / Committed                           | Updated Again In                                  | Why It Updates Later & What To Do                                                                                                                                                                                                                                         |
 |:----------------------------------------------------------------|:----------------------------------------------------|:--------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`scripts/report-data.json`** *(workbench `main` only)*        | Phase 1 (Commit 2)                                  | **Phases 3, 4, 5**                                | Holds `candidate` (Phase 1), `manualExecution.results` + `bugs` (Phase 3), `postman` fallback metrics (Phase 4), and `jmeter` config/conclusion (Phase 5).                                                                                                                |
-| **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Not Executed` | **Phase 3 (Commit 4)**                            | After filling `TC_001–TC_030` in `report-data.json`, running `npm run generate:docs` automatically updates `Manual Status` (`Pass`/`Fail`/`Blocked`) and `TOTAL` (`30/30 Executed`) in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.** |
+| **`documentation/test-cases/Test-Cases.xlsx` & `.pdf`**         | Phase 2 (Commit 3) — initially shows `Pending`      | **Phase 3 (Commit 4)**                            | After filling `TC_001–TC_030` in `report-data.json`, running `npm run generate:docs` updates `Actual Result`, `Status`, and `Remarks / Bug ID` in `Test-Cases.xlsx`. **Re-export `Test-Cases.pdf` in LibreOffice Calc and push both in Commit 4.**          |
+| **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Pending`      | **Phase 3 (Commit 4)**                            | After filling `TC_001–TC_030` in `report-data.json`, running `npm run generate:docs` automatically updates `Execution Status` (`Pass`/`Fail`/`Blocked`) and `Bug ID(s)` in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.**              |
 | **`documentation/test-plan/Test-Plan.docx` & `.pdf`**           | Phase 1 (Commit 2)                                  | Only if `candidate` or tool versions change later | If you edit `candidate` in `report-data.json` after Commit 2, re-run `npm run generate:docs`, re-export `Test-Plan.pdf`, and update `public` using **Part D**.                                                                                                            |
 | **`documentation/test-scenarios/Test-Scenarios.xlsx` & `.pdf`** | Phase 2 (Commit 3)                                  | Only if scenarios are refined later               | If `Test-Scenarios.md` changes after Commit 3, re-run `npm run generate:docs`, re-export `Test-Scenarios.pdf`, and update `public` using **Part D**.                                                                                                                      |
 | **`README.md`**                                                 | Pre-authored on `main`                              | **Phase 7 (Commit 8)**                            | Update `<your-repo-url>` and verify all deliverable links once every report/evidence folder is finalized; pushed to `public` in Commit 8.                                                                                                                                 |
 
 > **Important Note on `npm run generate:docs`:** Running `cd scripts && npm run generate:docs && cd ..` regenerates
 > **all** `.docx` and `.xlsx` files from `main`. Follow the exact `git add` and `git checkout main -- ...` paths in each
-> Commit step below so you only publish finished deliverables for that phase (plus `RTM.xlsx`/`.pdf` in Commit 4), and
+> Commit step below so you only publish finished deliverables for that phase (plus `Test-Cases` and `RTM` in Commit 4), and
 > always re-export `.pdf` from LibreOffice for every `.xlsx`/`.docx` updated in that phase.
 
 ---
@@ -439,8 +440,7 @@ cd scripts && npm run generate:docs && cd ..
 
 2. Open `Test-Scenarios.xlsx`, `Test-Cases.xlsx`, and `RTM.xlsx` in **LibreOffice Calc**, verify column widths/wrapping
    (Landscape -> Fit to 1 page wide), and **Export as PDF** to `Test-Scenarios.pdf`, `Test-Cases.pdf`, and `RTM.pdf`. *(
-   Note: At this stage `RTM` shows `Not Executed` because manual testing happens next in Phase 3; `RTM.xlsx` and
-   `RTM.pdf` will be updated again and re-committed in Commit 4!)*
+   Note: At this stage `RTM` shows `Pending` because manual testing happens next in Phase 3; `Test-Cases` and `RTM` will be updated again and re-committed in Commit 4!)*
 
 On `main` — stage Phase 2 files:
 
@@ -512,9 +512,9 @@ git checkout main
      `Test-Cases.md`) cover your 5 in-scope modules (`REQ_01`–`REQ_05`) plus negative, boundary, and validation tests
      (`TC_005–TC_007`, `TC_011`, `TC_017–TC_018`, `TC_024`, `TC_028–TC_029`), and all 30 run directly on
      `https://automationexercise.com/`. Keep all 30 keys (`TC_001–TC_030`) in `scripts/report-data.json`.
-> 3. **Updates `RTM.xlsx` & `RTM.pdf` Again:** Running `npm run generate:docs` after filling `scripts/report-data.json`
-     updates `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, **and `RTM.xlsx`** (replacing `Not Executed` with
-     `Pass`/`Fail`/`Blocked` and updating the `TOTAL` row to `30/30 Executed`). Be sure to **re-export `RTM.pdf`
+> 3. **Updates `Test-Cases.xlsx` & `RTM.xlsx` Again:** Running `npm run generate:docs` after filling `scripts/report-data.json`
+     updates `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, **`Test-Cases.xlsx`** (Actual Result, Status, Remarks / Bug ID), **and `RTM.xlsx`** (replacing `Pending` with
+     `Pass`/`Fail`/`Blocked`, injecting `Bug ID(s)`, and updating the `TOTAL` row). Be sure to **re-export `Test-Cases.pdf` and `RTM.pdf`
      alongside the other two PDFs**!
 
 1. Follow [Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md) to execute **all 30 cases (`TC_001 – TC_030`)** manually in Chrome/Firefox on `https://automationexercise.com/`, and save genuine `.png` screenshots in `evidence/screenshots/` (e.g., `TC_002_account_created.png`, `TC_026_order_placed.png`, `BUG_001_cart_negative_qty.png`).
@@ -523,50 +523,50 @@ git checkout main
       values, re-test to confirm reproducibility, and log only genuinely observed defects (never invent fake bugs).
 2. Open `scripts/report-data.json` and update:
     * **`manualExecution.results` (`TC_001`–`TC_030`):** set `"status"` to `"Pass"`, `"Fail"`, or `"Blocked"`, write
-      your exact observed `"actualResult"`, and set `"bugId"` (e.g., `"BUG_001"`, or `"—"` if passed).
+      your exact observed `"actualResult"`, and set `"bugId"` (e.g., `"BUG_001"`, or `"None"` if passed).
     * **`bugs` array:** leave `[]` if zero defects occurred, or add one object per genuinely observed bug using these
       exact keys (read by `scripts/generate-docs.mjs`):
       ```json
       {
         "bugId": "BUG_001",
-        "summary": "Short title of defect",
+        "title": "BUG_001: [Shopping Cart] Short title of defect",
         "module": "Shopping Cart",
-        "environment": "Chrome on Linux — https://automationexercise.com",
         "preconditions": "User on /product_details/1",
-        "steps": "1. Enter -1 in quantity. 2. Click Add to cart.",
+        "steps": "1. Enter -1 in quantity.\n2. Click Add to cart.",
         "expectedResult": "System rejects non-positive quantity.",
         "actualResult": "Record exact behavior observed live.",
-        "severity": "Major",
-        "priority": "Medium",
-        "status": "Open",
-        "screenshot": "evidence/screenshots/BUG_001.png"
+        "severity": "Major — Technical/user impact reason",
+        "priority": "Medium — Business/urgency reason",
+        "environment": "Chrome on macOS — https://automationexercise.com | Test Data: Quantity = -1",
+        "screenshot": "evidence/screenshots/BUG_001.png",
+        "retestStatus": "Open"
       }
       ```
     * *(Note: You only edit `scripts/report-data.json` — you do NOT need to manually edit
       `Manual-Test-Execution-Report.md` or `Bug-Reports.md`, which are workbench templates never pulled onto `public`.)*
-3. Regenerate `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx` automatically from
+3. Regenerate `Test-Cases.xlsx`, `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx` automatically from
    `scripts/report-data.json`:
 
 ```bash
 cd scripts && npm run generate:docs && cd ..
 ```
 
-4. Open **all 3** updated `.xlsx` files (`Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx`) in
-   LibreOffice Calc, verify that `Not Executed` is gone from `RTM.xlsx` and `Manual-Test-Execution-Report.xlsx`, check
-   Landscape 1-page-wide layout, and **Export as PDF** (`Manual-Test-Execution-Report.pdf`, `Bug-Reports.pdf`,
+4. Open **all 4** updated `.xlsx` files (`Test-Cases.xlsx`, `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx`) in
+   LibreOffice Calc, verify that `Pending` is gone from executed rows, check
+   Landscape 1-page-wide layout, and **Export as PDF** (`Test-Cases.pdf`, `Manual-Test-Execution-Report.pdf`, `Bug-Reports.pdf`,
    `RTM.pdf`). *(If you also updated `Test-Scenarios.md` since Commit 3, re-export `Test-Scenarios.pdf` and push it via
    Part D.)*
 
 On `main` — stage Phase 3 files:
 
 ```bash
-git add scripts/report-data.json documentation/execution-reports/ documentation/bug-reports/ documentation/rtm/ evidence/screenshots/
+git add scripts/report-data.json documentation/test-cases/ documentation/execution-reports/ documentation/bug-reports/ documentation/rtm/ evidence/screenshots/
 ```
 
 On `main` — commit:
 
 ```bash
-git commit -m "docs(manual-qa): record manual execution results, bugs, RTM status, and screenshots"
+git commit -m "docs(manual-qa): record manual execution results, bugs, test case statuses, RTM status, and screenshots"
 ```
 
 On `main` — push to `origin`:
@@ -581,10 +581,10 @@ On `public` — switch to `public`:
 git checkout public
 ```
 
-On `public` — pull clean Phase 3 deliverables (including the updated `RTM.xlsx` and `RTM.pdf`) from `main`:
+On `public` — pull clean Phase 3 deliverables (including updated `Test-Cases.xlsx`/`.pdf` and `RTM.xlsx`/`.pdf`) from `main`:
 
 ```bash
-git checkout main -- documentation/execution-reports/Manual-Test-Execution-Report.xlsx documentation/execution-reports/Manual-Test-Execution-Report.pdf documentation/bug-reports/Bug-Reports.xlsx documentation/bug-reports/Bug-Reports.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf evidence/screenshots/
+git checkout main -- documentation/test-cases/Test-Cases.xlsx documentation/test-cases/Test-Cases.pdf documentation/execution-reports/Manual-Test-Execution-Report.xlsx documentation/execution-reports/Manual-Test-Execution-Report.pdf documentation/bug-reports/Bug-Reports.xlsx documentation/bug-reports/Bug-Reports.pdf documentation/rtm/RTM.xlsx documentation/rtm/RTM.pdf evidence/screenshots/
 ```
 
 On `public` — commit (**Case 1**):

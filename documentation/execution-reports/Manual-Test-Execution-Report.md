@@ -1,52 +1,57 @@
 # MANUAL TEST EXECUTION REPORT
 
 **Document ID:** EXEC-QA-2026-001  
-**Application Under Test:** `https://automationexercise.com/`  
-**Execution Status:** Ready for Phase 3 Manual Browser Run *(Replace `Pending` with `Pass` / `Fail` / `Blocked` and actual observations after executing each TC in the browser, then run `npm run generate:docs` inside `scripts/` to update `.xlsx` & `.pdf`)*  
+**Application Under Test:** `https://automationexercise.com/`
 
 ## Execution Summary
-| Metric | Count |
-| :--- | :---: |
+
+| Metric | Value |
+| :--- | :--- |
+| **Project / Module Name** | Automation Exercise E-Commerce Platform (`REQ_01` – `REQ_05`) |
+| **Execution Dates** | 2026-11-21 |
+| **Environment Summary** | Chrome / Firefox on macOS — `https://automationexercise.com` |
 | **Total Test Cases** | 30 |
-| **Passed** | 0 *(Update after run)* |
-| **Failed** | 0 *(Update after run)* |
-| **Blocked** | 0 *(Update after run)* |
-| **Pending** | 30 |
-| **Pass Percentage** | 0% |
+| **Passed** | 0 *(Injected automatically from `scripts/report-data.json`)* |
+| **Failed** | 0 *(Injected automatically from `scripts/report-data.json`)* |
+| **Blocked** | 0 *(Injected automatically from `scripts/report-data.json`)* |
+| **Pass Rate (%)** | 0% |
+| **Abbreviation Legend** | `REQ` = Requirement, `TS` = Test Scenario, `TC` = Test Case, `BUG` = Defect ID, `N/A` = Not Applicable |
+| **Key Observations / Blockers** | No environment blockers encountered; update from `scripts/report-data.json` after browser execution. |
+| **Evidence References** | `evidence/screenshots/` |
 
 ---
 
 ## Detailed Execution Log
 
-| Test Case ID | Title | Priority | Expected Result | Actual Result (Record During Browser Run) | Status | Bug ID (If Failed) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| TC_001 | Verify Home Page loads successfully | High | Home page loads with logo & nav links | Pending manual verification | Pending | — |
-| TC_002 | Register new user with valid details | High | `ACCOUNT CREATED!` and `Logged in as` shown | Pending manual verification | Pending | — |
-| TC_003 | Delete newly created user account | High | `ACCOUNT DELETED!` displayed | Pending manual verification | Pending | — |
-| TC_004 | Register with already existing email | High | `Email Address already exist!` error shown | Pending manual verification | Pending | — |
-| TC_005 | Signup with empty Name field | Medium | HTML5 required field error blocks submit | Pending manual verification | Pending | — |
-| TC_006 | Signup with invalid email format | Medium | Browser email validation blocks submit | Pending manual verification | Pending | — |
-| TC_007 | Account creation missing mandatory address fields | Medium | Form blocks submit on missing fields | Pending manual verification | Pending | — |
-| TC_008 | Login with valid email and password | High | Navbar shows `Logged in as <username>` | Pending manual verification | Pending | — |
-| TC_009 | Login with incorrect password | High | `Your email or password is incorrect!` shown | Pending manual verification | Pending | — |
-| TC_010 | Login with unregistered email | High | `Your email or password is incorrect!` shown | Pending manual verification | Pending | — |
-| TC_011 | Login with blank email and password | Medium | Browser required field validation triggers | Pending manual verification | Pending | — |
-| TC_012 | Logout authenticated user | High | Redirects to `/login`, session cleared | Pending manual verification | Pending | — |
-| TC_013 | Verify All Products page and product list | Medium | `ALL PRODUCTS` and product cards visible | Pending manual verification | Pending | — |
-| TC_014 | View single Product Detail page | Medium | Product Name, Price, Category, Brand shown | Pending manual verification | Pending | — |
-| TC_015 | Search product with valid keyword | High | `SEARCHED PRODUCTS` displays `Blue Top` | Pending manual verification | Pending | — |
-| TC_016 | Search product with partial category keyword | Medium | Matching `Tshirt` products listed | Pending manual verification | Pending | — |
-| TC_017 | Search with non-existent product keyword | Medium | Zero product cards, no error/crash | Pending manual verification | Pending | — |
-| TC_018 | Search with empty keyword | Low | Handled gracefully without HTTP 500 | Pending manual verification | Pending | — |
-| TC_019 | Filter products by Category sidebar | Low | `WOMEN - DRESS PRODUCTS` displayed | Pending manual verification | Pending | — |
-| TC_020 | Filter products by Brand sidebar | Low | `BRAND - POLO PRODUCTS` displayed | Pending manual verification | Pending | — |
-| TC_021 | Add single product to Cart from Products page | High | Cart shows `Blue Top`, Qty `1`, `Rs. 500` | Pending manual verification | Pending | — |
-| TC_022 | Add two distinct products to Cart | High | Cart shows 2 rows with accurate totals | Pending manual verification | Pending | — |
-| TC_023 | Add product with boundary quantity = 4 | Medium | Cart shows Qty `4` and Total `Rs. 2000` | Pending manual verification | Pending | — |
-| TC_024 | Boundary test quantity = 0 or negative in Product Detail | Medium | Rejects non-positive quantity `0` / `-1` | Pending manual verification | Pending | — |
-| TC_025 | Remove product from Cart | High | Item removed; `Cart is empty!` shown | Pending manual verification | Pending | — |
-| TC_026 | Complete Checkout and Payment as logged-in user | High | `ORDER PLACED!` shown and Cart cleared | Pending manual verification | Pending | — |
-| TC_027 | Attempt Checkout as guest user | Medium | Modal prompts `Register / Login` | Pending manual verification | Pending | — |
-| TC_028 | Payment form with blank card fields | Medium | Required validation prevents submission | Pending manual verification | Pending | — |
-| TC_029 | Payment form with invalid card number / non-numeric CVC | Low | Rejects invalid card/CVC/month format | Pending manual verification | Pending | — |
-| TC_030 | Download Invoice after Order Placement | Low | `invoice.txt` downloads cleanly | Pending manual verification | Pending | — |
+| Test Case ID | Scenario ID | Module / Feature | Test Case Title | Environment | Actual Result | Status | Bug ID |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| TC_001 | TS_REG_01 | User Registration | Verify Home Page loads successfully | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_002 | TS_REG_01 | User Registration | Register new user with valid details | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_003 | TS_REG_01 | User Registration | Delete newly created user account | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_004 | TS_REG_02 | User Registration | Register with already existing email | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_005 | TS_REG_03 | User Registration | Signup with empty Name field | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_006 | TS_REG_03 | User Registration | Signup with invalid email format | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_007 | TS_REG_03 | User Registration | Account creation missing mandatory address fields | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_008 | TS_LOGIN_01 | Authentication | Login with valid email and password | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_009 | TS_LOGIN_02 | Authentication | Login with incorrect password | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_010 | TS_LOGIN_02 | Authentication | Login with unregistered email | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_011 | TS_LOGIN_03 | Authentication | Login with blank email and password | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_012 | TS_LOGIN_03 | Authentication | Logout authenticated user | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_013 | TS_PROD_01 | Products & Search | Verify All Products page and product list | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_014 | TS_PROD_01 | Products & Search | View single Product Detail page | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_015 | TS_PROD_02 | Products & Search | Search product with valid keyword | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_016 | TS_PROD_02 | Products & Search | Search product with partial category keyword | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_017 | TS_PROD_03 | Products & Search | Search with non-existent product keyword | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_018 | TS_PROD_03 | Products & Search | Search with empty keyword | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_019 | TS_PROD_04 | Products & Search | Filter products by Category sidebar | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_020 | TS_PROD_04 | Products & Search | Filter products by Brand sidebar | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_021 | TS_CART_01 | Shopping Cart | Add single product to Cart from Products page | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_022 | TS_CART_01 | Shopping Cart | Add two distinct products to Cart | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_023 | TS_CART_02 | Shopping Cart | Add product with boundary quantity = 4 | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_024 | TS_CART_02 | Shopping Cart | Boundary test quantity = 0 or negative in Product Detail | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_025 | TS_CART_03 | Shopping Cart | Remove product from Cart | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_026 | TS_CHK_01 | Checkout & Payment | Complete Checkout and Payment as logged-in user | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_027 | TS_CHK_02 | Checkout & Payment | Attempt Checkout as guest user | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_028 | TS_CHK_03 | Checkout & Payment | Payment form with blank card fields | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_029 | TS_CHK_03 | Checkout & Payment | Payment form with invalid card number / non-numeric CVC | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |
+| TC_030 | TS_CHK_01 | Checkout & Payment | Download Invoice after Order Placement | Chrome / Firefox on macOS — `https://automationexercise.com` | Pending manual verification | Pending | None |

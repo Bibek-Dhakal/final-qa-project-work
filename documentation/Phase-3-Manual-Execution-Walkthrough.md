@@ -47,7 +47,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_001": {
     "status": "Pass",
     "actualResult": "Home page loaded with HTTP 200; Automation Exercise logo, navigation bar, and Features Items rendered cleanly.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -61,7 +61,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_002": {
     "status": "Pass",
     "actualResult": "Account created successfully for pratishtha.manual.01@example.com; 'ACCOUNT CREATED!' displayed and navbar showed 'Logged in as Pratishtha QA'.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -77,7 +77,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_004": {
     "status": "Pass",
     "actualResult": "Registration blocked; red error message 'Email Address already exist!' displayed under New User Signup form.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -91,7 +91,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_005": {
     "status": "Pass",
     "actualResult": "Browser HTML5 validation prevented form submission and displayed 'Please fill out this field.' on the empty Name input.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -105,7 +105,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_006": {
     "status": "Pass",
     "actualResult": "Browser email validation blocked submission and prompted to include an '@' in the email address.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -119,7 +119,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_007": {
     "status": "Pass",
     "actualResult": "Form scrolled to first empty mandatory field (First name) and blocked account creation with HTML5 required validation.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -137,7 +137,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_009": {
     "status": "Pass",
     "actualResult": "Login failed as expected; red error message 'Your email or password is incorrect!' displayed.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -151,7 +151,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_010": {
     "status": "Pass",
     "actualResult": "Unregistered login rejected; 'Your email or password is incorrect!' displayed.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -165,7 +165,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_011": {
     "status": "Pass",
     "actualResult": "HTML5 required validation blocked blank login submission on Email Address input.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -179,7 +179,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_008": {
     "status": "Pass",
     "actualResult": "Authenticated successfully and redirected to Home page; navbar displayed 'Logged in as Pratishtha QA'.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -193,7 +193,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_012": {
     "status": "Pass",
     "actualResult": "User session terminated; redirected to /login and navbar reverted to 'Signup / Login'.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -211,7 +211,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_013": {
     "status": "Pass",
     "actualResult": "/products loaded with 'ALL PRODUCTS' heading and full product catalogue grid with prices and images.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -225,7 +225,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_014": {
     "status": "Pass",
     "actualResult": "/product_details/1 displayed Blue Top, Category, Rs. 500, Availability, Condition, and Brand Polo.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -239,7 +239,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_015": {
     "status": "Pass",
     "actualResult": "'SEARCHED PRODUCTS' heading appeared and returned matching 'Blue Top' product card.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -253,7 +253,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_016": {
     "status": "Pass",
     "actualResult": "Search for 'Tshirt' returned multiple matching T-shirt product cards under SEARCHED PRODUCTS.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -267,7 +267,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_017": {
     "status": "Pass",
     "actualResult": "'SEARCHED PRODUCTS' section rendered cleanly with zero product cards and no application error.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -281,7 +281,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_018": {
     "status": "Pass",
     "actualResult": "Empty search submitted gracefully with HTTP 200 and no server error or UI crash.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -295,7 +295,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_019": {
     "status": "Pass",
     "actualResult": "Navigated to /category_products/1 and displayed 'WOMEN - DRESS PRODUCTS' with filtered dress items.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -309,7 +309,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_020": {
     "status": "Pass",
     "actualResult": "Navigated to /brand_products/Polo and displayed 'BRAND - POLO PRODUCTS' with Polo-branded items.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -327,7 +327,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_021": {
     "status": "Pass",
     "actualResult": "/view_cart displayed Blue Top with Price Rs. 500, Quantity 1, and Total Rs. 500.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -341,7 +341,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_022": {
     "status": "Pass",
     "actualResult": "Cart displayed 2 distinct rows (Blue Top Rs. 500 and Men Tshirt Rs. 400), each with Quantity 1 and matching totals.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -355,7 +355,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_025": {
     "status": "Pass",
     "actualResult": "Clicking the delete button removed items from cart and displayed 'Cart is empty!' message.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -369,7 +369,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_023": {
     "status": "Pass",
     "actualResult": "Cart displayed Blue Top with Quantity 4 and calculated Total Rs. 2000 (4 x Rs. 500).",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -406,7 +406,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_027": {
     "status": "Pass",
     "actualResult": "Guest checkout blocked; modal appeared prompting 'Register / Login account to proceed on checkout.'",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -422,7 +422,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_026": {
     "status": "Pass",
     "actualResult": "Delivery/Billing addresses verified; valid dummy payment completed and 'ORDER PLACED!' confirmation displayed.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -436,7 +436,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_030": {
     "status": "Pass",
     "actualResult": "Clicking 'Download Invoice' downloaded invoice.txt cleanly with non-zero file size containing order details.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -452,7 +452,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_028": {
     "status": "Pass",
     "actualResult": "HTML5 required field validation prevented submission and highlighted Name on Card.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -486,7 +486,7 @@ Running `TC_001–TC_030` strictly numerically forces you to register and re-log
   "TC_003": {
     "status": "Pass",
     "actualResult": "Clicked Delete Account; 'ACCOUNT DELETED!' confirmation displayed and user session terminated.",
-    "bugId": "—"
+    "bugId": "None"
   }
   ```
 
@@ -502,31 +502,17 @@ Example structure (adjust `actualResult` and `screenshot` to match what you trul
 "bugs": [
   {
     "bugId": "BUG_001",
-    "summary": "Shopping Cart accepts zero and negative product quantities from Product Detail page",
-    "module": "Shopping Cart",
-    "environment": "Chrome on macOS — https://automationexercise.com",
+    "title": "BUG_001: [Shopping Cart] Cart accepts zero and negative product quantities from Product Detail page",
+    "module": "Shopping Cart (REQ_04)",
     "preconditions": "User is on /product_details/1 (Blue Top, Rs. 500)",
-    "steps": "1. Clear the #quantity input field. 2. Enter -1 (or 0). 3. Click 'Add to cart'. 4. Click 'View Cart'.",
+    "steps": "1. Clear the #quantity input field.\n2. Enter -1 (or 0).\n3. Click 'Add to cart'.\n4. Click 'View Cart'.",
     "expectedResult": "System rejects non-positive quantities (<= 0) with a clear validation error and prevents adding invalid cart rows.",
-    "actualResult": "Product is added to cart with Quantity -1 and Total Rs. -500 (or 0) without any validation error.",
-    "severity": "Major",
-    "priority": "Medium",
-    "status": "Open",
-    "screenshot": "evidence/screenshots/BUG_001_cart_negative_qty.png"
-  },
-  {
-    "bugId": "BUG_002",
-    "summary": "Payment form accepts non-numeric card/CVC values and invalid expiry month (> 12)",
-    "module": "Checkout & Payment",
-    "environment": "Chrome on macOS — https://automationexercise.com",
-    "preconditions": "Logged-in user has an item in cart and has navigated to /payment",
-    "steps": "1. Enter 'Test User' in Name on Card. 2. Enter 'abc' in Card Number, 'xyz' in CVC, '13' in Expiry Month, and '2028' in Year. 3. Click 'Pay and Confirm Order'.",
-    "expectedResult": "System validates numeric card number length, numeric CVC, and expiry month between 01 and 12, blocking submission on invalid values.",
-    "actualResult": "Form accepts non-numeric card ('abc'), non-numeric CVC ('xyz'), and month '13', redirecting to /payment_done with 'ORDER PLACED!'.",
-    "severity": "Major",
-    "priority": "Medium",
-    "status": "Open",
-    "screenshot": "evidence/screenshots/BUG_002_payment_invalid_card.png"
+    "actualResult": "Product is added to cart with Quantity -1 and negative Total Rs. -500 (or Quantity 0 / Rs. 0) without any validation error.",
+    "severity": "Major — Corrupts cart quantity and produces invalid negative line/order totals",
+    "priority": "Medium — Breaks e-commerce pricing integrity, though requires deliberate non-positive user input",
+    "environment": "Chrome (Latest) on macOS — https://automationexercise.com/product_details/1 | Test Data: Blue Top, Quantity = -1, 0",
+    "screenshot": "evidence/screenshots/BUG_001_cart_negative_qty.png",
+    "retestStatus": "Open"
   }
 ]
 ```
@@ -541,9 +527,10 @@ Once all 30 keys (`TC_001`–`TC_030`) and `bugs` are filled in `scripts/report-
    ```bash
    cd scripts && npm run generate:docs && cd ..
    ```
-2. Open **all 3** updated `.xlsx` files in **LibreOffice Calc**:
+2. Open **all 4** updated `.xlsx` files in **LibreOffice Calc**:
+   * `documentation/test-cases/Test-Cases.xlsx`
    * `documentation/execution-reports/Manual-Test-Execution-Report.xlsx`
    * `documentation/bug-reports/Bug-Reports.xlsx`
    * `documentation/rtm/RTM.xlsx`
-3. Verify `"Not Executed"` is completely gone, check Landscape -> Fit to 1 page wide, and **Export as PDF** for all 3 (`Manual-Test-Execution-Report.pdf`, `Bug-Reports.pdf`, `RTM.pdf`).
+3. Verify `"Pending"` is completely gone from executed rows, check Landscape -> Fit to 1 page wide, and **Export as PDF** for all 4 (`Test-Cases.pdf`, `Manual-Test-Execution-Report.pdf`, `Bug-Reports.pdf`, `RTM.pdf`).
 4. Return to [CAPSTONE-EXECUTION-AND-AUTHENTICITY-GUIDE.md](CAPSTONE-EXECUTION-AND-AUTHENTICITY-GUIDE.md#commit-4--phase-3-manual-test-execution-bug-reports--evidence-screenshots-done-manually-in-browser) and run the Commit 4 git commands for `main` and `public`.

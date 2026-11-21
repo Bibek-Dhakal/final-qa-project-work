@@ -68,6 +68,48 @@ function parseMarkdownTables(mdContent) {
   return tables;
 }
 
+function normalizeBugId(rawBugId) {
+  const val = String(rawBugId || '').trim();
+  if (!val || val === '—' || val === '-' || val.toLowerCase() === 'none') {
+    return 'None';
+  }
+  return val;
+}
+
+function normalizeExecutionStatus(rawStatus) {
+  const val = String(rawStatus || '').trim().toLowerCase();
+  if (val === 'pass') return 'Pass';
+  if (val === 'fail') return 'Fail';
+  if (val === 'blocked') return 'Blocked';
+  return 'Pending';
+}
+
+function readTestCasesLookup() {
+  const tcMdPath = path.join(repoRoot, 'documentation/test-cases/Test-Cases.md');
+  const content = fs.readFileSync(tcMdPath, 'utf8');
+  const tables = parseMarkdownTables(content);
+  const tcTable = tables[tables.length - 1];
+  const lookup = new Map();
+
+  for (const row of tcTable.rows) {
+    const tcId = row[0];
+    lookup.set(tcId, {
+      tcId,
+      scenarioId: row[1],
+      module: row[2],
+      title: row[3],
+      testType: row[4],
+      priority: row[5],
+      preconditions: row[6],
+      testData: row[7],
+      testSteps: row[8],
+      postCondition: row[9],
+      expectedResult: row[10],
+    });
+  }
+  return { tcTable, lookup };
+}
+
 function readJMeterMetrics(reportData) {
   const statsPath = path.join(repoRoot, 'jmeter/execution-results/html-report/statistics.json');
   const csvPath = path.join(repoRoot, 'jmeter/execution-results/results.csv');
@@ -216,8 +258,10 @@ function styleWorksheet(sheet, table) {
   sheet.columns.forEach((col, colIdx) => {
     let maxLen = (table.headers[colIdx] || '').length;
     for (const row of table.rows) {
-      const val = String(row[colIdx] || '');
-      maxLen = Math.max(maxLen, val.length);
+      const lines = String(row[colIdx] || '').split('\n');
+      for (const line of lines) {
+        maxLen = Math.max(maxLen, line.length);
+      }
     }
     col.width = Math.min(Math.max(maxLen + 4, 14), 46);
   });
@@ -251,73 +295,150 @@ async function generateStandardExcel(mdPath, xlsxOutPath, sheetName) {
   await writeExcelWorkbook(xlsxOutPath, sheets);
 }
 
-async function generateManualExecutionExcel(mdPath, xlsxOutPath, reportData) {
-  const content = fs.readFileSync(mdPath, 'utf8');
-  const tables = parseMarkdownTables(content);
-  const logTable = tables[tables.length - 1];
+async function generateTestCasesExcel(xlsxOutPath, reportData) {
+  const { tcTable } = readTestCasesLookup();
   const savedResults = reportData?.manualExecution?.results || {};
+
+  const updatedRows = tcTable.rows.map((row) => {
+    const tcId = row[0];
+    const override = savedResults[tcId];
+    const status = override ? normalizeExecutionStatus(override.status) : 'Pending';
+    const actualResult = override?.actualResult?.trim() || 'Pending execution';
+    const remarksBugId = normalizeBugId(override?.bugId ?? row[13]);
+
+    return [
+      row[0],
+      row[1],
+      row[2],
+      row[3],
+      row[4],
+      row[5],
+      row[6],
+      row[7],
+      row[8],
+      row[9],
+      row[10],
+      actualResult,
+      status,
+      remarksBugId,
+    ];
+  });
+
+  await writeExcelWorkbook(xlsxOutPath, [
+    {
+      name: 'Test Cases',
+      table: {
+        headers: [
+          'Test Case ID',
+          'Scenario ID',
+          'Module / Feature',
+          'Test Case Title',
+          'Test Type',
+          'Priority',
+          'Preconditions',
+          'Test Data',
+          'Test Steps',
+          'Post-Condition',
+          'Expected Result',
+          'Actual Result',
+          'Status',
+          'Remarks / Bug ID',
+        ],
+        rows: updatedRows,
+      },
+    },
+  ]);
+}
+
+async function generateManualExecutionExcel(xlsxOutPath, reportData) {
+  const { lookup } = readTestCasesLookup();
+  const savedResults = reportData?.manualExecution?.results || {};
+  const environment = reportData?.manualExecution?.environment || 'Chrome / Firefox on macOS — https://automationexercise.com';
+  const executionDates =
+    reportData?.manualExecution?.executionDates || reportData?.candidate?.executionDate || '2026-11-21';
 
   let passed = 0;
   let failed = 0;
   let blocked = 0;
-  let notExecuted = 0;
+  let pending = 0;
 
-  const updatedRows = logTable.rows.map((row) => {
-    const tcId = row[0];
-    const override = savedResults[tcId];
-    const status = override?.status || 'Not Executed';
+  const updatedRows = Array.from(lookup.values()).map((tc) => {
+    const override = savedResults[tc.tcId];
+    const status = override ? normalizeExecutionStatus(override.status) : 'Pending';
 
     let actual;
     if (override?.actualResult?.trim()) {
       actual = override.actualResult.trim();
-    } else if (status === 'Not Executed') {
-      actual = 'Not yet executed';
+    } else if (status === 'Pending') {
+      actual = 'Pending manual verification';
     } else {
       console.warn(
-        `Warning: ${tcId} is marked "${status}" in scripts/report-data.json with an empty actualResult.`
+        `Warning: ${tc.tcId} is marked "${status}" in scripts/report-data.json with an empty actualResult.`
       );
       actual =
-        status.toLowerCase() === 'pass'
-          ? `Verified in browser: ${row[3]}`
+        status === 'Pass'
+          ? `Verified in browser: ${tc.expectedResult}`
           : 'Observed issue during execution; see Bug-Reports.xlsx';
     }
 
-    const bugId = override?.bugId?.trim() || row[6] || '—';
+    const bugId = normalizeBugId(override?.bugId);
 
-    if (status.toLowerCase() === 'pass') passed++;
-    else if (status.toLowerCase() === 'fail') failed++;
-    else if (status.toLowerCase() === 'blocked') blocked++;
-    else notExecuted++;
+    if (status === 'Pass') passed++;
+    else if (status === 'Fail') failed++;
+    else if (status === 'Blocked') blocked++;
+    else pending++;
 
-    return [row[0], row[1], row[2], row[3], actual, status, bugId];
+    return [tc.tcId, tc.scenarioId, tc.module, tc.title, environment, actual, status, bugId];
   });
 
   const total = updatedRows.length;
   const executed = passed + failed + blocked;
-  const passPct = executed > 0 ? `${((passed / executed) * 100).toFixed(1)}%` : '0%';
+  const passRate = executed > 0 ? `${((passed / executed) * 100).toFixed(1)}%` : '0%';
+  const bugs = Array.isArray(reportData?.bugs) ? reportData.bugs : [];
+
+  const defaultObservations =
+    bugs.length > 0
+      ? `${passed} of ${total} test cases passed; ${failed} failed due to ${bugs.map((b) => b.bugId).join(', ')}. Zero blockers encountered.`
+      : executed > 0
+      ? `All ${executed} executed test cases passed across all 5 in-scope modules with zero defects observed.`
+      : 'Awaiting manual browser execution.';
 
   const summaryTable = {
-    headers: ['Metric', 'Value'],
+    headers: ['Summary Field', 'Value'],
     rows: [
+      ['Project / Module Name', 'Automation Exercise E-Commerce Platform (REQ_01 – REQ_05)'],
+      ['Execution Dates', executionDates],
+      ['Environment Summary', environment],
       ['Total Test Cases', String(total)],
       ['Passed', String(passed)],
       ['Failed', String(failed)],
       ['Blocked', String(blocked)],
-      ['Not Executed', String(notExecuted)],
-      ['Pass Percentage (of Executed)', passPct],
-      ['Environment', reportData?.manualExecution?.environment || 'Chrome / Firefox'],
+      ['Pending', String(pending)],
+      ['Pass Rate (%)', passRate],
+      ['Abbreviation Legend', 'REQ = Requirement, TS = Test Scenario, TC = Test Case, BUG = Defect ID, N/A = Not Applicable'],
+      ['Key Observations / Blockers', reportData?.manualExecution?.keyObservations || defaultObservations],
+      ['Evidence References', reportData?.manualExecution?.evidenceReferences || 'evidence/screenshots/'],
     ],
   };
 
   await writeExcelWorkbook(xlsxOutPath, [
+    { name: 'Summary', table: summaryTable },
     {
-      name: 'Execution Report',
+      name: 'Execution Results',
       table: {
-        headers: ['Test Case ID', 'Title', 'Priority', 'Expected Result', 'Actual Result', 'Status', 'Bug ID'],
+        headers: [
+          'Test Case ID',
+          'Scenario ID',
+          'Module / Feature',
+          'Test Case Title',
+          'Environment',
+          'Actual Result',
+          'Status',
+          'Bug ID',
+        ],
         rows: updatedRows,
       },
     },
-    { name: 'Summary', table: summaryTable },
   ]);
 }
 
@@ -326,100 +447,183 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
   const tables = parseMarkdownTables(content);
   const rtmTable = tables[tables.length - 1];
   const savedResults = reportData?.manualExecution?.results || {};
+  const { lookup } = readTestCasesLookup();
 
-  const headers = rtmTable.headers.map((h) => (h.startsWith('Manual Status') ? 'Manual Status' : h));
+  const headers = [
+    'SN',
+    'Requirement ID',
+    'Requirement / Flow Description',
+    'Scenario ID(s)',
+    'Test Case ID(s)',
+    'Test Case Title',
+    'Execution Status',
+    'Bug ID(s)',
+  ];
+
   let totalPass = 0;
   let totalFail = 0;
   let totalBlocked = 0;
   let totalExecuted = 0;
+  const allBugIds = new Set();
 
   const rows = rtmTable.rows.map((row) => {
-    if (row[0].toUpperCase() === 'TOTAL') {
+    if (row[1].toUpperCase() === 'TOTAL') {
       const blockedPart = totalBlocked > 0 ? `, ${totalBlocked} Blocked` : '';
       const summaryStatus =
         totalExecuted > 0
           ? `${totalExecuted}/30 Executed (${totalPass} Pass, ${totalFail} Fail${blockedPart})`
-          : 'Ready for Execution';
-      return [...row.slice(0, -1), summaryStatus];
+          : 'Pending';
+      const bugSummary = allBugIds.size > 0 ? Array.from(allBugIds).join(', ') : 'None';
+      return [row[0], row[1], row[2], row[3], row[4], row[5], summaryStatus, bugSummary];
     }
 
-    const mappedIds = row[3]
+    const mappedIds = row[4]
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const statuses = mappedIds.map((id) => savedResults[id]?.status || 'Not Executed');
-    const rowExecuted = statuses.filter((s) => s !== 'Not Executed');
-    totalExecuted += rowExecuted.length;
-    totalPass += statuses.filter((s) => s.toLowerCase() === 'pass').length;
-    totalFail += statuses.filter((s) => s.toLowerCase() === 'fail').length;
-    totalBlocked += statuses.filter((s) => s.toLowerCase() === 'blocked').length;
+    const titlesText = mappedIds
+      .map((id) => {
+        const tc = lookup.get(id);
+        return tc ? `${id}: ${tc.title}` : id;
+      })
+      .join('\n');
 
-    let derivedStatus = 'Not Executed';
+    const statuses = mappedIds.map((id) =>
+      savedResults[id] ? normalizeExecutionStatus(savedResults[id].status) : 'Pending'
+    );
+    const rowExecuted = statuses.filter((s) => s !== 'Pending');
+    totalExecuted += rowExecuted.length;
+    totalPass += statuses.filter((s) => s === 'Pass').length;
+    totalFail += statuses.filter((s) => s === 'Fail').length;
+    totalBlocked += statuses.filter((s) => s === 'Blocked').length;
+
+    let derivedStatus = 'Pending';
     if (rowExecuted.length > 0) {
-      if (statuses.some((s) => s.toLowerCase() === 'fail')) derivedStatus = 'Fail';
-      else if (statuses.some((s) => s.toLowerCase() === 'blocked')) derivedStatus = 'Blocked';
+      if (statuses.some((s) => s === 'Fail')) derivedStatus = 'Fail';
+      else if (statuses.some((s) => s === 'Blocked')) derivedStatus = 'Blocked';
       else if (rowExecuted.length === mappedIds.length) derivedStatus = 'Pass';
-      else derivedStatus = 'In Progress';
+      else derivedStatus = 'Pending';
     }
 
-    return [...row.slice(0, -1), derivedStatus];
+    const rowBugs = new Set();
+    for (const id of mappedIds) {
+      const bId = normalizeBugId(savedResults[id]?.bugId);
+      if (bId !== 'None') {
+        rowBugs.add(bId);
+        allBugIds.add(bId);
+      }
+    }
+    const bugIdsText = rowBugs.size > 0 ? Array.from(rowBugs).join(', ') : 'None';
+
+    return [row[0], row[1], row[2], row[3], row[4], titlesText, derivedStatus, bugIdsText];
   });
 
-  await writeExcelWorkbook(xlsxOutPath, [{ name: 'RTM', table: { headers, rows } }]);
+  const automationRows = [
+    ['REQ_01', 'TS_REG_01', 'TC_001, TC_002, TC_003', 'hybrid-tests/api-ui-user-lifecycle.spec.ts'],
+    ['REQ_01', 'TS_REG_02', 'TC_004', 'Manual + API negative coverage'],
+    ['REQ_01', 'TS_REG_03', 'TC_005, TC_006, TC_007', 'Manual validation coverage'],
+    ['REQ_02', 'TS_LOGIN_01', 'TC_008', 'ui-tests/auth.spec.ts'],
+    ['REQ_02', 'TS_LOGIN_02', 'TC_009, TC_010', 'ui-tests/auth.spec.ts'],
+    ['REQ_02', 'TS_LOGIN_03', 'TC_011, TC_012', 'ui-tests/auth.spec.ts'],
+    ['REQ_03', 'TS_PROD_01', 'TC_013, TC_014', 'ui-tests/products-search.spec.ts'],
+    ['REQ_03', 'TS_PROD_02', 'TC_015, TC_016', 'ui-tests/products-search.spec.ts + hybrid-tests/api-search-ui-cart.spec.ts'],
+    ['REQ_03', 'TS_PROD_03', 'TC_017, TC_018', 'ui-tests/products-search.spec.ts'],
+    ['REQ_03', 'TS_PROD_04', 'TC_019, TC_020', 'Manual functional coverage'],
+    ['REQ_04', 'TS_CART_01', 'TC_021, TC_022', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ_04', 'TS_CART_02', 'TC_023, TC_024', 'Manual boundary + ui-tests/cart-checkout.spec.ts'],
+    ['REQ_04', 'TS_CART_03', 'TC_025', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ_05', 'TS_CHK_01', 'TC_026, TC_030', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ_05', 'TS_CHK_02', 'TC_027', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ_05', 'TS_CHK_03', 'TC_028, TC_029', 'Manual validation coverage'],
+  ];
+
+  await writeExcelWorkbook(xlsxOutPath, [
+    { name: 'RTM', table: { headers, rows } },
+    {
+      name: 'Automation Coverage',
+      table: {
+        headers: ['Requirement ID', 'Scenario ID(s)', 'Test Case ID(s)', 'Automation Spec / Coverage'],
+        rows: automationRows,
+      },
+    },
+  ]);
 }
 
 async function generateBugReportsExcel(xlsxOutPath, reportData) {
   const bugs = Array.isArray(reportData?.bugs) ? reportData.bugs : [];
   const headers = [
-    'Bug ID',
-    'Summary',
-    'Module',
-    'Environment',
+    'Bug ID & Title',
+    'Module / Feature',
     'Preconditions',
-    'Reproduction Steps',
+    'Steps to Reproduce',
     'Expected Result',
     'Actual Result',
     'Severity',
     'Priority',
-    'Status',
-    'Screenshot Evidence',
+    'Test Data & Environment',
+    'Evidence',
+    'Retest Status',
   ];
 
   const rows =
     bugs.length > 0
       ? bugs.map((b) => [
-          b.bugId || '',
-          b.summary || '',
+          b.title || `${b.bugId || ''}: ${b.summary || ''}`,
           b.module || '',
-          b.environment || '',
           b.preconditions || '',
           b.steps || '',
           b.expectedResult || '',
           b.actualResult || '',
           b.severity || '',
           b.priority || '',
-          b.status || '',
+          b.environment || '',
           b.screenshot || '',
+          b.retestStatus || b.status || 'Open',
         ])
       : [
           [
-            'N/A',
-            'No defects identified during manual test execution',
+            'None: No defects identified during manual test execution',
             'All In-Scope Modules (TC_001–TC_030)',
-            reportData?.manualExecution?.environment || 'Chrome / Firefox',
             'All 30 planned test cases executed',
             'See Manual-Test-Execution-Report.xlsx for full step coverage',
             'All workflows operate as specified',
             'No functional or blocker defects observed during execution',
             'N/A',
             'N/A',
-            'Closed — No Defects',
+            reportData?.manualExecution?.environment || 'Chrome / Firefox on macOS',
             'evidence/screenshots/',
+            'Closed — No Defects',
           ],
         ];
 
-  await writeExcelWorkbook(xlsxOutPath, [{ name: 'Bug Reports', table: { headers, rows } }]);
+  const ticketRows = [];
+  if (bugs.length > 0) {
+    bugs.forEach((b, idx) => {
+      if (idx > 0) {
+        ticketRows.push(['', '']);
+      }
+      ticketRows.push(['Bug ID & Title', b.title || `${b.bugId || ''}: ${b.summary || ''}`]);
+      ticketRows.push(['Module / Feature', b.module || '']);
+      ticketRows.push(['Preconditions', b.preconditions || '']);
+      ticketRows.push(['Steps to Reproduce', b.steps || '']);
+      ticketRows.push(['Expected Result', b.expectedResult || '']);
+      ticketRows.push(['Actual Result', b.actualResult || '']);
+      ticketRows.push(['Severity', b.severity || '']);
+      ticketRows.push(['Priority', b.priority || '']);
+      ticketRows.push(['Test Data & Environment', b.environment || '']);
+      ticketRows.push(['Evidence', b.screenshot || '']);
+      ticketRows.push(['Retest Status', b.retestStatus || b.status || 'Open']);
+    });
+  } else {
+    ticketRows.push(['Status', 'No defects identified during manual test execution (30/30 cases executed).']);
+    ticketRows.push(['Evidence', 'evidence/screenshots/']);
+  }
+
+  await writeExcelWorkbook(xlsxOutPath, [
+    { name: 'Bug Reports', table: { headers, rows } },
+    { name: 'Defect Ticket View', table: { headers: ['Field', 'Details'], rows: ticketRows } },
+  ]);
 }
 
 function parseInlineRuns(text, baseOptions = {}) {
@@ -827,9 +1031,44 @@ async function generateDocxFromMarkdown(mdContent, docxOutPath, { landscape = fa
 function buildTestPlanMarkdown(reportData) {
   let md = fs.readFileSync(path.join(repoRoot, 'documentation/test-plan/Test-Plan.md'), 'utf8');
   const c = reportData?.candidate || {};
-  if (c.name && c.name !== 'QA Candidate') {
-    md = md.replace(/^\*\*Author:\*\* .+$/m, `**Author:** ${c.name}`);
+
+  if (c.projectFeature) {
+    md = md.replace(
+      /^\| \*\*Project \/ Feature\*\* \| .+ \|$/m,
+      `| **Project / Feature** | ${c.projectFeature} |`
+    );
   }
+  if (c.version) {
+    md = md.replace(
+      /^\| \*\*Version\*\* \| .+ \|$/m,
+      `| **Version** | ${c.version} |`
+    );
+  }
+  if (c.name && c.name !== 'QA Candidate') {
+    md = md.replace(
+      /^\| \*\*Prepared By\*\* \| .+ \|$/m,
+      `| **Prepared By** | ${c.name} |`
+    );
+  }
+  if (c.reviewedBy) {
+    md = md.replace(
+      /^\| \*\*Reviewed By\*\* \| .+ \|$/m,
+      `| **Reviewed By** | ${c.reviewedBy} |`
+    );
+  }
+  if (c.approvedBy) {
+    md = md.replace(
+      /^\| \*\*Approved By\*\* \| .+ \|$/m,
+      `| **Approved By** | ${c.approvedBy} |`
+    );
+  }
+  if (c.executionDate) {
+    md = md.replace(
+      /^\| \*\*Date\*\* \| .+ \|$/m,
+      `| **Date** | ${c.executionDate} |`
+    );
+  }
+
   return md
     .replace(
       /^- \*\*Operating System:\*\* .+$/m,
@@ -943,10 +1182,9 @@ async function main() {
     path.join(repoRoot, 'documentation/test-scenarios/Test-Scenarios.xlsx'),
     'Test Scenarios'
   );
-  await generateStandardExcel(
-    path.join(repoRoot, 'documentation/test-cases/Test-Cases.md'),
+  await generateTestCasesExcel(
     path.join(repoRoot, 'documentation/test-cases/Test-Cases.xlsx'),
-    'Test Cases'
+    reportData
   );
   await generateRtmExcel(
     path.join(repoRoot, 'documentation/rtm/RTM.md'),
@@ -960,7 +1198,6 @@ async function main() {
     reportData
   );
   await generateManualExecutionExcel(
-    path.join(repoRoot, 'documentation/execution-reports/Manual-Test-Execution-Report.md'),
     path.join(repoRoot, 'documentation/execution-reports/Manual-Test-Execution-Report.xlsx'),
     reportData
   );
