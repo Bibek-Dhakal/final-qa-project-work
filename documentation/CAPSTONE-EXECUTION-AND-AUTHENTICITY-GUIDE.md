@@ -474,18 +474,38 @@ git checkout main
 
 ### Commit 4 — Phase 3: Manual Test Execution, Bug Reports & Evidence Screenshots
 
-1. Open `https://automationexercise.com/` in Chrome/Firefox, execute **TC_001 – TC_030** one by one, and save genuine
-   `.png` screenshots in `evidence/screenshots/`.
-2. Record your real `status` (`Pass` / `Fail` / `Blocked`), `actualResult`, and any real `bugs` in
-   `scripts/report-data.json`.
-3. Regenerate `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx` automatically:
+> **Important Clarification (`TC_001–TC_030` vs. `/test_cases`):**  
+> `https://automationexercise.com/test_cases` only lists **26** practice automation prompts (including extras like Scroll Up/Down and Contact Us). **Do NOT shrink or replace your 30 test cases.** Your capstone's **30 test cases (`TC_001–TC_030`)** in `documentation/test-cases/Test-Cases.pdf` (and `Test-Cases.md`) were designed for your 5 in-scope modules (`REQ_01`–`REQ_05`) including negative, boundary, and validation tests (`TC_005–TC_007`, `TC_011`, `TC_017–TC_018`, `TC_024`, `TC_028–TC_029`), and all 30 execute directly against `https://automationexercise.com/`. Keep all 30 keys (`TC_001–TC_030`) in `scripts/report-data.json`.
+
+1. Open `https://automationexercise.com/` in Chrome/Firefox, execute **all 30 cases (`TC_001 – TC_030`) from your `Test-Cases.pdf` / `Test-Cases.md`** one by one, and save genuine `.png` screenshots in `evidence/screenshots/` (e.g., `TC_002_account_created.png`, `TC_026_order_placed.png`, `BUG_001_cart_negative_qty.png`).
+   * *Tip:* Pay close attention when executing **`TC_024`** (quantity `0` / `-1` on `/product_details/1`) and **`TC_029`** (non-numeric card/CVC and month `13` on `/payment`) — verify live whether the site accepts invalid values and log only genuinely observed defects.
+2. Open `scripts/report-data.json` and update:
+   * **`manualExecution.results` (`TC_001`–`TC_030`):** set `"status"` to `"Pass"`, `"Fail"`, or `"Blocked"`, write your exact observed `"actualResult"`, and set `"bugId"` (e.g., `"BUG_001"`, or `"—"` if passed).
+   * **`bugs` array:** leave `[]` if zero defects occurred, or add one object per genuinely observed bug using these exact keys (read by `scripts/generate-docs.mjs`):
+     ```json
+     {
+       "bugId": "BUG_001",
+       "summary": "Short title of defect",
+       "module": "Shopping Cart",
+       "environment": "Chrome on Linux — https://automationexercise.com",
+       "preconditions": "User on /product_details/1",
+       "steps": "1. Enter -1 in quantity. 2. Click Add to cart.",
+       "expectedResult": "System rejects non-positive quantity.",
+       "actualResult": "Record exact behavior observed live.",
+       "severity": "Major",
+       "priority": "Medium",
+       "status": "Open",
+       "screenshot": "evidence/screenshots/BUG_001.png"
+     }
+     ```
+   * *(Note: You only edit `scripts/report-data.json` — you do NOT need to manually edit `Manual-Test-Execution-Report.md` or `Bug-Reports.md`, which are workbench templates never pulled onto `public`.)*
+3. Regenerate `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx` automatically from `scripts/report-data.json`:
 
 ```bash
 cd scripts && npm run generate:docs && cd ..
 ```
 
-4. Open those 3 `.xlsx` files in LibreOffice Calc to review and **Export as PDF** (`Manual-Test-Execution-Report.pdf`,
-   `Bug-Reports.pdf`, `RTM.pdf`).
+4. Open those 3 `.xlsx` files in LibreOffice Calc to review formatting/page layout and **Export as PDF** (`Manual-Test-Execution-Report.pdf`, `Bug-Reports.pdf`, `RTM.pdf`).
 
 On `main` — stage Phase 3 files:
 

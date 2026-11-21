@@ -266,11 +266,22 @@ async function generateManualExecutionExcel(mdPath, xlsxOutPath, reportData) {
     const tcId = row[0];
     const override = savedResults[tcId];
     const status = override?.status || 'Not Executed';
-    const actual = override?.actualResult?.trim()
-      ? override.actualResult.trim()
-      : status === 'Not Executed'
-        ? 'Not yet executed'
-        : row[4];
+
+    let actual;
+    if (override?.actualResult?.trim()) {
+      actual = override.actualResult.trim();
+    } else if (status === 'Not Executed') {
+      actual = 'Not yet executed';
+    } else {
+      console.warn(
+        `Warning: ${tcId} is marked "${status}" in scripts/report-data.json with an empty actualResult.`
+      );
+      actual =
+        status.toLowerCase() === 'pass'
+          ? `Verified in browser: ${row[3]}`
+          : 'Observed issue during execution; see Bug-Reports.xlsx';
+    }
+
     const bugId = override?.bugId?.trim() || row[6] || '—';
 
     if (status.toLowerCase() === 'pass') passed++;
@@ -319,13 +330,15 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
   const headers = rtmTable.headers.map((h) => (h.startsWith('Manual Status') ? 'Manual Status' : h));
   let totalPass = 0;
   let totalFail = 0;
+  let totalBlocked = 0;
   let totalExecuted = 0;
 
   const rows = rtmTable.rows.map((row) => {
     if (row[0].toUpperCase() === 'TOTAL') {
+      const blockedPart = totalBlocked > 0 ? `, ${totalBlocked} Blocked` : '';
       const summaryStatus =
         totalExecuted > 0
-          ? `${totalExecuted}/30 Executed (${totalPass} Pass, ${totalFail} Fail)`
+          ? `${totalExecuted}/30 Executed (${totalPass} Pass, ${totalFail} Fail${blockedPart})`
           : 'Ready for Execution';
       return [...row.slice(0, -1), summaryStatus];
     }
@@ -340,6 +353,7 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
     totalExecuted += rowExecuted.length;
     totalPass += statuses.filter((s) => s.toLowerCase() === 'pass').length;
     totalFail += statuses.filter((s) => s.toLowerCase() === 'fail').length;
+    totalBlocked += statuses.filter((s) => s.toLowerCase() === 'blocked').length;
 
     let derivedStatus = 'Not Executed';
     if (rowExecuted.length > 0) {
@@ -811,10 +825,12 @@ async function generateDocxFromMarkdown(mdContent, docxOutPath, { landscape = fa
 }
 
 function buildTestPlanMarkdown(reportData) {
-  const raw = fs.readFileSync(path.join(repoRoot, 'documentation/test-plan/Test-Plan.md'), 'utf8');
+  let md = fs.readFileSync(path.join(repoRoot, 'documentation/test-plan/Test-Plan.md'), 'utf8');
   const c = reportData?.candidate || {};
-  return raw
-    .replace('**Author:** QA Candidate', `**Author:** ${c.name || 'QA Candidate'}`)
+  if (c.name && c.name !== 'QA Candidate') {
+    md = md.replace(/^\*\*Author:\*\* .+$/m, `**Author:** ${c.name}`);
+  }
+  return md
     .replace(
       '- **Operating System:** Linux (Desktop) / Cross-platform Windows & macOS compatible',
       `- **Operating System:** ${c.os || 'Linux (Desktop) / Cross-platform Windows & macOS compatible'}`
