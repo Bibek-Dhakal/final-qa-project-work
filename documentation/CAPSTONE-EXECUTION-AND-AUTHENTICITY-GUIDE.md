@@ -5,7 +5,7 @@
 > You will do all testing, doc generation, and edits on **`main`** (backed up to **`origin`** = your private repo
 > `final-qa-project-work`) and selectively pull **only clean final deliverables** onto an orphan **`public`** branch
 > pushed to **`public`** = the public submission repo `final-qa-project` (`main` branch).  
-> **`scripts/`, this guide, `Phase-8-Live-Defense-Cheat-Sheet.md`, `PATCH.md`, and intermediate `.md` drafts are NEVER
+> **`scripts/`, this guide, `Phase-3-Manual-Execution-Walkthrough.md`, `Phase-8-Live-Defense-Cheat-Sheet.md`, `PATCH.md`, and intermediate `.md` drafts are NEVER
 pulled onto `public`.**
 
 ---
@@ -500,6 +500,8 @@ git checkout main
 
 ### Commit 4 — Phase 3: Manual Test Execution, Bug Reports & Evidence Screenshots *(Done Manually in Browser)*
 
+> **Step-by-Step Test & Screenshot Walkthrough:** Follow **[Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md)** for the exact page/section to visit, exact `.png` filename to save, DevTools guidance, and ready-to-fill `scripts/report-data.json` JSON templates for all 30 cases (`TC_001–TC_030`).
+
 > **Important Clarifications Before You Start Phase 3:**
 > 1. **Manual Execution is Required (Task 4):** Open `https://automationexercise.com/` in Chrome/Firefox and **manually
      execute** every test case yourself. Do not substitute Playwright results here (Playwright comes in Phase 6 / Commit
@@ -515,9 +517,7 @@ git checkout main
      `Pass`/`Fail`/`Blocked` and updating the `TOTAL` row to `30/30 Executed`). Be sure to **re-export `RTM.pdf`
      alongside the other two PDFs**!
 
-1. Open `https://automationexercise.com/` in Chrome/Firefox, execute **all 30 cases (`TC_001 – TC_030`) from your
-   `Test-Cases.pdf` / `Test-Cases.md`** one by one, and save genuine `.png` screenshots in `evidence/screenshots/`
-   (e.g., `TC_002_account_created.png`, `TC_026_order_placed.png`, `BUG_001_cart_negative_qty.png`).
+1. Follow [Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md) to execute **all 30 cases (`TC_001 – TC_030`)** manually in Chrome/Firefox on `https://automationexercise.com/`, and save genuine `.png` screenshots in `evidence/screenshots/` (e.g., `TC_002_account_created.png`, `TC_026_order_placed.png`, `BUG_001_cart_negative_qty.png`).
     * *Tip:* Pay close attention when executing **`TC_024`** (quantity `0` / `-1` on `/product_details/1`) and **
       `TC_029`** (non-numeric card/CVC and month `13` on `/payment`) — verify live whether the site accepts invalid
       values, re-test to confirm reproducibility, and log only genuinely observed defects (never invent fake bugs).
@@ -1158,5 +1158,3 @@ logs in via the UI, adds an item to cart, verifies the price against `/api/searc
 ```bash
 npx playwright show-report
 ```
-
----
