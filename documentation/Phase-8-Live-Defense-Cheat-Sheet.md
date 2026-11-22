@@ -23,7 +23,7 @@ npx playwright show-report
    Automation Exercise provides a realistic end-to-end e-commerce UI (Registration, Login, Products, Search, Cart, Checkout) *and* documented public REST endpoints (`/api/createAccount`, `/api/deleteAccount`, `/api/searchProduct`), enabling true API + UI hybrid tests alongside ReqRes for strict REST CRUD/auth/key validation.
 
 2. **How were your test scenarios and test cases derived?**  
-   I decomposed the application into 5 core modules (`REQ_01`–`REQ_05`), applied Positive, Negative, Validation, and Boundary Value techniques (e.g., quantity `0`/`-1`/`4`, invalid emails, blank fields) to create 16 scenarios (`TS_*`) and 30 high-signal test cases (`TC_001`–`TC_030`), all mapped 100% in `RTM`.
+   I decomposed the application into 5 core modules (`REQ-01`–`REQ-05`), applied Positive, Negative, Validation, and Boundary Value techniques (e.g., quantity `0`/`-1`/`4`, invalid emails, blank fields) to create 16 scenarios (`TS_<MODULE>_001`) and 30 high-signal test cases (`TC_REG_001_001`–`TC_CHK_003_002`), all mapped 100% in `RTM`.
 
 3. **How did you prioritize testing?**  
    Risk-based prioritization: revenue-blocking and authentication flows (Login, Registration, Cart totals, Checkout) are `High` priority; secondary filters and edge validations (Category/Brand filters, Invoice download) are `Medium`/`Low`.

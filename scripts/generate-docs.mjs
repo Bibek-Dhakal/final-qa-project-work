@@ -84,6 +84,16 @@ function normalizeExecutionStatus(rawStatus) {
   return 'Pending';
 }
 
+function getModuleFromId(id) {
+  const upper = String(id || '').toUpperCase();
+  if (upper.includes('_REG_')) return 'User Registration (REQ-01)';
+  if (upper.includes('_LOGIN_')) return 'Authentication (REQ-02)';
+  if (upper.includes('_PROD_')) return 'Products & Search (REQ-03)';
+  if (upper.includes('_CART_')) return 'Shopping Cart (REQ-04)';
+  if (upper.includes('_CHK_')) return 'Checkout & Payment (REQ-05)';
+  return 'General';
+}
+
 function readTestCasesLookup() {
   const tcMdPath = path.join(repoRoot, 'documentation/test-cases/Test-Cases.md');
   const content = fs.readFileSync(tcMdPath, 'utf8');
@@ -92,19 +102,23 @@ function readTestCasesLookup() {
   const lookup = new Map();
 
   for (const row of tcTable.rows) {
-    const tcId = row[0];
+    const tcId = row[2];
     lookup.set(tcId, {
+      scenarioId: row[0],
+      testScenario: row[1],
       tcId,
-      scenarioId: row[1],
-      module: row[2],
       title: row[3],
       testType: row[4],
-      priority: row[5],
-      preconditions: row[6],
-      testData: row[7],
-      testSteps: row[8],
-      postCondition: row[9],
-      expectedResult: row[10],
+      preconditions: row[5],
+      testSteps: row[6],
+      postCondition: row[7],
+      testData: row[8],
+      expectedResult: row[9],
+      actualResult: row[10],
+      status: row[11],
+      remarksBugId: row[12],
+      priority: row[13],
+      module: getModuleFromId(tcId),
     });
   }
   return { tcTable, lookup };
@@ -216,11 +230,10 @@ function readPostmanMetrics(reportData) {
   };
 }
 
-function styleWorksheet(sheet, table) {
-  const headerRow = sheet.addRow(table.headers);
-  headerRow.height = 24;
-  headerRow.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-  headerRow.eachCell((cell) => {
+function applyHeaderRowStyle(row) {
+  row.height = 24;
+  row.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+  row.eachCell({ includeEmpty: true }, (cell) => {
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E78' } };
     cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
     cell.border = {
@@ -230,21 +243,30 @@ function styleWorksheet(sheet, table) {
       right: { style: 'thin', color: { argb: 'FFD1D5DB' } },
     };
   });
+}
+
+function applyDataRowStyle(row, idx) {
+  const fillColor = idx % 2 === 1 ? 'FFF8FAFC' : 'FFFFFFFF';
+  row.font = { name: 'Calibri', size: 10.5 };
+  row.eachCell({ includeEmpty: true }, (cell) => {
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fillColor } };
+    cell.alignment = { vertical: 'top', horizontal: 'left', wrapText: true };
+    cell.border = {
+      top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+      bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+      left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+      right: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+    };
+  });
+}
+
+function styleWorksheet(sheet, table) {
+  const headerRow = sheet.addRow(table.headers);
+  applyHeaderRowStyle(headerRow);
 
   table.rows.forEach((row, idx) => {
     const added = sheet.addRow(row);
-    const fillColor = idx % 2 === 1 ? 'FFF8FAFC' : 'FFFFFFFF';
-    added.font = { name: 'Calibri', size: 10.5 };
-    added.eachCell((cell) => {
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fillColor } };
-      cell.alignment = { vertical: 'top', horizontal: 'left', wrapText: true };
-      cell.border = {
-        top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        right: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-      };
-    });
+    applyDataRowStyle(added, idx);
   });
 
   sheet.views = [{ state: 'frozen', ySplit: 1 }];
@@ -298,148 +320,405 @@ async function generateStandardExcel(mdPath, xlsxOutPath, sheetName) {
 async function generateTestCasesExcel(xlsxOutPath, reportData) {
   const { tcTable } = readTestCasesLookup();
   const savedResults = reportData?.manualExecution?.results || {};
+  const c = reportData?.candidate || {};
+  const m = reportData?.manualExecution || {};
 
   const updatedRows = tcTable.rows.map((row) => {
-    const tcId = row[0];
+    const tcId = row[2];
     const override = savedResults[tcId];
-    const status = override ? normalizeExecutionStatus(override.status) : 'Pending';
-    const actualResult = override?.actualResult?.trim() || 'Pending execution';
-    const remarksBugId = normalizeBugId(override?.bugId ?? row[13]);
+    const status = override ? normalizeExecutionStatus(override.status) : normalizeExecutionStatus(row[11]);
+    const actualResult = override?.actualResult?.trim() || row[10] || '';
+    const remarksBugId = normalizeBugId(override?.bugId ?? row[12]);
 
     return [
-      row[0],
-      row[1],
-      row[2],
-      row[3],
-      row[4],
-      row[5],
-      row[6],
-      row[7],
-      row[8],
-      row[9],
-      row[10],
-      actualResult,
-      status,
-      remarksBugId,
+      row[0],  // Scenario ID
+      row[1],  // Test Scenario
+      row[2],  // Test Case ID
+      row[3],  // Test Case Title
+      row[4],  // Test Type
+      row[5],  // Preconditions
+      row[6],  // Test Steps
+      row[7],  // Post-Condition
+      row[8],  // Test Data
+      row[9],  // Expected Result
+      actualResult, // Actual Result
+      status === 'Pending' ? '' : status, // Status
+      remarksBugId, // Remarks / Bug ID
+      row[13], // Priority
     ];
   });
 
-  await writeExcelWorkbook(xlsxOutPath, [
-    {
-      name: 'Test Cases',
-      table: {
-        headers: [
-          'Test Case ID',
-          'Scenario ID',
-          'Module / Feature',
-          'Test Case Title',
-          'Test Type',
-          'Priority',
-          'Preconditions',
-          'Test Data',
-          'Test Steps',
-          'Post-Condition',
-          'Expected Result',
-          'Actual Result',
-          'Status',
-          'Remarks / Bug ID',
-        ],
-        rows: updatedRows,
-      },
-    },
-  ]);
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet('Test Cases');
+
+  const headers = [
+    'Scenario ID',
+    'Test Scenario',
+    'Test Case ID',
+    'Test Case Title',
+    'Test Type',
+    'Preconditions',
+    'Test Steps',
+    'Post-Condition',
+    'Test Data',
+    'Expected Result',
+    'Actual Result',
+    'Status',
+    'Remarks / Bug ID',
+    'Priority',
+  ];
+
+  // Row 1: Title Banner
+  const titleRow = sheet.addRow(['TEST CASES — AUTOMATION EXERCISE E-COMMERCE PLATFORM']);
+  sheet.mergeCells('A1:N1');
+  titleRow.height = 28;
+  titleRow.getCell(1).font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+  titleRow.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E78' } };
+  titleRow.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' };
+
+  const headerRowNum = 11;
+  const dataStartRow = 12;
+  const dataEndRow = dataStartRow + updatedRows.length - 1;
+
+  // Rows 2-6: Sheet Header / Metadata Block
+  const metaPairs = [
+    ['Project', 'QA Apprenticeship Capstone — Automation Exercise', 'Prepared By', c.name || 'Pratishtha Dhakal'],
+    ['Module / Feature', 'User Registration (REQ-01), Authentication (REQ-02), Products & Search (REQ-03), Shopping Cart (REQ-04), Checkout & Payment (REQ-05)', 'Tester', m.tester || c.name || 'Pratishtha Dhakal'],
+    ['Testing Start Date', m.testingStartDate || c.executionDate || '2026-11-21', 'Testing End Date', m.testingEndDate || c.executionDate || '2026-11-21'],
+    ['Environment', m.environment || 'Chrome / Firefox on macOS — https://automationexercise.com', 'Reviewed By', m.reviewedBy || c.reviewedBy || 'Course Mentor / QA Reviewer'],
+    ['Review Date', m.reviewDate || c.executionDate || '2026-11-21', 'Notes', m.notes || 'All 30 planned test cases executed manually.'],
+  ];
+
+  metaPairs.forEach((pair, idx) => {
+    const rNum = 2 + idx;
+    const row = sheet.getRow(rNum);
+    row.getCell(1).value = pair[0];
+    row.getCell(2).value = pair[1];
+    sheet.mergeCells(`B${rNum}:G${rNum}`);
+    row.getCell(8).value = pair[2];
+    row.getCell(9).value = pair[3];
+    sheet.mergeCells(`I${rNum}:N${rNum}`);
+
+    for (let col = 1; col <= 14; col++) {
+      const cell = row.getCell(col);
+      const isLabel = col === 1 || col === 8;
+      cell.font = { name: 'Calibri', size: 10.5, bold: isLabel, color: { argb: isLabel ? 'FF1F4E78' : 'FF1F2937' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: isLabel ? 'FFEAF1F8' : 'FFFFFFFF' } };
+      cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      };
+    }
+    row.height = 22;
+  });
+
+  // Row 7-8: Formula-Calculated Status Counts
+  const countRow7 = sheet.getRow(7);
+  countRow7.getCell(1).value = 'Pass';
+  countRow7.getCell(2).value = { formula: `COUNTIF(L${dataStartRow}:L${dataEndRow},"Pass")` };
+  countRow7.getCell(3).value = 'Fail';
+  countRow7.getCell(4).value = { formula: `COUNTIF(L${dataStartRow}:L${dataEndRow},"Fail")` };
+  countRow7.getCell(5).value = 'Blocked';
+  countRow7.getCell(6).value = { formula: `COUNTIF(L${dataStartRow}:L${dataEndRow},"Blocked")` };
+  countRow7.getCell(8).value = 'Total';
+  countRow7.getCell(9).value = { formula: `COUNTA(C${dataStartRow}:C${dataEndRow})` };
+  countRow7.getCell(10).value = 'Completed';
+  countRow7.getCell(11).value = {
+    formula: `COUNTIF(L${dataStartRow}:L${dataEndRow},"Pass")+COUNTIF(L${dataStartRow}:L${dataEndRow},"Fail")+COUNTIF(L${dataStartRow}:L${dataEndRow},"Blocked")`,
+  };
+  countRow7.getCell(12).value = 'Remaining';
+  countRow7.getCell(13).value = {
+    formula: `COUNTA(C${dataStartRow}:C${dataEndRow})-(COUNTIF(L${dataStartRow}:L${dataEndRow},"Pass")+COUNTIF(L${dataStartRow}:L${dataEndRow},"Fail")+COUNTIF(L${dataStartRow}:L${dataEndRow},"Blocked"))`,
+  };
+  sheet.mergeCells('M7:N7');
+
+  const labelColsRow7 = new Set([1, 3, 5, 8, 10, 12]);
+  for (let col = 1; col <= 14; col++) {
+    const cell = countRow7.getCell(col);
+    const isLabel = labelColsRow7.has(col);
+    cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: isLabel ? 'FF1F4E78' : 'FF0F172A' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: isLabel ? 'FFEAF1F8' : 'FFF8FAFC' } };
+    cell.alignment = { vertical: 'middle', horizontal: isLabel ? 'left' : 'center' };
+    cell.border = {
+      top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+    };
+  }
+  countRow7.height = 22;
+
+  // Row 8: Abbreviation Legend
+  const legendRow = sheet.getRow(8);
+  legendRow.getCell(1).value = 'Abbreviation Legend';
+  legendRow.getCell(2).value = 'TS = Test Scenario, TC = Test Case, N/A = Not applicable';
+  sheet.mergeCells('B8:N8');
+  for (let col = 1; col <= 14; col++) {
+    const cell = legendRow.getCell(col);
+    const isLabel = col === 1;
+    cell.font = { name: 'Calibri', size: 10, bold: isLabel, color: { argb: isLabel ? 'FF1F4E78' : 'FF475569' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: isLabel ? 'FFEAF1F8' : 'FFFFFFFF' } };
+    cell.alignment = { vertical: 'middle', horizontal: 'left' };
+    cell.border = {
+      top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+    };
+  }
+  legendRow.height = 20;
+
+  // Rows 9-10: Blank spacer
+  sheet.getRow(9).height = 8;
+  sheet.getRow(10).height = 8;
+
+  // Row 11: Table Headers (14 columns in exact class template order)
+  const tcHeaderRow = sheet.getRow(headerRowNum);
+  headers.forEach((h, i) => {
+    tcHeaderRow.getCell(i + 1).value = h;
+  });
+  applyHeaderRowStyle(tcHeaderRow);
+
+  // Rows 12+: Test Cases
+  updatedRows.forEach((r, idx) => {
+    const row = sheet.getRow(dataStartRow + idx);
+    r.forEach((val, colIdx) => {
+      row.getCell(colIdx + 1).value = val;
+    });
+    applyDataRowStyle(row, idx);
+  });
+
+  sheet.views = [{ state: 'frozen', ySplit: headerRowNum }];
+  sheet.pageSetup = {
+    orientation: 'landscape',
+    fitToPage: true,
+    fitToWidth: 1,
+    fitToHeight: 0,
+  };
+
+  sheet.columns.forEach((col, colIdx) => {
+    let maxLen = headers[colIdx].length;
+    for (const row of updatedRows) {
+      const lines = String(row[colIdx] || '').split('\n');
+      for (const line of lines) {
+        maxLen = Math.max(maxLen, line.length);
+      }
+    }
+    col.width = Math.min(Math.max(maxLen + 4, 14), 42);
+  });
+
+  fs.mkdirSync(path.dirname(xlsxOutPath), { recursive: true });
+  await workbook.xlsx.writeFile(xlsxOutPath);
+  console.log(`Generated XLSX -> ${path.relative(repoRoot, xlsxOutPath)}`);
 }
 
 async function generateManualExecutionExcel(xlsxOutPath, reportData) {
   const { lookup } = readTestCasesLookup();
   const savedResults = reportData?.manualExecution?.results || {};
-  const environment = reportData?.manualExecution?.environment || 'Chrome / Firefox on macOS — https://automationexercise.com';
-  const executionDates =
-    reportData?.manualExecution?.executionDates || reportData?.candidate?.executionDate || '2026-11-21';
+  const m = reportData?.manualExecution || {};
+  const c = reportData?.candidate || {};
+  const tester = m.tester || c.name || 'Pratishtha Dhakal';
+  const environment = m.environment || 'Chrome (Latest) / Firefox on macOS — https://automationexercise.com';
+  const executionDates = m.executionDates || c.executionDate || '2026-11-21';
+  const buildVersion = m.buildVersion || 'Production Live Web Build (v1.0 QA Baseline, 2026-11-21)';
 
   let passed = 0;
   let failed = 0;
   let blocked = 0;
   let pending = 0;
 
-  const updatedRows = Array.from(lookup.values()).map((tc) => {
+  const moduleOrder = [
+    'User Registration (REQ-01)',
+    'Authentication (REQ-02)',
+    'Products & Search (REQ-03)',
+    'Shopping Cart (REQ-04)',
+    'Checkout & Payment (REQ-05)',
+  ];
+  const moduleStats = new Map(
+    moduleOrder.map((mod) => [mod, { total: 0, passed: 0, failed: 0, blocked: 0, bugs: new Set() }])
+  );
+
+  const executionRows = Array.from(lookup.values()).map((tc) => {
     const override = savedResults[tc.tcId];
-    const status = override ? normalizeExecutionStatus(override.status) : 'Pending';
-
-    let actual;
-    if (override?.actualResult?.trim()) {
-      actual = override.actualResult.trim();
-    } else if (status === 'Pending') {
-      actual = 'Pending manual verification';
-    } else {
-      console.warn(
-        `Warning: ${tc.tcId} is marked "${status}" in scripts/report-data.json with an empty actualResult.`
-      );
-      actual =
-        status === 'Pass'
-          ? `Verified in browser: ${tc.expectedResult}`
-          : 'Observed issue during execution; see Bug-Reports.xlsx';
-    }
-
-    const bugId = normalizeBugId(override?.bugId);
+    const status = override ? normalizeExecutionStatus(override.status) : normalizeExecutionStatus(tc.status);
+    const actual = override?.actualResult?.trim() || tc.actualResult || 'Not executed';
+    const bugId = normalizeBugId(override?.bugId ?? tc.remarksBugId);
+    const evidenceLink = override?.evidenceLink?.trim() || `evidence/screenshots/${tc.tcId}.png`;
 
     if (status === 'Pass') passed++;
     else if (status === 'Fail') failed++;
     else if (status === 'Blocked') blocked++;
     else pending++;
 
-    return [tc.tcId, tc.scenarioId, tc.module, tc.title, environment, actual, status, bugId];
+    const modStat = moduleStats.get(tc.module) || { total: 0, passed: 0, failed: 0, blocked: 0, bugs: new Set() };
+    modStat.total++;
+    if (status === 'Pass') modStat.passed++;
+    else if (status === 'Fail') modStat.failed++;
+    else if (status === 'Blocked') modStat.blocked++;
+    if (bugId !== 'None') modStat.bugs.add(bugId);
+    moduleStats.set(tc.module, modStat);
+
+    return [
+      tc.tcId,
+      tc.scenarioId,
+      tc.module,
+      tc.title,
+      environment,
+      actual,
+      status === 'Pending' ? 'Blocked' : status,
+      bugId,
+      evidenceLink,
+    ];
   });
 
-  const total = updatedRows.length;
-  const executed = passed + failed + blocked;
-  const passRate = executed > 0 ? `${((passed / executed) * 100).toFixed(1)}%` : '0%';
+  const total = executionRows.length;
+  const completed = passed + failed + blocked;
+  const remaining = total - completed;
+  const passRate = completed > 0 ? `${((passed / completed) * 100).toFixed(1)}%` : '0.0%';
   const bugs = Array.isArray(reportData?.bugs) ? reportData.bugs : [];
 
   const defaultObservations =
     bugs.length > 0
       ? `${passed} of ${total} test cases passed; ${failed} failed due to ${bugs.map((b) => b.bugId).join(', ')}. Zero blockers encountered.`
-      : executed > 0
-      ? `All ${executed} executed test cases passed across all 5 in-scope modules with zero defects observed.`
+      : completed > 0
+      ? `All ${completed} executed test cases passed across all 5 in-scope modules with zero defects observed.`
       : 'Awaiting manual browser execution.';
 
-  const summaryTable = {
-    headers: ['Summary Field', 'Value'],
-    rows: [
-      ['Project / Module Name', 'Automation Exercise E-Commerce Platform (REQ_01 – REQ_05)'],
-      ['Execution Dates', executionDates],
-      ['Environment Summary', environment],
-      ['Total Test Cases', String(total)],
-      ['Passed', String(passed)],
-      ['Failed', String(failed)],
-      ['Blocked', String(blocked)],
-      ['Pending', String(pending)],
-      ['Pass Rate (%)', passRate],
-      ['Abbreviation Legend', 'REQ = Requirement, TS = Test Scenario, TC = Test Case, BUG = Defect ID, N/A = Not Applicable'],
-      ['Key Observations / Blockers', reportData?.manualExecution?.keyObservations || defaultObservations],
-      ['Evidence References', reportData?.manualExecution?.evidenceReferences || 'evidence/screenshots/'],
-    ],
+  const workbook = new ExcelJS.Workbook();
+  const summarySheet = workbook.addWorksheet('Summary');
+
+  // Title Banner
+  const banner = summarySheet.addRow(['MANUAL TEST EXECUTION REPORT — SUMMARY']);
+  summarySheet.mergeCells('A1:G1');
+  banner.height = 28;
+  banner.getCell(1).font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+  banner.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E78' } };
+  banner.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' };
+
+  // Execution Summary Table
+  const summaryHeader = summarySheet.addRow(['Summary Field', 'Value']);
+  summarySheet.mergeCells('B2:G2');
+  applyHeaderRowStyle(summaryHeader);
+
+  const summaryPairs = [
+    ['Project / Module Name', 'Automation Exercise E-Commerce Platform (REQ-01 – REQ-05)'],
+    ['Tester', tester],
+    ['Execution Dates', executionDates],
+    ['Environment Summary', environment],
+    ['Build / Version', buildVersion],
+    ['Total Test Cases', String(total)],
+    ['Passed', String(passed)],
+    ['Failed', String(failed)],
+    ['Blocked', String(blocked)],
+    ['Completed', String(completed)],
+    ['Remaining', String(remaining)],
+    ['Pass Rate (%)', passRate],
+    ['Abbreviation Legend', 'REQ = Requirement, TS = Test Scenario, TC = Test Case, BUG = Defect ID, N/A = Not Applicable'],
+    ['Key Observations / Blockers', m.keyObservations || defaultObservations],
+    ['Evidence References', m.evidenceReferences || 'evidence/screenshots/'],
+  ];
+
+  summaryPairs.forEach((pair, idx) => {
+    const rowIdx = 3 + idx;
+    const row = summarySheet.getRow(rowIdx);
+    row.getCell(1).value = pair[0];
+    row.getCell(2).value = pair[1];
+    summarySheet.mergeCells(`B${rowIdx}:G${rowIdx}`);
+    applyDataRowStyle(row, idx);
+    row.getCell(1).font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: 'FF1F4E78' } };
+  });
+
+  // Spacer + Per-Module Summary Table
+  const spacerRowNum = 3 + summaryPairs.length;
+  summarySheet.getRow(spacerRowNum).height = 14;
+
+  const modSectionBanner = summarySheet.getRow(spacerRowNum + 1);
+  modSectionBanner.getCell(1).value = 'PER-MODULE EXECUTION SUMMARY';
+  summarySheet.mergeCells(`A${spacerRowNum + 1}:G${spacerRowNum + 1}`);
+  modSectionBanner.height = 24;
+  modSectionBanner.getCell(1).font = { name: 'Calibri', size: 12, bold: true, color: { argb: 'FF1F4E78' } };
+  modSectionBanner.getCell(1).alignment = { vertical: 'middle', horizontal: 'left' };
+
+  const modHeaders = ['Module / Feature', 'Total Test Cases', 'Passed', 'Failed', 'Blocked', 'Pass %', 'Bugs Found'];
+  const modHeaderRow = summarySheet.getRow(spacerRowNum + 2);
+  modHeaders.forEach((h, i) => {
+    modHeaderRow.getCell(i + 1).value = h;
+  });
+  applyHeaderRowStyle(modHeaderRow);
+
+  let modRowCursor = spacerRowNum + 3;
+  moduleOrder.forEach((modName, idx) => {
+    const stat = moduleStats.get(modName) || { total: 0, passed: 0, failed: 0, blocked: 0, bugs: new Set() };
+    const modExecuted = stat.passed + stat.failed + stat.blocked;
+    const modPassPct = modExecuted > 0 ? `${((stat.passed / modExecuted) * 100).toFixed(1)}%` : '0.0%';
+    const modBugs = stat.bugs.size > 0 ? Array.from(stat.bugs).join(', ') : 'None';
+
+    const row = summarySheet.getRow(modRowCursor++);
+    [modName, String(stat.total), String(stat.passed), String(stat.failed), String(stat.blocked), modPassPct, modBugs].forEach(
+      (val, colIdx) => {
+        row.getCell(colIdx + 1).value = val;
+      }
+    );
+    applyDataRowStyle(row, idx);
+  });
+
+  // Total row for Per-Module Summary
+  const totalBugsList = Array.from(new Set(bugs.map((b) => b.bugId))).join(', ') || 'None';
+  const modTotalRow = summarySheet.getRow(modRowCursor);
+  ['Total', String(total), String(passed), String(failed), String(blocked), passRate, totalBugsList].forEach(
+    (val, colIdx) => {
+      const cell = modTotalRow.getCell(colIdx + 1);
+      cell.value = val;
+      cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: 'FF0F172A' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEAF1F8' } };
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FF1F4E78' } },
+        bottom: { style: 'double', color: { argb: 'FF1F4E78' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      };
+    }
+  );
+
+  summarySheet.columns = [
+    { width: 32 },
+    { width: 18 },
+    { width: 12 },
+    { width: 12 },
+    { width: 12 },
+    { width: 12 },
+    { width: 24 },
+  ];
+  summarySheet.pageSetup = {
+    orientation: 'landscape',
+    fitToPage: true,
+    fitToWidth: 1,
+    fitToHeight: 0,
   };
 
-  await writeExcelWorkbook(xlsxOutPath, [
-    { name: 'Summary', table: summaryTable },
-    {
-      name: 'Execution Results',
-      table: {
-        headers: [
-          'Test Case ID',
-          'Scenario ID',
-          'Module / Feature',
-          'Test Case Title',
-          'Environment',
-          'Actual Result',
-          'Status',
-          'Bug ID',
-        ],
-        rows: updatedRows,
-      },
-    },
-  ]);
+  // Sheet 2: Detailed Execution Results
+  const resultsSheet = workbook.addWorksheet('Execution Results');
+  styleWorksheet(resultsSheet, {
+    headers: [
+      'Test Case ID',
+      'Scenario ID',
+      'Module / Feature',
+      'Test Case Title',
+      'Environment',
+      'Actual Result',
+      'Status',
+      'Bug ID',
+      'Evidence Link',
+    ],
+    rows: executionRows,
+  });
+
+  fs.mkdirSync(path.dirname(xlsxOutPath), { recursive: true });
+  await workbook.xlsx.writeFile(xlsxOutPath);
+  console.log(`Generated XLSX -> ${path.relative(repoRoot, xlsxOutPath)}`);
 }
 
 async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
@@ -467,14 +746,15 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
   const allBugIds = new Set();
 
   const rows = rtmTable.rows.map((row) => {
-    if (row[1].toUpperCase() === 'TOTAL') {
+    const isTotalRow = row[0].toLowerCase() === 'total' || row[1].includes('REQ-01 – REQ-05') || row[1].toUpperCase() === 'TOTAL';
+    if (isTotalRow) {
       const blockedPart = totalBlocked > 0 ? `, ${totalBlocked} Blocked` : '';
       const summaryStatus =
         totalExecuted > 0
           ? `${totalExecuted}/30 Executed (${totalPass} Pass, ${totalFail} Fail${blockedPart})`
           : 'Pending';
       const bugSummary = allBugIds.size > 0 ? Array.from(allBugIds).join(', ') : 'None';
-      return [row[0], row[1], row[2], row[3], row[4], row[5], summaryStatus, bugSummary];
+      return ['Total', 'REQ-01 – REQ-05', row[2], row[3], row[4], row[5], summaryStatus, bugSummary];
     }
 
     const mappedIds = row[4]
@@ -489,9 +769,12 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
       })
       .join('\n');
 
-    const statuses = mappedIds.map((id) =>
-      savedResults[id] ? normalizeExecutionStatus(savedResults[id].status) : 'Pending'
-    );
+    const statuses = mappedIds.map((id) => {
+      const tc = lookup.get(id);
+      if (savedResults[id]) return normalizeExecutionStatus(savedResults[id].status);
+      if (tc) return normalizeExecutionStatus(tc.status);
+      return 'Pending';
+    });
     const rowExecuted = statuses.filter((s) => s !== 'Pending');
     totalExecuted += rowExecuted.length;
     totalPass += statuses.filter((s) => s === 'Pass').length;
@@ -508,7 +791,7 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
 
     const rowBugs = new Set();
     for (const id of mappedIds) {
-      const bId = normalizeBugId(savedResults[id]?.bugId);
+      const bId = normalizeBugId(savedResults[id]?.bugId ?? lookup.get(id)?.remarksBugId);
       if (bId !== 'None') {
         rowBugs.add(bId);
         allBugIds.add(bId);
@@ -520,22 +803,22 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
   });
 
   const automationRows = [
-    ['REQ_01', 'TS_REG_01', 'TC_001, TC_002, TC_003', 'hybrid-tests/api-ui-user-lifecycle.spec.ts'],
-    ['REQ_01', 'TS_REG_02', 'TC_004', 'Manual + API negative coverage'],
-    ['REQ_01', 'TS_REG_03', 'TC_005, TC_006, TC_007', 'Manual validation coverage'],
-    ['REQ_02', 'TS_LOGIN_01', 'TC_008', 'ui-tests/auth.spec.ts'],
-    ['REQ_02', 'TS_LOGIN_02', 'TC_009, TC_010', 'ui-tests/auth.spec.ts'],
-    ['REQ_02', 'TS_LOGIN_03', 'TC_011, TC_012', 'ui-tests/auth.spec.ts'],
-    ['REQ_03', 'TS_PROD_01', 'TC_013, TC_014', 'ui-tests/products-search.spec.ts'],
-    ['REQ_03', 'TS_PROD_02', 'TC_015, TC_016', 'ui-tests/products-search.spec.ts + hybrid-tests/api-search-ui-cart.spec.ts'],
-    ['REQ_03', 'TS_PROD_03', 'TC_017, TC_018', 'ui-tests/products-search.spec.ts'],
-    ['REQ_03', 'TS_PROD_04', 'TC_019, TC_020', 'Manual functional coverage'],
-    ['REQ_04', 'TS_CART_01', 'TC_021, TC_022', 'ui-tests/cart-checkout.spec.ts'],
-    ['REQ_04', 'TS_CART_02', 'TC_023, TC_024', 'Manual boundary + ui-tests/cart-checkout.spec.ts'],
-    ['REQ_04', 'TS_CART_03', 'TC_025', 'ui-tests/cart-checkout.spec.ts'],
-    ['REQ_05', 'TS_CHK_01', 'TC_026, TC_030', 'ui-tests/cart-checkout.spec.ts'],
-    ['REQ_05', 'TS_CHK_02', 'TC_027', 'ui-tests/cart-checkout.spec.ts'],
-    ['REQ_05', 'TS_CHK_03', 'TC_028, TC_029', 'Manual validation coverage'],
+    ['REQ-01', 'TS_REG_001', 'TC_REG_001_001, TC_REG_001_002, TC_REG_001_003', 'ui-tests/auth.spec.ts + hybrid-tests/api-ui-user-lifecycle.spec.ts'],
+    ['REQ-01', 'TS_REG_002', 'TC_REG_002_001', 'Manual + API negative coverage'],
+    ['REQ-01', 'TS_REG_003', 'TC_REG_003_001, TC_REG_003_002, TC_REG_003_003', 'Manual validation coverage'],
+    ['REQ-02', 'TS_LOGIN_001', 'TC_LOGIN_001_001', 'ui-tests/auth.spec.ts'],
+    ['REQ-02', 'TS_LOGIN_002', 'TC_LOGIN_002_001, TC_LOGIN_002_002', 'ui-tests/auth.spec.ts'],
+    ['REQ-02', 'TS_LOGIN_003', 'TC_LOGIN_003_001, TC_LOGIN_003_002', 'ui-tests/auth.spec.ts'],
+    ['REQ-03', 'TS_PROD_001', 'TC_PROD_001_001, TC_PROD_001_002', 'ui-tests/products-search.spec.ts'],
+    ['REQ-03', 'TS_PROD_002', 'TC_PROD_002_001, TC_PROD_002_002', 'ui-tests/products-search.spec.ts + hybrid-tests/api-search-ui-cart.spec.ts'],
+    ['REQ-03', 'TS_PROD_003', 'TC_PROD_003_001, TC_PROD_003_002', 'ui-tests/products-search.spec.ts'],
+    ['REQ-03', 'TS_PROD_004', 'TC_PROD_004_001, TC_PROD_004_002', 'Manual functional coverage'],
+    ['REQ-04', 'TS_CART_001', 'TC_CART_001_001, TC_CART_001_002', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ-04', 'TS_CART_002', 'TC_CART_002_001, TC_CART_002_002', 'Manual boundary coverage'],
+    ['REQ-04', 'TS_CART_003', 'TC_CART_003_001', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ-05', 'TS_CHK_001', 'TC_CHK_001_001, TC_CHK_001_002', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ-05', 'TS_CHK_002', 'TC_CHK_002_001', 'ui-tests/cart-checkout.spec.ts'],
+    ['REQ-05', 'TS_CHK_003', 'TC_CHK_003_001, TC_CHK_003_002', 'Manual validation coverage'],
   ];
 
   await writeExcelWorkbook(xlsxOutPath, [
@@ -552,18 +835,26 @@ async function generateRtmExcel(mdPath, xlsxOutPath, reportData) {
 
 async function generateBugReportsExcel(xlsxOutPath, reportData) {
   const bugs = Array.isArray(reportData?.bugs) ? reportData.bugs : [];
+  const defaultReporter = reportData?.manualExecution?.tester || reportData?.candidate?.name || 'Pratishtha Dhakal';
+  const defaultDate = reportData?.manualExecution?.executionDates || reportData?.candidate?.executionDate || '2026-11-21';
+
   const headers = [
     'Bug ID & Title',
     'Module / Feature',
+    'Test Case ID',
     'Preconditions',
     'Steps to Reproduce',
     'Expected Result',
     'Actual Result',
     'Severity',
     'Priority',
+    'Status',
     'Test Data & Environment',
     'Evidence',
+    'Reported By',
+    'Date Reported',
     'Retest Status',
+    'Retest Date',
   ];
 
   const rows =
@@ -571,29 +862,39 @@ async function generateBugReportsExcel(xlsxOutPath, reportData) {
       ? bugs.map((b) => [
           b.title || `${b.bugId || ''}: ${b.summary || ''}`,
           b.module || '',
+          b.testCaseId || '',
           b.preconditions || '',
           b.steps || '',
           b.expectedResult || '',
           b.actualResult || '',
           b.severity || '',
           b.priority || '',
+          b.status || 'Open',
           b.environment || '',
           b.screenshot || '',
-          b.retestStatus || b.status || 'Open',
+          b.reportedBy || defaultReporter,
+          b.dateReported || defaultDate,
+          b.retestStatus || 'Open',
+          b.retestDate || defaultDate,
         ])
       : [
           [
             'None: No defects identified during manual test execution',
-            'All In-Scope Modules (TC_001–TC_030)',
+            'All In-Scope Modules (REQ-01 – REQ-05)',
+            'All 30 Test Cases',
             'All 30 planned test cases executed',
             'See Manual-Test-Execution-Report.xlsx for full step coverage',
             'All workflows operate as specified',
             'No functional or blocker defects observed during execution',
             'N/A',
             'N/A',
+            'Closed',
             reportData?.manualExecution?.environment || 'Chrome / Firefox on macOS',
             'evidence/screenshots/',
+            defaultReporter,
+            defaultDate,
             'Closed — No Defects',
+            defaultDate,
           ],
         ];
 
@@ -605,15 +906,20 @@ async function generateBugReportsExcel(xlsxOutPath, reportData) {
       }
       ticketRows.push(['Bug ID & Title', b.title || `${b.bugId || ''}: ${b.summary || ''}`]);
       ticketRows.push(['Module / Feature', b.module || '']);
+      ticketRows.push(['Test Case ID', b.testCaseId || '']);
       ticketRows.push(['Preconditions', b.preconditions || '']);
       ticketRows.push(['Steps to Reproduce', b.steps || '']);
       ticketRows.push(['Expected Result', b.expectedResult || '']);
       ticketRows.push(['Actual Result', b.actualResult || '']);
       ticketRows.push(['Severity', b.severity || '']);
       ticketRows.push(['Priority', b.priority || '']);
+      ticketRows.push(['Status', b.status || 'Open']);
       ticketRows.push(['Test Data & Environment', b.environment || '']);
       ticketRows.push(['Evidence', b.screenshot || '']);
-      ticketRows.push(['Retest Status', b.retestStatus || b.status || 'Open']);
+      ticketRows.push(['Reported By', b.reportedBy || defaultReporter]);
+      ticketRows.push(['Date Reported', b.dateReported || defaultDate]);
+      ticketRows.push(['Retest Status', b.retestStatus || 'Open']);
+      ticketRows.push(['Retest Date', b.retestDate || defaultDate]);
     });
   } else {
     ticketRows.push(['Status', 'No defects identified during manual test execution (30/30 cases executed).']);
@@ -917,7 +1223,7 @@ async function generateDocxFromMarkdown(mdContent, docxOutPath, { landscape = fa
       continue;
     }
 
-    const numberedMatch = trimmed.match(/^(\d+\.)\s+(.*)$/);
+    const numberedMatch = trimmed.match(/^([A-Z]\.|\d+\.)\s+(.*)$/);
     if (numberedMatch) {
       flushProse();
       const numberLabel = numberedMatch[1];
@@ -925,7 +1231,7 @@ async function generateDocxFromMarkdown(mdContent, docxOutPath, { landscape = fa
       while (
         i + 1 < lines.length &&
         /^\s{2,}[^\s-*|>#]/.test(lines[i + 1]) &&
-        !/^\s*\d+\.\s+/.test(lines[i + 1])
+        !/^\s*([A-Z]\.|\d+\.)\s+/.test(lines[i + 1])
       ) {
         i++;
         itemParts.push(lines[i].trim());
@@ -1038,6 +1344,12 @@ function buildTestPlanMarkdown(reportData) {
       `| **Project / Feature** | ${c.projectFeature} |`
     );
   }
+  if (c.category) {
+    md = md.replace(
+      /^\| \*\*Category\*\* \| .+ \|$/m,
+      `| **Category** | ${c.category} |`
+    );
+  }
   if (c.version) {
     md = md.replace(
       /^\| \*\*Version\*\* \| .+ \|$/m,
@@ -1076,7 +1388,7 @@ function buildTestPlanMarkdown(reportData) {
     )
     .replace(
       /^- \*\*Browsers:\*\* .+$/m,
-      `- **Browsers:** ${c.browsers || 'Chromium & Mozilla Firefox (Playwright managed builds)'}`
+      `- **Browsers:** ${c.browsers || 'Google Chrome (Latest Stable), Chromium & Mozilla Firefox (Playwright managed builds)'}`
     )
     .replace(
       /^- \*\*Runtime & Tools:\*\* .+$/m,

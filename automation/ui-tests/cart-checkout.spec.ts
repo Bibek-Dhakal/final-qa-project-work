@@ -9,7 +9,7 @@ import { createUniqueAeUser } from '../test-data/userFactory';
 import usersFixture from '../test-data/users.json';
 
 test.describe('Shopping Cart & Checkout UI Workflows', () => {
-  test('TC_021 & TC_025: Add product to cart, verify price & quantity, then remove item', async ({ page }) => {
+  test('TC_CART_001_001 & TC_CART_003_001: Add product to cart, verify price & quantity, then remove item', async ({ page }) => {
     const productsPage = new ProductsPage(page);
     const cartPage = new CartPage(page);
 
@@ -21,7 +21,7 @@ test.describe('Shopping Cart & Checkout UI Workflows', () => {
     await cartPage.expectCartEmpty();
   });
 
-  test('TC_027: Guest user clicking Proceed To Checkout sees Register/Login prompt', async ({ page }) => {
+  test('TC_CHK_002_001: Guest user clicking Proceed To Checkout sees Register/Login prompt', async ({ page }) => {
     const productsPage = new ProductsPage(page);
     const cartPage = new CartPage(page);
 
@@ -33,7 +33,7 @@ test.describe('Shopping Cart & Checkout UI Workflows', () => {
     await expect(cartPage.registerLoginModalLink).toBeVisible();
   });
 
-  test('TC_026: Authenticated user completes end-to-end checkout and order confirmation', async ({ page, request }) => {
+  test('TC_CHK_001_001: Authenticated user completes end-to-end checkout and order confirmation', async ({ page, request }) => {
     const env = getEnvConfig();
     const aeApi = new AutomationExerciseApiService(request, env.aeBaseUrl);
     const tempUser = createUniqueAeUser('chk_ui');

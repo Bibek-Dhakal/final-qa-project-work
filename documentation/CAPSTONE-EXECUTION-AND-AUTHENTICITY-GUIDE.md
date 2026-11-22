@@ -17,7 +17,7 @@ pulled onto `public`.**
 | **Phase 0** | Repo structure, `.gitignore`, `.env.example`, `README.md`         | **100% Scaffolded**                                                | Copy `.env.example` -> `.env`, add real ReqRes key, set up `origin` & `public` remotes                                                 |
 | **Phase 1** | **Task 1:** Test Plan (all 13 mandatory sections)                 | **100% Authored** (`Test-Plan.md`)                                 | Set candidate/env details in `scripts/report-data.json`, run `generate:docs`, export `.pdf`                                            |
 | **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Pending`)                           |
-| **Phase 3** | **Task 4 (MANUAL):** Execute `TC_001–TC_030` in browser + Bugs    | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
+| **Phase 3** | **Task 4 (MANUAL):** Execute all 30 cases in browser + Bugs       | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
 | **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run Collection Runner, capture PNGs, save runner JSON or update `report-data.json`, regenerate & export `.pdf`                         |
 | **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`10` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                           |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                        |
@@ -27,7 +27,7 @@ pulled onto `public`.**
 ### Manual vs. Automated Testing (Course Requirement Rule)
 
 * **Phase 3 (Task 4 — 15% weight) is 100% MANUAL:** You must personally open `https://automationexercise.com/` in
-  Chrome/Firefox, execute **all 30 prepared test cases (`TC_001–TC_030`)** yourself, take genuine `.png` screenshots,
+  Chrome/Firefox, execute **all 30 prepared test cases (`TC_REG_001_001–TC_CHK_003_002`)** yourself, take genuine `.png` screenshots,
   and record real `Pass` / `Fail` / `Blocked` outcomes and real defects (do not invent bugs if none occur).
 * **Phase 6 (Task 7 & Section 4E — 30% weight) is AUTOMATED:** Playwright + TypeScript automates the high-value E2E UI,
   API, and Hybrid workflows (per Task 7: focus on meaningful business workflows rather than every button on screen).
@@ -37,8 +37,8 @@ pulled onto `public`.**
 | File / Artifact                                                 | First Created / Committed                           | Updated Again In                                  | Why It Updates Later & What To Do                                                                                                                                                                                                                                         |
 |:----------------------------------------------------------------|:----------------------------------------------------|:--------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`scripts/report-data.json`** *(workbench `main` only)*        | Phase 1 (Commit 2)                                  | **Phases 3, 4, 5**                                | Holds `candidate` (Phase 1), `manualExecution.results` + `bugs` (Phase 3), `postman` fallback metrics (Phase 4), and `jmeter` config/conclusion (Phase 5).                                                                                                                |
-| **`documentation/test-cases/Test-Cases.xlsx` & `.pdf`**         | Phase 2 (Commit 3) — initially shows `Pending`      | **Phase 3 (Commit 4)**                            | After filling `TC_001–TC_030` in `report-data.json`, running `npm run generate:docs` updates `Actual Result`, `Status`, and `Remarks / Bug ID` in `Test-Cases.xlsx`. **Re-export `Test-Cases.pdf` in LibreOffice Calc and push both in Commit 4.**          |
-| **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Pending`      | **Phase 3 (Commit 4)**                            | After filling `TC_001–TC_030` in `report-data.json`, running `npm run generate:docs` automatically updates `Execution Status` (`Pass`/`Fail`/`Blocked`) and `Bug ID(s)` in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.**              |
+| **`documentation/test-cases/Test-Cases.xlsx` & `.pdf`**         | Phase 2 (Commit 3)                                  | **Phase 3 (Commit 4)**                            | After filling all 30 cases in `report-data.json`, running `npm run generate:docs` updates `Actual Result`, `Status`, and `Remarks / Bug ID` in `Test-Cases.xlsx`. **Re-export `Test-Cases.pdf` in LibreOffice Calc and push both in Commit 4.**          |
+| **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Pending`      | **Phase 3 (Commit 4)**                            | After filling all 30 cases in `report-data.json`, running `npm run generate:docs` automatically updates `Execution Status` (`Pass`/`Fail`/`Blocked`) and `Bug ID(s)` in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.**              |
 | **`documentation/test-plan/Test-Plan.docx` & `.pdf`**           | Phase 1 (Commit 2)                                  | Only if `candidate` or tool versions change later | If you edit `candidate` in `report-data.json` after Commit 2, re-run `npm run generate:docs`, re-export `Test-Plan.pdf`, and update `public` using **Part D**.                                                                                                            |
 | **`documentation/test-scenarios/Test-Scenarios.xlsx` & `.pdf`** | Phase 2 (Commit 3)                                  | Only if scenarios are refined later               | If `Test-Scenarios.md` changes after Commit 3, re-run `npm run generate:docs`, re-export `Test-Scenarios.pdf`, and update `public` using **Part D**.                                                                                                                      |
 | **`README.md`**                                                 | Pre-authored on `main`                              | **Phase 7 (Commit 8)**                            | Update `<your-repo-url>` and verify all deliverable links once every report/evidence folder is finalized; pushed to `public` in Commit 8.                                                                                                                                 |
@@ -362,7 +362,7 @@ git checkout main
 
 ### Commit 2 — Phase 1: Master Test Plan
 
-1. Edit `scripts/report-data.json` -> `candidate` (`name`, `os`, `browsers`, `nodeVersion`, `postmanVersion`,
+1. Edit `scripts/report-data.json` -> `candidate` (`name`, `category`, `os`, `browsers`, `nodeVersion`, `postmanVersion`,
    `jmeterVersion`, `repoUrl`, `executionDate`). *(Do this here so `Test-Plan.docx` already has the accurate candidate
    and environment details.)*
 2. Generate clean `.docx`:
@@ -440,7 +440,7 @@ cd scripts && npm run generate:docs && cd ..
 
 2. Open `Test-Scenarios.xlsx`, `Test-Cases.xlsx`, and `RTM.xlsx` in **LibreOffice Calc**, verify column widths/wrapping
    (Landscape -> Fit to 1 page wide), and **Export as PDF** to `Test-Scenarios.pdf`, `Test-Cases.pdf`, and `RTM.pdf`. *(
-   Note: At this stage `RTM` shows `Pending` because manual testing happens next in Phase 3; `Test-Cases` and `RTM` will be updated again and re-committed in Commit 4!)*
+   Note: Before Phase 3 execution, `RTM` shows `Pending`; `Test-Cases` and `RTM` are updated again and re-committed in Commit 4!)*
 
 On `main` — stage Phase 2 files:
 
@@ -500,50 +500,51 @@ git checkout main
 
 ### Commit 4 — Phase 3: Manual Test Execution, Bug Reports & Evidence Screenshots *(Done Manually in Browser)*
 
-> **Step-by-Step Test & Screenshot Walkthrough:** Follow **[Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md)** for the exact page/section to visit, exact `.png` filename to save, DevTools guidance, and ready-to-fill `scripts/report-data.json` JSON templates for all 30 cases (`TC_001–TC_030`).
+> **Step-by-Step Test & Screenshot Walkthrough:** Follow **[Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md)** for the exact page/section to visit, exact `.png` filename to save, DevTools guidance, and ready-to-fill `scripts/report-data.json` JSON templates for all 30 cases (`TC_REG_001_001–TC_CHK_003_002`).
 
 > **Important Clarifications Before You Start Phase 3:**
 > 1. **Manual Execution is Required (Task 4):** Open `https://automationexercise.com/` in Chrome/Firefox and **manually
      execute** every test case yourself. Do not substitute Playwright results here (Playwright comes in Phase 6 / Commit
      7).
-> 2. **Execute YOUR 30 Test Cases (`TC_001–TC_030`), NOT the 26 items on `/test_cases`:**
+> 2. **Execute YOUR 30 Test Cases (`TC_REG_001_001–TC_CHK_003_002`), NOT the 26 items on `/test_cases`:**
      `https://automationexercise.com/test_cases` only lists 26 practice automation prompts. **Do NOT shrink or replace
      your 30 test cases.** Your capstone's 30 test cases in `documentation/test-cases/Test-Cases.pdf` (and
-     `Test-Cases.md`) cover your 5 in-scope modules (`REQ_01`–`REQ_05`) plus negative, boundary, and validation tests
-     (`TC_005–TC_007`, `TC_011`, `TC_017–TC_018`, `TC_024`, `TC_028–TC_029`), and all 30 run directly on
-     `https://automationexercise.com/`. Keep all 30 keys (`TC_001–TC_030`) in `scripts/report-data.json`.
+     `Test-Cases.md`) cover your 5 in-scope modules (`REQ-01`–`REQ-05`) plus negative, boundary, and validation tests,
+     and all 30 run directly on `https://automationexercise.com/`. Keep all 30 keys in `scripts/report-data.json`.
 > 3. **Updates `Test-Cases.xlsx` & `RTM.xlsx` Again:** Running `npm run generate:docs` after filling `scripts/report-data.json`
      updates `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, **`Test-Cases.xlsx`** (Actual Result, Status, Remarks / Bug ID), **and `RTM.xlsx`** (replacing `Pending` with
-     `Pass`/`Fail`/`Blocked`, injecting `Bug ID(s)`, and updating the `TOTAL` row). Be sure to **re-export `Test-Cases.pdf` and `RTM.pdf`
+     `Pass`/`Fail`/`Blocked`, injecting `Bug ID(s)`, and updating the `Total` row). Be sure to **re-export `Test-Cases.pdf` and `RTM.pdf`
      alongside the other two PDFs**!
 
-1. Follow [Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md) to execute **all 30 cases (`TC_001 – TC_030`)** manually in Chrome/Firefox on `https://automationexercise.com/`, and save genuine `.png` screenshots in `evidence/screenshots/` (e.g., `TC_002_account_created.png`, `TC_026_order_placed.png`, `BUG_001_cart_negative_qty.png`).
-    * *Tip:* Pay close attention when executing **`TC_024`** (quantity `0` / `-1` on `/product_details/1`) and **
-      `TC_029`** (non-numeric card/CVC and month `13` on `/payment`) — verify live whether the site accepts invalid
+1. Follow [Phase-3-Manual-Execution-Walkthrough.md](Phase-3-Manual-Execution-Walkthrough.md) to execute **all 30 cases (`TC_REG_001_001 – TC_CHK_003_002`)** manually in Chrome/Firefox on `https://automationexercise.com/`, and save genuine `.png` screenshots in `evidence/screenshots/` (e.g., `TC_REG_001_002_account_created.png`, `TC_CHK_001_001_order_placed.png`, `BUG_001_cart_negative_qty.png`).
+    * *Tip:* Pay close attention when executing **`TC_CART_002_002`** (quantity `0` / `-1` on `/product_details/1`) and **
+      `TC_CHK_003_002`** (non-numeric card/CVC and month `13` on `/payment`) — verify live whether the site accepts invalid
       values, re-test to confirm reproducibility, and log only genuinely observed defects (never invent fake bugs).
 2. Open `scripts/report-data.json` and update:
-    * **`manualExecution.results` (`TC_001`–`TC_030`):** set `"status"` to `"Pass"`, `"Fail"`, or `"Blocked"`, write
-      your exact observed `"actualResult"`, and set `"bugId"` (e.g., `"BUG_001"`, or `"None"` if passed).
-    * **`bugs` array:** leave `[]` if zero defects occurred, or add one object per genuinely observed bug using these
-      exact keys (read by `scripts/generate-docs.mjs`):
+    * **`manualExecution.results` (`TC_REG_001_001`–`TC_CHK_003_002`):** set `"status"` to `"Pass"`, `"Fail"`, or `"Blocked"`, write
+      your exact observed `"actualResult"`, set `"bugId"` (e.g., `"BUG_001"`, or `"None"` if passed), and set `"evidenceLink"`.
+    * **`bugs` array:** leave `[]` if zero defects occurred, or add one object per genuinely observed bug using all 16 required fields (read by `scripts/generate-docs.mjs`):
       ```json
       {
         "bugId": "BUG_001",
         "title": "BUG_001: [Shopping Cart] Short title of defect",
-        "module": "Shopping Cart",
-        "preconditions": "User on /product_details/1",
-        "steps": "1. Enter -1 in quantity.\n2. Click Add to cart.",
+        "module": "Shopping Cart (REQ-04)",
+        "testCaseId": "TC_CART_002_002",
+        "preconditions": "User on https://automationexercise.com/product_details/1",
+        "steps": "1. Navigate to https://automationexercise.com/product_details/1.\n2. Enter -1 in #quantity.\n3. Click 'Add to cart'.",
         "expectedResult": "System rejects non-positive quantity.",
         "actualResult": "Record exact behavior observed live.",
         "severity": "Major — Technical/user impact reason",
         "priority": "Medium — Business/urgency reason",
-        "environment": "Chrome on macOS — https://automationexercise.com | Test Data: Quantity = -1",
-        "screenshot": "evidence/screenshots/BUG_001.png",
-        "retestStatus": "Open"
+        "status": "Open",
+        "environment": "Chrome on macOS — https://automationexercise.com/product_details/1 | Test Data: Quantity = -1",
+        "screenshot": "evidence/screenshots/BUG_001_cart_negative_qty.png",
+        "reportedBy": "Pratishtha Dhakal",
+        "dateReported": "2026-11-21",
+        "retestStatus": "Retested - Failed",
+        "retestDate": "2026-11-21"
       }
       ```
-    * *(Note: You only edit `scripts/report-data.json` — you do NOT need to manually edit
-      `Manual-Test-Execution-Report.md` or `Bug-Reports.md`, which are workbench templates never pulled onto `public`.)*
 3. Regenerate `Test-Cases.xlsx`, `Manual-Test-Execution-Report.xlsx`, `Bug-Reports.xlsx`, and `RTM.xlsx` automatically from
    `scripts/report-data.json`:
 

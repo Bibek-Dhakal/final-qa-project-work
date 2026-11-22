@@ -2,11 +2,12 @@
   "candidate": {
     "name": "Pratishtha Dhakal",
     "projectFeature": "QA Apprenticeship Capstone — Automation Exercise (https://automationexercise.com/) & ReqRes API (https://reqres.in/)",
+    "category": "E-Commerce Web Application & REST API Quality Assurance",
     "version": "1.0",
     "reviewedBy": "Course Mentor / QA Reviewer",
     "approvedBy": "Course Mentor / QA Lead",
     "os": "macOS",
-    "browsers": "Chromium & Mozilla Firefox (Playwright managed builds)",
+    "browsers": "Google Chrome (Latest Stable), Chromium & Mozilla Firefox (Playwright managed builds)",
     "nodeVersion": "Node.js v20+",
     "postmanVersion": "Postman v11+",
     "jmeterVersion": "Apache JMeter 5.6.3",
@@ -14,160 +15,197 @@
     "executionDate": "2026-11-21"
   },
   "manualExecution": {
+    "tester": "Pratishtha Dhakal",
+    "testingStartDate": "2026-11-21",
+    "testingEndDate": "2026-11-21",
     "executionDates": "2026-11-21",
-    "environment": "Chrome / Firefox on macOS — https://automationexercise.com",
+    "environment": "Chrome (Latest) / Firefox on macOS — https://automationexercise.com",
+    "buildVersion": "Production Live Web Build (v1.0 QA Baseline, 2026-11-21)",
+    "reviewedBy": "Course Mentor / QA Reviewer",
+    "reviewDate": "2026-11-21",
+    "notes": "All 30 planned test cases executed manually across REQ-01 through REQ-05; 2 input validation defects logged (BUG_001, BUG_002).",
     "keyObservations": "28 of 30 manual test cases passed across all 5 in-scope modules with zero blockers. 2 client/server input validation defects (BUG_001 and BUG_002) were observed and reproduced in Shopping Cart quantity handling and Payment form validation.",
-    "evidenceReferences": "evidence/screenshots/ (TC_001–TC_030 & BUG_001–BUG_002 PNG screenshots)",
+    "evidenceReferences": "evidence/screenshots/ (TC_* & BUG_001–BUG_002 PNG screenshots)",
     "results": {
-      "TC_001": {
+      "TC_REG_001_001": {
         "status": "Pass",
         "actualResult": "Home page loaded with HTTP 200; Automation Exercise logo, navigation bar, and Features Items rendered cleanly.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_001_001_home_page.png"
       },
-      "TC_002": {
+      "TC_REG_001_002": {
         "status": "Pass",
         "actualResult": "Account created successfully for pratishtha.manual.01@example.com; 'ACCOUNT CREATED!' displayed and navbar showed 'Logged in as Pratishtha QA'.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_001_002_account_created.png"
       },
-      "TC_003": {
+      "TC_REG_001_003": {
         "status": "Pass",
         "actualResult": "Clicked Delete Account; 'ACCOUNT DELETED!' confirmation displayed and user session terminated.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_001_003_account_deleted.png"
       },
-      "TC_004": {
+      "TC_REG_002_001": {
         "status": "Pass",
         "actualResult": "Registration blocked; red error message 'Email Address already exist!' displayed under New User Signup form.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_002_001_duplicate_email_error.png"
       },
-      "TC_005": {
+      "TC_REG_003_001": {
         "status": "Pass",
         "actualResult": "Browser HTML5 validation prevented form submission and displayed 'Please fill out this field.' on the empty Name input.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_003_001_signup_empty_name.png"
       },
-      "TC_006": {
+      "TC_REG_003_002": {
         "status": "Pass",
         "actualResult": "Browser email validation blocked submission and prompted to include an '@' in the email address.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_003_002_signup_invalid_email.png"
       },
-      "TC_007": {
+      "TC_REG_003_003": {
         "status": "Pass",
         "actualResult": "Form scrolled to first empty mandatory field (First name) and blocked account creation with HTML5 required validation.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_REG_003_003_signup_missing_address.png"
       },
-      "TC_008": {
+      "TC_LOGIN_001_001": {
         "status": "Pass",
         "actualResult": "Authenticated successfully and redirected to Home page; navbar displayed 'Logged in as Pratishtha QA'.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_LOGIN_001_001_valid_login.png"
       },
-      "TC_009": {
+      "TC_LOGIN_002_001": {
         "status": "Pass",
         "actualResult": "Login failed as expected; red error message 'Your email or password is incorrect!' displayed.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_LOGIN_002_001_invalid_password.png"
       },
-      "TC_010": {
+      "TC_LOGIN_002_002": {
         "status": "Pass",
         "actualResult": "Unregistered login rejected; 'Your email or password is incorrect!' displayed.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_LOGIN_002_002_unregistered_email.png"
       },
-      "TC_011": {
+      "TC_LOGIN_003_001": {
         "status": "Pass",
         "actualResult": "HTML5 required validation blocked blank login submission on Email Address input.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_LOGIN_003_001_blank_login.png"
       },
-      "TC_012": {
+      "TC_LOGIN_003_002": {
         "status": "Pass",
         "actualResult": "User session terminated; redirected to /login and navbar reverted to 'Signup / Login'.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_LOGIN_003_002_logout_redirect.png"
       },
-      "TC_013": {
+      "TC_PROD_001_001": {
         "status": "Pass",
         "actualResult": "/products loaded with 'ALL PRODUCTS' heading and full product catalogue grid with prices and images.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_001_001_all_products.png"
       },
-      "TC_014": {
+      "TC_PROD_001_002": {
         "status": "Pass",
         "actualResult": "/product_details/1 displayed Blue Top, Category, Rs. 500, Availability, Condition, and Brand Polo.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_001_002_product_detail.png"
       },
-      "TC_015": {
+      "TC_PROD_002_001": {
         "status": "Pass",
         "actualResult": "'SEARCHED PRODUCTS' heading appeared and returned matching 'Blue Top' product card.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_002_001_search_valid.png"
       },
-      "TC_016": {
+      "TC_PROD_002_002": {
         "status": "Pass",
         "actualResult": "Search for 'Tshirt' returned multiple matching T-shirt product cards under SEARCHED PRODUCTS.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_002_002_search_partial.png"
       },
-      "TC_017": {
+      "TC_PROD_003_001": {
         "status": "Pass",
         "actualResult": "'SEARCHED PRODUCTS' section rendered cleanly with zero product cards and no application error.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_003_001_search_nonexistent.png"
       },
-      "TC_018": {
+      "TC_PROD_003_002": {
         "status": "Pass",
         "actualResult": "Empty search submitted gracefully with HTTP 200 and no server error or UI crash.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_003_002_search_empty.png"
       },
-      "TC_019": {
+      "TC_PROD_004_001": {
         "status": "Pass",
         "actualResult": "Navigated to /category_products/1 and displayed 'WOMEN - DRESS PRODUCTS' with filtered dress items.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_004_001_category_filter.png"
       },
-      "TC_020": {
+      "TC_PROD_004_002": {
         "status": "Pass",
         "actualResult": "Navigated to /brand_products/Polo and displayed 'BRAND - POLO PRODUCTS' with Polo-branded items.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_PROD_004_002_brand_filter.png"
       },
-      "TC_021": {
+      "TC_CART_001_001": {
         "status": "Pass",
         "actualResult": "/view_cart displayed Blue Top with Price Rs. 500, Quantity 1, and Total Rs. 500.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CART_001_001_cart_single_item.png"
       },
-      "TC_022": {
+      "TC_CART_001_002": {
         "status": "Pass",
         "actualResult": "Cart displayed 2 distinct rows (Blue Top Rs. 500 and Men Tshirt Rs. 400), each with Quantity 1 and matching totals.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CART_001_002_cart_two_items.png"
       },
-      "TC_023": {
+      "TC_CART_002_001": {
         "status": "Pass",
         "actualResult": "Cart displayed Blue Top with Quantity 4 and calculated Total Rs. 2000 (4 x Rs. 500).",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CART_002_001_cart_qty_4.png"
       },
-      "TC_024": {
+      "TC_CART_002_002": {
         "status": "Fail",
         "actualResult": "System accepted negative quantity (-1) on /product_details/1 and added Blue Top with Qty -1 and negative Total Rs. -500 in /view_cart.",
-        "bugId": "BUG_001"
+        "bugId": "BUG_001",
+        "evidenceLink": "evidence/screenshots/BUG_001_cart_negative_qty.png"
       },
-      "TC_025": {
+      "TC_CART_003_001": {
         "status": "Pass",
         "actualResult": "Clicking the delete button removed items from cart and displayed 'Cart is empty!' message.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CART_003_001_cart_empty.png"
       },
-      "TC_026": {
+      "TC_CHK_001_001": {
         "status": "Pass",
         "actualResult": "Delivery/Billing addresses verified; valid dummy payment completed and 'ORDER PLACED!' confirmation displayed.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CHK_001_001_order_placed.png"
       },
-      "TC_027": {
-        "status": "Pass",
-        "actualResult": "Guest checkout blocked; modal appeared prompting 'Register / Login account to proceed on checkout.'",
-        "bugId": "None"
-      },
-      "TC_028": {
-        "status": "Pass",
-        "actualResult": "HTML5 required field validation prevented submission and highlighted Name on Card.",
-        "bugId": "None"
-      },
-      "TC_029": {
-        "status": "Fail",
-        "actualResult": "System accepted non-numeric card number ('abc'), non-numeric CVC ('xyz'), and invalid expiry month ('13') and placed the order ('ORDER PLACED!').",
-        "bugId": "BUG_002"
-      },
-      "TC_030": {
+      "TC_CHK_001_002": {
         "status": "Pass",
         "actualResult": "Clicking 'Download Invoice' downloaded invoice.txt cleanly with non-zero file size containing order details.",
-        "bugId": "None"
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CHK_001_002_invoice_downloaded.png"
+      },
+      "TC_CHK_002_001": {
+        "status": "Pass",
+        "actualResult": "Guest checkout blocked; modal appeared prompting 'Register / Login account to proceed on checkout.'",
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CHK_002_001_guest_checkout_modal.png"
+      },
+      "TC_CHK_003_001": {
+        "status": "Pass",
+        "actualResult": "HTML5 required field validation prevented submission and highlighted Name on Card.",
+        "bugId": "None",
+        "evidenceLink": "evidence/screenshots/TC_CHK_003_001_payment_blank_fields.png"
+      },
+      "TC_CHK_003_002": {
+        "status": "Fail",
+        "actualResult": "System accepted non-numeric card number ('abc'), non-numeric CVC ('xyz'), and invalid expiry month ('13') and placed the order ('ORDER PLACED!').",
+        "bugId": "BUG_002",
+        "evidenceLink": "evidence/screenshots/BUG_002_payment_invalid_card.png"
       }
     }
   },
@@ -175,30 +213,40 @@
     {
       "bugId": "BUG_001",
       "title": "BUG_001: [Shopping Cart] Cart accepts zero and negative product quantities from Product Detail page",
-      "module": "Shopping Cart (REQ_04)",
-      "preconditions": "User is on /product_details/1 (Blue Top, Rs. 500)",
-      "steps": "1. Clear the #quantity input field.\n2. Enter -1 (or 0).\n3. Click 'Add to cart'.\n4. Click 'View Cart'.",
+      "module": "Shopping Cart (REQ-04)",
+      "testCaseId": "TC_CART_002_002",
+      "preconditions": "User is on https://automationexercise.com/product_details/1 (Blue Top, Rs. 500)",
+      "steps": "1. Navigate to https://automationexercise.com/product_details/1.\n2. Clear the #quantity input field and enter -1 (or 0).\n3. Click 'Add to cart'.\n4. Click 'View Cart' in the confirmation modal.",
       "expectedResult": "System rejects non-positive quantities (<= 0) with a clear validation error and prevents adding invalid cart rows.",
-      "actualResult": "Product is added to cart with Quantity -1 and negative Total Rs. -500 (or Quantity 0 / Rs. 0) without any validation error.",
+      "actualResult": "Product is added to cart on /view_cart with Quantity -1 and negative Total Rs. -500 (or Quantity 0 / Rs. 0) without any validation error.",
       "severity": "Major — Corrupts cart quantity and produces invalid negative line/order totals",
       "priority": "Medium — Breaks e-commerce pricing integrity, though requires deliberate non-positive user input",
-      "environment": "Chrome (Latest) on macOS — https://automationexercise.com/product_details/1 | Test Data: Blue Top, Quantity = -1, 0",
+      "status": "Open",
+      "environment": "Chrome (Latest) on macOS — https://automationexercise.com/product_details/1 | Test Data: Product = Blue Top, Quantity = -1, 0",
       "screenshot": "evidence/screenshots/BUG_001_cart_negative_qty.png",
-      "retestStatus": "Open"
+      "reportedBy": "Pratishtha Dhakal",
+      "dateReported": "2026-11-21",
+      "retestStatus": "Retested - Failed",
+      "retestDate": "2026-11-21"
     },
     {
       "bugId": "BUG_002",
       "title": "BUG_002: [Checkout & Payment] Payment form accepts non-numeric card/CVC values and invalid expiry month (> 12)",
-      "module": "Checkout & Payment (REQ_05)",
-      "preconditions": "Logged-in user has an item in cart and has navigated to /payment",
-      "steps": "1. Enter 'Test User' in Name on Card.\n2. Enter 'abc' in Card Number, 'xyz' in CVC, '13' in Expiry Month, and '2028' in Year.\n3. Click 'Pay and Confirm Order'.",
+      "module": "Checkout & Payment (REQ-05)",
+      "testCaseId": "TC_CHK_003_002",
+      "preconditions": "Logged-in user has an item in cart and has navigated to https://automationexercise.com/payment",
+      "steps": "1. Navigate to https://automationexercise.com/payment with an active order.\n2. Enter 'Test User' in 'Name on Card'.\n3. Enter 'abc' in 'Card Number', 'xyz' in 'CVC', '13' in 'Expiration' (Month), and '2028' in 'Year'.\n4. Click 'Pay and Confirm Order'.",
       "expectedResult": "System validates numeric card number length, numeric CVC, and expiry month between 01 and 12, blocking submission on invalid values.",
-      "actualResult": "Form accepts non-numeric card ('abc'), non-numeric CVC ('xyz'), and month '13', redirecting to /payment_done with 'ORDER PLACED!'.",
+      "actualResult": "Form accepts non-numeric Card Number ('abc'), non-numeric CVC ('xyz'), and invalid Month ('13'), redirecting to /payment_done with 'ORDER PLACED!'.",
       "severity": "Major — Allows malformed and logically invalid payment data to complete checkout",
       "priority": "Medium — Payment simulation does not process real funds, but compromises checkout validation quality",
-      "environment": "Chrome (Latest) on macOS — https://automationexercise.com/payment | Test Data: Card = 'abc', CVC = 'xyz', Month = '13', Year = '2028'",
+      "status": "Open",
+      "environment": "Chrome (Latest) on macOS — https://automationexercise.com/payment | Test Data: Name on Card = 'Test User', Card Number = 'abc', CVC = 'xyz', Month = '13', Year = '2028'",
       "screenshot": "evidence/screenshots/BUG_002_payment_invalid_card.png",
-      "retestStatus": "Open"
+      "reportedBy": "Pratishtha Dhakal",
+      "dateReported": "2026-11-21",
+      "retestStatus": "Retested - Failed",
+      "retestDate": "2026-11-21"
     }
   ],
   "postman": {

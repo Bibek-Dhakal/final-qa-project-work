@@ -7,7 +7,7 @@ import { createUniqueAeUser } from '../test-data/userFactory';
 import usersFixture from '../test-data/users.json';
 
 test.describe('Authentication UI Workflows', () => {
-  test('TC_001 & TC_008 & TC_012: Valid login displays username and logout clears session', async ({ page, request }) => {
+  test('TC_REG_001_001, TC_LOGIN_001_001 & TC_LOGIN_003_002: Valid login displays username and logout clears session', async ({ page, request }) => {
     const env = getEnvConfig();
     const aeApi = new AutomationExerciseApiService(request, env.aeBaseUrl);
     const tempUser = createUniqueAeUser('auth_ui');
@@ -33,7 +33,7 @@ test.describe('Authentication UI Workflows', () => {
     }
   });
 
-  test('TC_009 & TC_010: Invalid login credentials show error message', async ({ page }) => {
+  test('TC_LOGIN_002_001 & TC_LOGIN_002_002: Invalid login credentials show error message', async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.open();
 
