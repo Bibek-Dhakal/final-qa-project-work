@@ -643,32 +643,37 @@ git checkout main
 #### Option A (Recommended): Run Locally via Postman CLI (Free, Unlimited Runs, Built-In JSON & HTML Reporters)
 
 > **Why global install instead of `postman/package.json`?**  
-> Keep `postman/` strictly for Postman deliverables (`api-collection.json`, `postman-environment.json`, PDFs, and evidence) so Node manifests and lockfiles never clutter the `public` branch. Install the official Postman CLI globally as a prerequisite.
+> Keep `postman/` strictly for Postman deliverables (`api-collection.json`, `postman-environment.json`, PDFs, and
+> evidence) so Node manifests and lockfiles never clutter the `public` branch. Install the official Postman CLI globally
+> as a prerequisite.
 
 1. **Install & Verify Postman CLI** (skip if `postman --version` already works):
-   * **Option 1 (`npm` — recommended):**
-     ```bash
-     npm install -g postman-cli
-     ```
-   * **Option 2 (`pnpm` — requires approving the binary download script in pnpm v10+):**
-     ```bash
-     pnpm add -g postman-cli
-     pnpm approve-builds -g
-     ```
-   * **Option 3 (Official shell installer without Node.js — macOS / Linux / WSL):**
-     ```bash
-     curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
-     ```
-   * **Verify installation:**
-     ```bash
-     postman --version
-     ```
+    * **Option 1 (`npm` — recommended):**
+      ```bash
+      npm install -g postman-cli
+      ```
+    * **Option 2 (`pnpm` — requires approving the binary download script in pnpm v10+):**
+      ```bash
+      pnpm add -g postman-cli
+      pnpm approve-builds -g
+      ```
+    * **Option 3 (Official shell installer without Node.js — macOS / Linux / WSL):**
+      ```bash
+      curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
+      ```
+    * **Verify installation:**
+      ```bash
+      postman --version
+      ```
 
 2. Run the exported v2.1 collection locally with Postman CLI from the repository root (pass your real `REQRES_API_KEY`
    inline via `--env-var` so it is never saved into `postman/postman-environment.json`):
 
 ```bash
 mkdir -p postman/api-execution-evidence
+```
+
+```bash
 postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=YOUR_REAL_REQRES_API_KEY" -r cli,json,html --reporter-json-export scripts/postman-results.json --reporter-html-export postman/api-execution-evidence/postman-report.html
 ```
 
