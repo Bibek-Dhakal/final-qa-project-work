@@ -94,7 +94,7 @@ final-qa-report/
 ### Prerequisites
 - **Node.js** >= 18.x (recommended 20.x+)
 - **npm** >= 9.x
-- **Postman** (Desktop app or Newman CLI)
+- **Postman** (Desktop app or [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation/))
 - **Apache JMeter** >= 5.6 (for CLI performance execution)
 
 ### Step 1: Clone & Configure Environment
@@ -113,6 +113,20 @@ REQRES_API_KEY=your_real_reqres_key
 cd automation
 npm install
 npx playwright install
+```
+
+### Step 3: Install Postman CLI (Optional — For CLI API Execution)
+Install the official Postman CLI globally (keep `postman/` free of `package.json` / `node_modules`):
+```bash
+# Using npm (recommended)
+npm install -g postman-cli
+
+# Or using pnpm (approve build scripts so the native postman binary downloads)
+pnpm add -g postman-cli
+pnpm approve-builds -g
+
+# Verify installation
+postman --version
 ```
 
 ---
@@ -141,6 +155,17 @@ npm run test:hybrid
 # Open interactive Playwright HTML report
 npm run report
 ```
+
+### Postman API Collection (From Repository Root)
+```bash
+mkdir -p postman/api-execution-evidence
+postman collection run postman/api-collection.json \
+  -e postman/postman-environment.json \
+  --env-var "api_key=YOUR_REQRES_API_KEY" \
+  -r cli,html \
+  --reporter-html-export postman/api-execution-evidence/postman-report.html
+```
+*(Before committing any exported HTML report, verify it does not contain your real `x-api-key` value.)*
 
 ### JMeter Baseline Performance Test (From Repository Root)
 > **Safety Notice:** Always keep virtual users between 5 and 15 and never run stress/spike loads against public endpoints.
