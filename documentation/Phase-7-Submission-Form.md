@@ -16,7 +16,7 @@
 - **Manual Execution Report:** `documentation/execution-reports/Manual-Test-Execution-Report.xlsx` & `.pdf`
 - **Bug Reports:** `documentation/bug-reports/Bug-Reports.xlsx` & `.pdf`
 - **Manual Screenshots:** `evidence/screenshots/`
-- **Postman Collection & Environment:** `postman/api-collection.json` & `postman/postman-environment.json`
+- **Postman Collection & Environment:** `../postman/api-collection.json` & `postman/postman-environment.json`
 - **Postman Scenarios, Report & Runner Evidence:** `postman/API-Test-Scenarios.pdf`, `postman/API-Test-Report.pdf`, `postman/api-execution-evidence/`
 - **JMeter Test Plan & Results:** `jmeter/performance-test.jmx`, `jmeter/execution-results/results.csv`, `jmeter/execution-results/html-report/`, `jmeter/Performance-Test-Report.pdf`
 - **Playwright Automation Framework:** `automation/` (`pages/`, `services/`, `test-data/`, `ui-tests/`, `api-tests/`, `hybrid-tests/`)

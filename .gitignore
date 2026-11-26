@@ -26,6 +26,7 @@ automation/node_modules
 !.env.example
 env.local
 .env.*.local
+scripts/postman-results.json
 
 # Build & Runtime Outputs
 dist

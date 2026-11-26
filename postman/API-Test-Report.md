@@ -1,7 +1,7 @@
 # API TEST EXECUTION REPORT (POSTMAN)
 
 **Document ID:** API-REP-2026-001  
-**Collection:** `postman/api-collection.json`  
+**Collection:** `api-collection.json`  
 **Environment:** `postman/postman-environment.json`  
 **Evidence Directory:** `postman/api-execution-evidence/`  
 

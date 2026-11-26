@@ -18,7 +18,7 @@ pulled onto `public`.**
 | **Phase 1** | **Task 1:** Test Plan (all 13 mandatory sections)                 | **100% Authored** (`Test-Plan.md`)                                 | Set candidate/env details in `scripts/report-data.json`, run `generate:docs`, export `.pdf`                                            |
 | **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Pending`)                           |
 | **Phase 3** | **Task 4 (MANUAL):** Execute all 30 cases in browser + Bugs       | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
-| **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run Collection Runner, capture PNGs, save runner JSON or update `report-data.json`, regenerate & export `.pdf`                         |
+| **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run via Postman CLI (or Collection Runner), capture evidence, export JSON to `scripts/postman-results.json`, regenerate & export `.pdf` |
 | **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`10` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                           |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                        |
 | **Phase 7** | Submission Form, Root `README.md`, Security Audit                 | **100% Ready**                                                     | Fill Name/URL/Date in Submission Form & `README.md`, run `git grep` secret check & clean-clone verify                                  |
@@ -616,15 +616,36 @@ git checkout main
 
 ### Commit 5 — Phase 4: Postman API Testing
 
+#### Option A (Recommended): Run Locally via Postman CLI (Free, Unlimited Runs, Built-In JSON & HTML Reporters)
+
+1. Run the exported v2.1 collection locally with Postman CLI from the repository root (pass your real `REQRES_API_KEY` inline via `--env-var` so it is never saved into `postman/postman-environment.json`):
+
+```bash
+postman collection run postman/api-collection.json \
+  -e postman/postman-environment.json \
+  --env-var "api_key=YOUR_REAL_REQRES_API_KEY" \
+  -r cli,json,html \
+  --reporter-json-export scripts/postman-results.json \
+  --reporter-html-export postman/api-execution-evidence/postman-report.html
+```
+
+*(Note: `scripts/generate-docs.mjs` automatically parses both the default Postman CLI JSON structure and `--reporter-json-structure newman`.)*
+
+2. **Secret Hygiene Check:** `scripts/postman-results.json` is gitignored because raw JSON reports contain unmasked `x-api-key` headers. Before committing `postman/api-execution-evidence/postman-report.html`, search it for your API key and redact any occurrence if present. Optionally also capture 2–3 terminal/HTML screenshots in `postman/api-execution-evidence/`.
+
+#### Option B (Alternative): Run in Postman Desktop GUI
+
 1. Open **Postman Desktop** -> **Import** `postman/api-collection.json` and `postman/postman-environment.json`.
 2. Select **ReqRes QA Capstone Env** (top-right). Paste your real `REQRES_API_KEY` into **CURRENT VALUE** only
    (**never** overwrite `INITIAL VALUE`).
 3. Run **QA Capstone - ReqRes API Suite** in Collection Runner (all 14 requests), save 2–3 screenshots in
-   `postman/api-execution-evidence/`, and click **Export Results** -> save as `scripts/postman-results.json` (or fill
-   `postman` fields in `scripts/report-data.json`).
-4. Re-export the collection from Postman (`...` -> Export -> Collection v2.1) over `postman/api-collection.json`.
-5. Auto-generate `postman/API-Test-Scenarios.docx` and `postman/API-Test-Report.docx` with your real metrics, then
-   export both to `.pdf` via LibreOffice Writer:
+   `postman/api-execution-evidence/`, and either export results to `scripts/postman-results.json` or fill the `postman`
+   metrics in `scripts/report-data.json`.
+4. If you edited the collection in Postman, re-export it (`...` -> Export -> Collection v2.1) over `postman/api-collection.json`.
+
+#### Generate & Export Phase 4 Reports
+
+Auto-generate `postman/API-Test-Scenarios.docx` and `postman/API-Test-Report.docx` with your real metrics from `scripts/postman-results.json` (or `report-data.json`), then export both to `.pdf` via LibreOffice Writer:
 
 ```bash
 cd scripts && npm run generate:docs && cd ..

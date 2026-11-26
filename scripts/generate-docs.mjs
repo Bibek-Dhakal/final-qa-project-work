@@ -197,6 +197,7 @@ function readPostmanMetrics(reportData) {
   const runnerJson = loadJsonIfExists(path.join(repoRoot, 'scripts/postman-results.json'));
   const cfg = reportData?.postman || {};
 
+  // 1. Postman Desktop GUI exported JSON format
   if (runnerJson && Array.isArray(runnerJson.results)) {
     const reqCount = runnerJson.results.length;
     const totalPass = runnerJson.totalPass ?? 0;
@@ -212,6 +213,76 @@ function readPostmanMetrics(reportData) {
       totalAssertions: totalPass + totalFail,
       passed: String(totalPass),
       failed: String(totalFail),
+      avgResponseTime: avgMs !== null ? `${avgMs} ms` : 'N/A',
+      notes: cfg.notes || '',
+    };
+  }
+
+  // 2. Postman CLI default JSON format (`postman collection run ... -r json --reporter-json-export`)
+  if (runnerJson?.run?.summary) {
+    const summary = runnerJson.run.summary;
+    const executions = Array.isArray(runnerJson.run.executions) ? runnerJson.run.executions : [];
+    const reqCount = summary.executedRequests?.executed ?? executions.length;
+    const totalAssertions = summary.tests?.executed ?? 0;
+    const failed = summary.tests?.failed ?? 0;
+    const passed = summary.tests?.passed ?? Math.max(0, totalAssertions - failed);
+
+    let avgMs = null;
+    if (typeof summary.timeStats?.responseAverage === 'number') {
+      avgMs = Math.round(summary.timeStats.responseAverage);
+    } else {
+      const times = executions
+        .map((e) =>
+          typeof e?.response?.responseTime === 'number'
+            ? e.response.responseTime
+            : typeof e?.responseTime === 'number'
+            ? e.responseTime
+            : typeof e?.requestExecuted?.responseTime === 'number'
+            ? e.requestExecuted.responseTime
+            : null
+        )
+        .filter((t) => typeof t === 'number');
+      if (times.length > 0) {
+        avgMs = Math.round(times.reduce((sum, t) => sum + t, 0) / times.length);
+      }
+    }
+
+    return {
+      totalRequests: reqCount,
+      totalAssertions,
+      passed: String(passed),
+      failed: String(failed),
+      avgResponseTime: avgMs !== null ? `${avgMs} ms` : 'N/A',
+      notes: cfg.notes || '',
+    };
+  }
+
+  // 3. Newman / Postman CLI (`--reporter-json-structure newman`) JSON format
+  if (runnerJson?.run?.stats) {
+    const stats = runnerJson.run.stats;
+    const executions = Array.isArray(runnerJson.run.executions) ? runnerJson.run.executions : [];
+    const reqCount = stats.requests?.total ?? executions.length;
+    const totalAssertions = stats.assertions?.total ?? 0;
+    const failed = stats.assertions?.failed ?? 0;
+    const passed = Math.max(0, totalAssertions - failed);
+
+    let avgMs = null;
+    if (typeof runnerJson.run.timings?.responseAverage === 'number') {
+      avgMs = Math.round(runnerJson.run.timings.responseAverage);
+    } else {
+      const times = executions
+        .map((e) => (typeof e?.response?.responseTime === 'number' ? e.response.responseTime : null))
+        .filter((t) => typeof t === 'number');
+      if (times.length > 0) {
+        avgMs = Math.round(times.reduce((sum, t) => sum + t, 0) / times.length);
+      }
+    }
+
+    return {
+      totalRequests: reqCount,
+      totalAssertions,
+      passed: String(passed),
+      failed: String(failed),
       avgResponseTime: avgMs !== null ? `${avgMs} ms` : 'N/A',
       notes: cfg.notes || '',
     };
