@@ -19,7 +19,7 @@ pulled onto `public`.**
 | **Phase 1** | **Task 1:** Test Plan (all 13 mandatory sections)                 | **100% Authored** (`Test-Plan.md`)                                 | Set candidate/env details in `scripts/report-data.json`, run `generate:docs`, export `.pdf`                                                               |
 | **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Pending`)                                              |
 | **Phase 3** | **Task 4 (MANUAL):** Execute all 30 cases in browser + Bugs       | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
-| **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run via Postman CLI (or Collection Runner), capture evidence, export JSON to `scripts/postman-results.json`, regenerate & export `.pdf`                   |
+| **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run via Postman CLI (or Collection Runner), sanitize HTML report, export JSON to `scripts/postman-results.json`, regenerate & export `.pdf`               |
 | **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`10` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                                              |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                                           |
 | **Phase 7** | Submission Form, Root `README.md`, Security Audit                 | **100% Ready**                                                     | Fill Name/URL/Date in Submission Form & `README.md`, run `git grep` secret check & clean-clone verify                                                     |
@@ -680,10 +680,18 @@ postman collection run postman/api-collection.json -e postman/postman-environmen
 *(Note: `scripts/generate-docs.mjs` automatically parses both the default Postman CLI JSON structure and
 `--reporter-json-structure newman`.)*
 
-3. **Secret Hygiene Check:** `scripts/postman-results.json` is gitignored because raw JSON reports contain unmasked
-   `x-api-key` headers. Before committing `postman/api-execution-evidence/postman-report.html`, search it for your API
-   key and redact any occurrence if present. Optionally also capture 2–3 terminal/HTML screenshots in
-   `postman/api-execution-evidence/`.
+3. **Sanitize HTML Report & Secret Hygiene Check:**
+   `scripts/postman-results.json` and `postman/api-execution-evidence/postman-report.html` are both **gitignored**
+   because raw Postman reports contain unmasked `x-api-key` headers. Run the sanitizer script from `scripts/` to
+   generate the safe, committable `postman/api-execution-evidence/postman-report-sanitized.html` (which replaces all
+   real
+   ReqRes API key occurrences with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`):
+
+```bash
+cd scripts && npm run sanitize:postman && cd ..
+```
+
+*(Optionally also capture 2–3 terminal/HTML screenshots in `postman/api-execution-evidence/`.)*
 
 #### Option B (Alternative): Run in Postman Desktop GUI
 
@@ -705,7 +713,8 @@ Auto-generate `postman/API-Test-Scenarios.docx` and `postman/API-Test-Report.doc
 cd scripts && npm run generate:docs && cd ..
 ```
 
-On `main` — stage Phase 4 files:
+On `main` — stage Phase 4 files (`postman-report.html` is automatically skipped by `.gitignore`, while
+`postman-report-sanitized.html` is staged):
 
 ```bash
 git add scripts/report-data.json postman/
@@ -714,7 +723,7 @@ git add scripts/report-data.json postman/
 On `main` — commit:
 
 ```bash
-git commit -m "feat(postman): run ReqRes suite, capture evidence, and update API report"
+git commit -m "feat(postman): run ReqRes suite, sanitize HTML evidence, and update API report"
 ```
 
 On `main` — push to `origin`:
@@ -729,7 +738,8 @@ On `public` — switch to `public`:
 git checkout public
 ```
 
-On `public` — pull clean Phase 4 deliverables from `main`:
+On `public` — pull clean Phase 4 deliverables from `main` (includes `postman-report-sanitized.html` and screenshots,
+never the gitignored `postman-report.html`):
 
 ```bash
 git checkout main -- postman/api-collection.json postman/postman-environment.json postman/API-Test-Scenarios.pdf postman/API-Test-Report.pdf postman/api-execution-evidence/

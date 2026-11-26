@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate:docs": "node generate-docs.mjs"
+    "generate:docs": "node generate-docs.mjs",
+    "sanitize:postman": "node sanitize-postman-report.mjs"
   },
   "dependencies": {
     "docx": "^9.15.4",

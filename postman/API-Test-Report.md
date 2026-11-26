@@ -21,4 +21,4 @@
 - **Performance Threshold:** Every request validated to respond within `< 3000 ms`
 - **Headers:** Verified `Content-Type: application/json` on JSON endpoints
 - **Schema & Types:** Verified array types, string types, required keys (`id`, `email`, `token`, `createdAt`, `updatedAt`, `error`)
-- **Security Hygiene:** `api_key` injected dynamically from Postman Environment; zero secrets stored inside `api-collection.json` or exported `postman-environment.json`.
+- **Security Hygiene:** `api_key` injected dynamically from Postman Environment; zero secrets stored inside `api-collection.json` or exported `postman-environment.json`. The raw `postman-report.html` is gitignored and sanitized into `postman/api-execution-evidence/postman-report-sanitized.html` (replacing real ReqRes API key occurrences with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`) before committing.

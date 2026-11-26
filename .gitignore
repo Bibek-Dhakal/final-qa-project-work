@@ -27,6 +27,7 @@ automation/node_modules
 env.local
 .env.*.local
 scripts/postman-results.json
+postman/api-execution-evidence/postman-report.html
 
 # Build & Runtime Outputs
 dist

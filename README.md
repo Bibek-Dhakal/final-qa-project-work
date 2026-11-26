@@ -45,6 +45,7 @@ final-qa-report/
 │   ├── API-Test-Scenarios.pdf
 │   ├── API-Test-Report.pdf
 │   └── api-execution-evidence/
+│       └── postman-report-sanitized.html
 ├── jmeter/
 │   ├── performance-test.jmx
 │   ├── Performance-Test-Report.pdf
@@ -165,7 +166,7 @@ postman collection run postman/api-collection.json \
   -r cli,html \
   --reporter-html-export postman/api-execution-evidence/postman-report.html
 ```
-*(Before committing any exported HTML report, verify it does not contain your real `x-api-key` value.)*
+*(The raw `postman/api-execution-evidence/postman-report.html` is gitignored because it contains the live `x-api-key` header. On the authoring workbench, run `cd scripts && npm run sanitize:postman && cd ..` to generate the committed `postman/api-execution-evidence/postman-report-sanitized.html`, which replaces all occurrences of the ReqRes API key with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
 
 ### JMeter Baseline Performance Test (From Repository Root)
 > **Safety Notice:** Always keep virtual users between 5 and 15 and never run stress/spike loads against public endpoints.
@@ -189,4 +190,4 @@ Run a quick search before pushing to ensure zero real keys or credentials exist 
 git grep -i "reqres" -- ':!.env'
 git status
 ```
-Verify `.env` never appears in `git status`.
+Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
