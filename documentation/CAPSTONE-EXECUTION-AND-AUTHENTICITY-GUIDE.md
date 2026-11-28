@@ -783,7 +783,7 @@ git checkout main
 
       # 2. Download and extract official Apache JMeter 5.6.3 binary
       mkdir -p ~/tools
-      curl -fsSL https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
+      curl -fSL --progress-bar https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
       tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools
       rm -f /tmp/apache-jmeter-5.6.3.tgz
 
