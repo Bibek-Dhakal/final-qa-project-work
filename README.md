@@ -14,7 +14,7 @@ A complete, single-repository QA engineering capstone demonstrating **Manual QA*
 | **Dedicated API Target**    | [ReqRes](https://reqres.in/)                           | REST API CRUD, Auth, Error Handling (`400`/`401`/`404`), Postman Collection, and JMeter baseline testing            |
 | **Automation Framework**    | **Playwright + TypeScript**                            | Cross-browser UI, API (`APIRequestContext`), and API+UI Hybrid automation using Page Object Model (POM)             |
 | **API Client**              | **Postman (v2.1)**                                     | Structured collection with `pm.test()` assertions, environment variables, and Collection Runner evidence            |
-| **Performance Tool**        | **Apache JMeter (CLI)**                                | Controlled baseline load test (`10` VUs, `10s` ramp-up, `3` loops) with HTML dashboard report                       |
+| **Performance Tool**        | **Apache JMeter (CLI)**                                | Controlled baseline load test (`5` VUs, `10s` ramp-up, `3` loops) with HTML dashboard report                        |
 
 ---
 
@@ -249,7 +249,7 @@ rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
 jmeter -n \
   -t jmeter/performance-test.jmx \
   -Japi_key=YOUR_REQRES_API_KEY \
-  -Jusers=10 \
+  -Jusers=5 \
   -Jrampup=10 \
   -Jloops=3 \
   -l jmeter/execution-results/results.csv \
@@ -268,5 +268,3 @@ git status
 ```
 
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
-
----

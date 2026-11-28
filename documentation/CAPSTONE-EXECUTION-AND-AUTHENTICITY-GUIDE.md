@@ -20,7 +20,7 @@ pulled onto `public`.**
 | **Phase 2** | **Tasks 2–3:** Scenarios (16), Test Cases (30), RTM (100% mapped) | **100% Authored** (`.md`)                                          | Generate `.xlsx` via `generate:docs`, format Landscape 1-page-wide -> export `.pdf` (`RTM` starts `Pending`)                                              |
 | **Phase 3** | **Task 4 (MANUAL):** Execute all 30 cases in browser + Bugs       | **Auto-Injected via `report-data.json`**                           | **Manually test all 30 cases in browser**, log results/bugs in `report-data.json`, regenerate & re-export `.pdf` (**incl. `Test-Cases.pdf` & `RTM.pdf`**) |
 | **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run via Postman CLI (or Collection Runner), sanitize HTML report, export JSON to `scripts/postman-results.json`, regenerate & export `.pdf`               |
-| **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`10` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                                              |
+| **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`5` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                                               |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                                           |
 | **Phase 7** | Submission Form, Root `README.md`, Security Audit                 | **100% Ready**                                                     | Fill Name/URL/Date in Submission Form & `README.md`, run `git grep` secret check & clean-clone verify                                                     |
 | **Phase 8** | Live Demo Commands + 9 Defense Answers                            | **100% Ready**                                                     | Clone public `main` to a clean demo folder and practice live defense                                                                                      |
@@ -814,7 +814,7 @@ rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
 3. Run JMeter CLI from repo root (replace `YOUR_REAL_REQRES_API_KEY` with your actual key; never save it inside `.jmx`):
 
 ```bash
-jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=10 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
+jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
 ```
 
 4. Regenerate `jmeter/Performance-Test-Report.docx` (auto-reads `statistics.json` and `results.csv`):
@@ -1260,7 +1260,8 @@ If `~/capstone-defense-demo` runs cleanly out of the box, your GitHub submission
    renders PDFs inline).
 2. Show `postman/api-execution-evidence/` screenshots and explain how `x-api-key` stays out of Git via Postman
    Environment **Current Value**.
-3. Open `jmeter/execution-results/html-report/index.html` and explain why load was capped at `10` VUs + `500ms` pacing.
+3. Open `jmeter/execution-results/html-report/index.html` and explain why load was calibrated to `5` VUs + `500ms`
+   pacing (an initial `10`-VU / `30`-sample run hit ReqRes's `429` free-tier limit after 20 requests).
 4. Inside `~/capstone-defense-demo/automation/`, run Hybrid tests live in headed mode:
 
 ```bash

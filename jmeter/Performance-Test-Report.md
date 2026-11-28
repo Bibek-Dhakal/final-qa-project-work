@@ -17,35 +17,35 @@ Establish a safe, controlled baseline performance profile for ReqRes (`GET /api/
 - **Tool:** Apache JMeter 5.6.3 (Non-GUI CLI Mode)
 - **Execution Command:**
   ```bash
-  jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_KEY -Jusers=10 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
+  jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
   ```
 - **Client OS / Network:** Local workstation over HTTPS
 
 ## 4. Virtual Users
-- **Configured Threads:** `10` Virtual Users (safe range: `5–15`)
+- **Configured Threads:** `5` Virtual Users (calibrated within safe baseline range `5–15` after an initial `10`-VU run hit ReqRes's `429` burst quota at 20 requests)
 
 ## 5. Ramp-up Period
-- **Ramp-up:** `10` seconds (`1` user started per second)
+- **Ramp-up:** `10` seconds (`1` user started every `2` seconds)
 
 ## 6. Test Duration & Iterations
-- **Loop Count:** `3` iterations per user (`30` total samples) with a `500 ms` Constant Timer pacing between requests
-- **Actual Elapsed Duration:** `[Update from html-report/index.html after CLI run]`
+- **Loop Count:** `3` iterations per user (`15` total samples) with a `500 ms` Constant Timer pacing between requests
+- **Actual Elapsed Duration:** `~9.6 seconds` (Executed 2026-11-28, 9:32 PM)
 
 ## 7. Average Response Time
-- **Average (ms):** `[Update from JMeter Summary Report]`
+- **Average (ms):** `272.33 ms`
 
 ## 8. Minimum & Maximum Response Time
-- **Min Response Time (ms):** `[Update from JMeter Summary Report]`
-- **Max Response Time (ms):** `[Update from JMeter Summary Report]`
-- **90th / 95th Percentile (ms):** `[Update from JMeter Dashboard]`
+- **Min Response Time (ms):** `186 ms`
+- **Max Response Time (ms):** `1091 ms`
+- **90th / 95th / 99th Percentile (ms):** `599.00 ms` / `1091.00 ms` / `1091.00 ms`
 
 ## 9. Throughput
-- **Throughput (Requests/sec):** `[Update from JMeter Summary Report]`
+- **Throughput (Requests/sec):** `1.57 req/sec`
 
 ## 10. Error Percentage
-- **Error %:** `[Update from JMeter Summary Report — Expected: 0.00%]`
+- **Error %:** `0.00%` (`0` failed out of `15` samples; Apdex: `0.967`)
 
 ## 11. Observations & Conclusion
-- **Rate-Limit Compliance:** Virtual users were strictly capped at `10` with a `500ms` pacing timer to avoid `429 Too Many Requests` or service strain on ReqRes.
-- **Functional Assertions:** Every sample validated HTTP `200`, JSON `"data"` & `"page":2`, and response latency `< 3000ms`.
-- **Conclusion:** `[Update conclusion after inspecting generated html-report/index.html]`.
+- **Rate-Limit Compliance:** An initial `10`-VU / `3`-loop (`30`-sample) run succeeded for the first 20 requests (`~256.6 ms` avg) before requests 21–30 triggered `429 Too Many Requests`, empirically identifying ReqRes's free-tier burst limit. Calibrating the baseline to `5` VUs (`15` samples) with `500 ms` pacing kept load strictly within permitted plan limits.
+- **Functional Assertions:** Every sample (`15/15`) validated HTTP `200`, JSON `"data"` & `"page":2`, and response latency `< 3000ms`.
+- **Conclusion:** Controlled baseline load of `5` virtual users (`15` total samples) completed with `0.00%` error rate, `272.33 ms` average latency, `0.967` Apdex, and `1.57 req/sec` throughput, confirming healthy API responsiveness within ReqRes free-tier rate limits.

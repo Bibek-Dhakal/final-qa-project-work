@@ -258,10 +258,10 @@
     "notes": "All 14 requests covering Users CRUD, Register/Login Auth, and Negative Error Handling executed via Postman Collection Runner using environment variables."
   },
   "jmeter": {
-    "users": 10,
+    "users": 5,
     "rampupSec": 10,
     "loops": 3,
     "pacingMs": 500,
-    "conclusion": "Controlled baseline load of 10 virtual users completed cleanly within ReqRes public rate limits, confirming stable response latency and zero server-side failures."
+    "conclusion": "Controlled baseline load of 5 virtual users (15 total samples) completed with 0.00% error rate, 272 ms average latency, and 1.57 req/sec throughput. An initial 10-VU (30-sample) run triggered HTTP 429 Too Many Requests after 20 requests due to ReqRes's free-tier burst quota, so load was calibrated to 5 VUs to stay strictly within permitted plan limits."
   }
 }

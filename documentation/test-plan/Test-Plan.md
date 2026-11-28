@@ -83,7 +83,7 @@ G. **Hybrid Workflows (API + UI):** API account provisioning -> UI login & cart 
 | **UI / UX Testing** | Verify visual layout, validation tooltips, modal behavior, and responsiveness | Manual (Browser) & Playwright |
 | **API Testing** | Validate HTTP status codes, headers, latency, and JSON payloads | Postman + Playwright `request` |
 | **Hybrid (API + UI) Testing** | Combine fast API setup/teardown with browser UI verification | Playwright (`page` + `request`) |
-| **Controlled Performance Testing** | Measure baseline latency & throughput (`10` VUs max, `500ms` pacing) | Apache JMeter (CLI mode) |
+| **Controlled Performance Testing** | Measure baseline latency & throughput (`5` VUs calibrated within `5–15` VU safe cap, `500ms` pacing) | Apache JMeter (CLI mode) |
 
 ## 9. Test Environment
 
@@ -121,7 +121,7 @@ G. **Hybrid Workflows (API + UI):** API account provisioning -> UI login & cart 
 - 100% of planned manual test cases (`30/30` cases across `REQ-01`–`REQ-05`) executed with zero remaining `Pending` items and recorded in `Manual-Test-Execution-Report`.
 - Zero open `Blocker` or `Critical` defects; all genuinely observed defects documented with reproduction steps, Severity, Priority, and evidence screenshots.
 - Postman collection executed (`14/14` requests) with runner evidence screenshots captured.
-- JMeter controlled baseline test executed (`10` VUs, `0%` unexpected server errors) with HTML dashboard exported.
+- JMeter controlled baseline test executed (`5` VUs, `15` samples, `0%` errors) with HTML dashboard exported.
 - Playwright UI, API, and Hybrid suites run cleanly with HTML reports exported to `evidence/reports/`.
 - Repository passes clean-clone and zero-secret audit.
 
@@ -133,14 +133,14 @@ G. **Hybrid Workflows (API + UI):** API account provisioning -> UI login & cart 
 | :--- | :--- | :--- |
 | Public demo site (`automationexercise.com`) injects third-party ads or cookie banners | Medium | Playwright `BasePage` blocks known ad domains via route interception and handles consent banners gracefully |
 | Public demo database resets or contains shared accounts | Medium | Hybrid & UI registration tests generate unique timestamped emails and clean up via `DELETE /api/deleteAccount` |
-| `reqres.in` rate-limits excessive requests or rejects missing `x-api-key` | High | Store `REQRES_API_KEY` in `.env`/Postman Env; add `500ms` Constant Timer in JMeter; keep VUs <= 15 |
+| `reqres.in` rate-limits excessive requests or rejects missing `x-api-key` | High | Store `REQRES_API_KEY` in `.env`/Postman Env; add `500ms` Constant Timer in JMeter; keep VUs <= 15 (calibrated at 5 VUs / 15 samples) |
 | Network latency variance on public internet | Low | Use Playwright auto-waiting assertions and reasonable response-time thresholds (`< 3000ms`) |
 
 ### Assumptions
 
 1. Both `automationexercise.com` and `reqres.in` remain publicly accessible during the execution window.
 2. Dummy payment cards on `automationexercise.com/payment` simulate order placement without real financial transactions.
-3. Free-tier ReqRes API key limits remain sufficient for 14 Postman requests and a 10-VU / 3-loop JMeter baseline test.
+3. Free-tier ReqRes API key limits remain sufficient for 14 Postman requests and a 5-VU / 3-loop (15-sample) JMeter baseline test.
 
 ### High-Level Schedule & Effort Estimate
 

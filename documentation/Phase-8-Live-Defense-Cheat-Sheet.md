@@ -35,7 +35,7 @@ npx playwright show-report
    Both Postman (`pm.test()`) and Playwright (`APIRequestContext`) assert HTTP status codes (`200`, `201`, `204`, `400`, `401/403`, `404`), response time `< 3000ms`, `Content-Type: application/json`, JSON field existence/types, and negative auth/malformed payload handling.
 
 6. **What did your JMeter test show?**  
-   We ran a controlled baseline of `10` virtual users with a `10s` ramp-up, `3` loops, and `500ms` pacing against `GET /api/users?page=2` to respect ReqRes public rate limits. *(State your exact observed Avg/Min/Max latency, Throughput, and `0%` error rate from `Performance-Test-Report.pdf`.)*
+   We ran a controlled baseline of `5` virtual users with a `10s` ramp-up, `3` loops (`15` total samples), and `500ms` pacing against `GET /api/users?page=2`. *(An initial `10`-VU / `30`-sample run hit `429 Too Many Requests` after 20 requests, confirming ReqRes's free-tier burst quota, so the baseline was calibrated to `5` VUs to stay strictly within plan limits.)* The `5`-VU run achieved **0.00% error (15/15 passed)**, **272.33 ms average latency** (Min: `186 ms`, Max: `1091 ms`, 90th pct: `599 ms`), **1.57 req/s throughput**, and **0.967 Apdex**.
 
 7. **How is the Playwright automation framework organized?**  
    It follows the Page Object Model (POM): `pages/` encapsulates locators and reusable UI actions (`BasePage`, `LoginPage`, `ProductsPage`, `CartPage`, `CheckoutPage`); `services/` wraps API clients (`AutomationExerciseApiService`, `ReqResService`); `test-data/` holds fixtures, `.env` helpers, and unique user factories; and specs live cleanly in `ui-tests/`, `api-tests/`, and `hybrid-tests/`.

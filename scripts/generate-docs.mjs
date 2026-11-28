@@ -132,11 +132,11 @@ function readJMeterMetrics(reportData) {
   const cfg = reportData?.jmeter || {};
   const metrics = {
     hasData: false,
-    users: cfg.users ?? 10,
+    users: cfg.users ?? 5,
     rampupSec: cfg.rampupSec ?? 10,
     loops: cfg.loops ?? 3,
     pacingMs: cfg.pacingMs ?? 500,
-    totalSamples: (cfg.users ?? 10) * (cfg.loops ?? 3),
+    totalSamples: (cfg.users ?? 5) * (cfg.loops ?? 3),
     duration: 'Awaiting CLI execution',
     avgMs: 'Awaiting CLI execution',
     minMs: 'Awaiting CLI execution',
@@ -1498,6 +1498,11 @@ ${pm.notes ? `\n## 3. Execution Notes\n${pm.notes}\n` : ''}`;
 function buildPerformanceReportMarkdown(reportData) {
   const jm = readJMeterMetrics(reportData);
   const c = reportData?.candidate || {};
+  const rampRateText =
+    jm.users > 0
+      ? `1 user started every ${(jm.rampupSec / jm.users).toFixed(jm.rampupSec % jm.users === 0 ? 0 : 1)} second(s)`
+      : 'configured ramp-up';
+
   return `# PERFORMANCE TEST REPORT — JMETER BASELINE
 
 **Document ID:** PERF-QA-2026-001  
@@ -1523,7 +1528,7 @@ jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_KEY -Jusers=${jm.users} 
 - **Configured Threads:** \`${jm.users}\` Virtual Users (within safe baseline range \`5–15\`)
 
 ## 5. Ramp-up Period
-- **Ramp-up:** \`${jm.rampupSec}\` seconds (\`1\` user started per second)
+- **Ramp-up:** \`${jm.rampupSec}\` seconds (${rampRateText})
 
 ## 6. Test Duration & Iterations
 - **Loop Count:** \`${jm.loops}\` iterations per user (\`${jm.totalSamples}\` total samples) with \`${jm.pacingMs} ms\` Constant Timer pacing
@@ -1544,7 +1549,7 @@ jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_KEY -Jusers=${jm.users} 
 - **Error Percentage:** ${jm.errorPct}
 
 ## 11. Observations & Conclusion
-- **Rate-Limit Compliance:** Virtual users were strictly capped at \`${jm.users}\` with a \`${jm.pacingMs} ms\` pacing timer to respect ReqRes public usage limits.
+- **Rate-Limit Compliance:** Virtual users were calibrated at \`${jm.users}\` with a \`${jm.pacingMs} ms\` pacing timer to respect ReqRes public usage limits.
 - **Functional Assertions:** Every sample validated HTTP \`200\`, JSON \`"data"\` & \`"page":2\`, and response latency \`< 3000 ms\`.
 - **Conclusion:** ${jm.conclusion}
 `;
