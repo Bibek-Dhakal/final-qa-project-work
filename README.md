@@ -142,13 +142,41 @@ postman --version
 
 ### Step 4: Install Apache JMeter (For CLI Performance Execution)
 
-Apache JMeter requires Java 8+ (Java 17+ recommended) and is typically installed from the official binary archive on
-Linux so `jmeter` is available on your `PATH`:
+Apache JMeter requires Java 8+ (Java 17+ recommended).
 
-**Linux (Fedora / Ubuntu / Debian / Arch):**
+#### macOS (Primary Environment — Homebrew)
 
 ```bash
-# 1. Verify Java is installed (if missing: Fedora -> sudo dnf install -y java-21-openjdk | Ubuntu/Debian -> sudo apt update && sudo apt install -y openjdk-21-jre)
+# Install OpenJDK and Apache JMeter
+brew install openjdk jmeter
+
+# Verify Java and JMeter CLI
+java -version
+jmeter --version
+```
+
+*(If Homebrew reports `openjdk` as keg-only, follow the `PATH` export printed by `brew info openjdk` or symlink it so
+`java -version` resolves cleanly. Alternatively, you can download the official `apache-jmeter-5.6.3.tgz` archive
+from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi) and add its `bin/` directory to `PATH`.)*
+
+#### Windows (PowerShell)
+
+```powershell
+# Install via Scoop (or use Chocolatey: choco install jmeter)
+scoop install openjdk jmeter
+
+# Verify installation
+java -version
+jmeter --version
+```
+
+*(Or download `apache-jmeter-5.6.3.zip` from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi),
+extract it, and add `<JMETER_DIR>\bin` to your System `PATH`.)*
+
+#### Linux
+
+```bash
+# 1. Verify Java 8+ is installed (install OpenJDK via your distro package manager if missing)
 java -version
 
 # 2. Download and extract official Apache JMeter 5.6.3 binary
@@ -163,17 +191,6 @@ echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 
 # 4. Verify installation
-jmeter --version
-```
-
-*(If `dlcdn.apache.org` is unavailable, substitute
-`https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz`. If you prefer not to modify `PATH`, invoke
-`~/tools/apache-jmeter-5.6.3/bin/jmeter` directly.)*
-
-**macOS (Homebrew):**
-
-```bash
-brew install jmeter
 jmeter --version
 ```
 
@@ -251,3 +268,5 @@ git status
 ```
 
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
+
+---
