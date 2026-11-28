@@ -773,25 +773,57 @@ git checkout main
 
 ### Commit 6 — Phase 5: JMeter Controlled Performance Testing
 
-1. Clean any previous JMeter output before running:
+1. **Install & Verify Java + Apache JMeter (`5.6.3`)** (skip if `jmeter --version` already works):
+    * **Linux (Fedora / Ubuntu / Debian / Arch):**
+      ```bash
+      # 1. Verify Java 8+ (Java 17+ recommended). If missing:
+      #    Fedora: sudo dnf install -y java-21-openjdk
+      #    Ubuntu/Debian: sudo apt update && sudo apt install -y openjdk-21-jre
+      java -version
+
+      # 2. Download and extract official Apache JMeter 5.6.3 binary
+      mkdir -p ~/tools
+      curl -fsSL https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
+      tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools
+      rm -f /tmp/apache-jmeter-5.6.3.tgz
+
+      # 3. Add JMeter to PATH (use ~/.zshrc instead of ~/.bashrc if using Zsh)
+      echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc
+      echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc
+      source ~/.bashrc
+
+      # 4. Verify installation
+      jmeter --version
+      ```
+      *(Fallback mirror if `dlcdn.apache.org` fails:
+      `https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz`. Alternatively, invoke
+      `~/tools/apache-jmeter-5.6.3/bin/jmeter` directly without editing `PATH`.)*
+    * **macOS (Homebrew):**
+      ```bash
+      brew install jmeter
+      jmeter --version
+      ```
+
+2. Clean any previous JMeter output before running:
 
 ```bash
+mkdir -p jmeter/execution-results
 rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
 ```
 
-2. Run JMeter CLI from repo root (replace `YOUR_REAL_REQRES_API_KEY` with your actual key; never save it inside `.jmx`):
+3. Run JMeter CLI from repo root (replace `YOUR_REAL_REQRES_API_KEY` with your actual key; never save it inside `.jmx`):
 
 ```bash
 jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=10 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
 ```
 
-3. Regenerate `jmeter/Performance-Test-Report.docx` (auto-reads `statistics.json` and `results.csv`):
+4. Regenerate `jmeter/Performance-Test-Report.docx` (auto-reads `statistics.json` and `results.csv`):
 
 ```bash
 cd scripts && npm run generate:docs && cd ..
 ```
 
-4. Inspect `jmeter/Performance-Test-Report.docx` in LibreOffice Writer and export `jmeter/Performance-Test-Report.pdf`.
+5. Inspect `jmeter/Performance-Test-Report.docx` in LibreOffice Writer and export `jmeter/Performance-Test-Report.pdf`.
 
 On `main` — stage Phase 5 files:
 

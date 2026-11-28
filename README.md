@@ -1,18 +1,20 @@
 # QA Apprenticeship Capstone Project — E2E Manual, API, Performance & Playwright TypeScript Automation
 
-A complete, single-repository QA engineering capstone demonstrating **Manual QA**, **API Testing (Postman)**, **Controlled Performance Testing (JMeter)**, and **UI / API / Hybrid Test Automation (Playwright + TypeScript)** against **Automation Exercise** and **ReqRes**.
+A complete, single-repository QA engineering capstone demonstrating **Manual QA**, **API Testing (Postman)**,
+**Controlled Performance Testing (JMeter)**, and **UI / API / Hybrid Test Automation (Playwright + TypeScript)** against
+**Automation Exercise** and **ReqRes**.
 
 ---
 
 ## 1. Selected Stack & Applications Under Test
 
-| Component | Choice | Purpose |
-| :--- | :--- | :--- |
+| Component                   | Choice                                                 | Purpose                                                                                                             |
+|:----------------------------|:-------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
 | **Primary Web Application** | [Automation Exercise](https://automationexercise.com/) | Full e-commerce UI (Registration, Login, Products, Search, Cart, Checkout) + REST endpoints for Hybrid API+UI tests |
-| **Dedicated API Target** | [ReqRes](https://reqres.in/) | REST API CRUD, Auth, Error Handling (`400`/`401`/`404`), Postman Collection, and JMeter baseline testing |
-| **Automation Framework** | **Playwright + TypeScript** | Cross-browser UI, API (`APIRequestContext`), and API+UI Hybrid automation using Page Object Model (POM) |
-| **API Client** | **Postman (v2.1)** | Structured collection with `pm.test()` assertions, environment variables, and Collection Runner evidence |
-| **Performance Tool** | **Apache JMeter (CLI)** | Controlled baseline load test (`10` VUs, `10s` ramp-up, `3` loops) with HTML dashboard report |
+| **Dedicated API Target**    | [ReqRes](https://reqres.in/)                           | REST API CRUD, Auth, Error Handling (`400`/`401`/`404`), Postman Collection, and JMeter baseline testing            |
+| **Automation Framework**    | **Playwright + TypeScript**                            | Cross-browser UI, API (`APIRequestContext`), and API+UI Hybrid automation using Page Object Model (POM)             |
+| **API Client**              | **Postman (v2.1)**                                     | Structured collection with `pm.test()` assertions, environment variables, and Collection Runner evidence            |
+| **Performance Tool**        | **Apache JMeter (CLI)**                                | Controlled baseline load test (`10` VUs, `10s` ramp-up, `3` loops) with HTML dashboard report                       |
 
 ---
 
@@ -75,41 +77,47 @@ final-qa-report/
 
 ## 3. Quick Links to Deliverables
 
-| Phase | Deliverable | Export Links |
-| :--- | :--- | :--- |
-| **Phase 1** | Test Plan (13 Sections) | [Test-Plan.docx](documentation/test-plan/Test-Plan.docx) · [Test-Plan.pdf](documentation/test-plan/Test-Plan.pdf) |
-| **Phase 2** | Test Scenarios | [Test-Scenarios.xlsx](documentation/test-scenarios/Test-Scenarios.xlsx) · [Test-Scenarios.pdf](documentation/test-scenarios/Test-Scenarios.pdf) |
-| **Phase 2** | Test Cases (30 Cases) | [Test-Cases.xlsx](documentation/test-cases/Test-Cases.xlsx) · [Test-Cases.pdf](documentation/test-cases/Test-Cases.pdf) |
-| **Phase 2** | Requirement Traceability Matrix | [RTM.xlsx](documentation/rtm/RTM.xlsx) · [RTM.pdf](documentation/rtm/RTM.pdf) |
-| **Phase 3** | Manual Test Execution Report | [Manual-Test-Execution-Report.xlsx](documentation/execution-reports/Manual-Test-Execution-Report.xlsx) · [Manual-Test-Execution-Report.pdf](documentation/execution-reports/Manual-Test-Execution-Report.pdf) |
-| **Phase 3** | Bug Reports | [Bug-Reports.xlsx](documentation/bug-reports/Bug-Reports.xlsx) · [Bug-Reports.pdf](documentation/bug-reports/Bug-Reports.pdf) |
-| **Phase 4** | Postman Collection & Env | [api-collection.json](postman/api-collection.json) · [postman-environment.json](postman/postman-environment.json) |
-| **Phase 4** | API Scenarios & Report | [API-Test-Scenarios.pdf](postman/API-Test-Scenarios.pdf) · [API-Test-Report.pdf](postman/API-Test-Report.pdf) |
-| **Phase 5** | JMeter Plan & Report | [performance-test.jmx](jmeter/performance-test.jmx) · [Performance-Test-Report.pdf](jmeter/Performance-Test-Report.pdf) |
-| **Phase 6** | UI & API HTML Reports | [UI Report](evidence/reports/ui-automation-report/index.html) · [API Report](evidence/reports/api-automation-report/index.html) |
+| Phase       | Deliverable                     | Export Links                                                                                                                                                                                                  |
+|:------------|:--------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Phase 1** | Test Plan (13 Sections)         | [Test-Plan.docx](documentation/test-plan/Test-Plan.docx) · [Test-Plan.pdf](documentation/test-plan/Test-Plan.pdf)                                                                                             |
+| **Phase 2** | Test Scenarios                  | [Test-Scenarios.xlsx](documentation/test-scenarios/Test-Scenarios.xlsx) · [Test-Scenarios.pdf](documentation/test-scenarios/Test-Scenarios.pdf)                                                               |
+| **Phase 2** | Test Cases (30 Cases)           | [Test-Cases.xlsx](documentation/test-cases/Test-Cases.xlsx) · [Test-Cases.pdf](documentation/test-cases/Test-Cases.pdf)                                                                                       |
+| **Phase 2** | Requirement Traceability Matrix | [RTM.xlsx](documentation/rtm/RTM.xlsx) · [RTM.pdf](documentation/rtm/RTM.pdf)                                                                                                                                 |
+| **Phase 3** | Manual Test Execution Report    | [Manual-Test-Execution-Report.xlsx](documentation/execution-reports/Manual-Test-Execution-Report.xlsx) · [Manual-Test-Execution-Report.pdf](documentation/execution-reports/Manual-Test-Execution-Report.pdf) |
+| **Phase 3** | Bug Reports                     | [Bug-Reports.xlsx](documentation/bug-reports/Bug-Reports.xlsx) · [Bug-Reports.pdf](documentation/bug-reports/Bug-Reports.pdf)                                                                                 |
+| **Phase 4** | Postman Collection & Env        | [api-collection.json](postman/api-collection.json) · [postman-environment.json](postman/postman-environment.json)                                                                                             |
+| **Phase 4** | API Scenarios & Report          | [API-Test-Scenarios.pdf](postman/API-Test-Scenarios.pdf) · [API-Test-Report.pdf](postman/API-Test-Report.pdf)                                                                                                 |
+| **Phase 5** | JMeter Plan & Report            | [performance-test.jmx](jmeter/performance-test.jmx) · [Performance-Test-Report.pdf](jmeter/Performance-Test-Report.pdf)                                                                                       |
+| **Phase 6** | UI & API HTML Reports           | [UI Report](evidence/reports/ui-automation-report/index.html) · [API Report](evidence/reports/api-automation-report/index.html)                                                                               |
 
 ---
 
 ## 4. Setup & Installation
 
 ### Prerequisites
+
 - **Node.js** >= 18.x (recommended 20.x+)
 - **npm** >= 9.x
 - **Postman** (Desktop app or [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation/))
-- **Apache JMeter** >= 5.6 (for CLI performance execution)
+- **Java (JDK/JRE)** >= 8 (Java 17+ recommended; required by Apache JMeter)
+- **Apache JMeter** >= 5.6 (tested with `5.6.3` for CLI performance execution)
 
 ### Step 1: Clone & Configure Environment
+
 ```bash
 git clone <your-repo-url> final-qa-report
 cd final-qa-report
 cp .env.example .env
 ```
+
 Edit `.env` and add your free ReqRes API key from `https://app.reqres.in/?next=/api-keys`:
+
 ```dotenv
 REQRES_API_KEY=your_real_reqres_key
 ```
 
 ### Step 2: Install Automation Dependencies & Browsers
+
 ```bash
 cd automation
 npm install
@@ -117,7 +125,9 @@ npx playwright install
 ```
 
 ### Step 3: Install Postman CLI (Optional — For CLI API Execution)
+
 Install the official Postman CLI globally (keep `postman/` free of `package.json` / `node_modules`):
+
 ```bash
 # Using npm (recommended)
 npm install -g postman-cli
@@ -130,11 +140,49 @@ pnpm approve-builds -g
 postman --version
 ```
 
+### Step 4: Install Apache JMeter (For CLI Performance Execution)
+
+Apache JMeter requires Java 8+ (Java 17+ recommended) and is typically installed from the official binary archive on
+Linux so `jmeter` is available on your `PATH`:
+
+**Linux (Fedora / Ubuntu / Debian / Arch):**
+
+```bash
+# 1. Verify Java is installed (if missing: Fedora -> sudo dnf install -y java-21-openjdk | Ubuntu/Debian -> sudo apt update && sudo apt install -y openjdk-21-jre)
+java -version
+
+# 2. Download and extract official Apache JMeter 5.6.3 binary
+mkdir -p ~/tools
+curl -fsSL https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
+tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools
+rm -f /tmp/apache-jmeter-5.6.3.tgz
+
+# 3. Add JMeter to PATH (use ~/.zshrc instead of ~/.bashrc if using Zsh)
+echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc
+echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+# 4. Verify installation
+jmeter --version
+```
+
+*(If `dlcdn.apache.org` is unavailable, substitute
+`https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz`. If you prefer not to modify `PATH`, invoke
+`~/tools/apache-jmeter-5.6.3/bin/jmeter` directly.)*
+
+**macOS (Homebrew):**
+
+```bash
+brew install jmeter
+jmeter --version
+```
+
 ---
 
 ## 5. Running the Tests
 
 ### Playwright Automation (`cd automation`)
+
 ```bash
 # Type-check TypeScript without emitting files
 npm run typecheck
@@ -158,6 +206,7 @@ npm run report
 ```
 
 ### Postman API Collection (From Repository Root)
+
 ```bash
 mkdir -p postman/api-execution-evidence
 postman collection run postman/api-collection.json \
@@ -166,11 +215,19 @@ postman collection run postman/api-collection.json \
   -r cli,html \
   --reporter-html-export postman/api-execution-evidence/postman-report.html
 ```
-*(The raw `postman/api-execution-evidence/postman-report.html` is gitignored because it contains the live `x-api-key` header. On the authoring workbench, run `cd scripts && npm run sanitize:postman && cd ..` to generate the committed `postman/api-execution-evidence/postman-report-sanitized.html`, which replaces all occurrences of the ReqRes API key with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
+
+*(The raw `postman/api-execution-evidence/postman-report.html` is gitignored because it contains the live `x-api-key`
+header. On the authoring workbench, run `cd scripts && npm run sanitize:postman && cd ..` to generate the committed
+`postman/api-execution-evidence/postman-report-sanitized.html`, which replaces all occurrences of the ReqRes API key
+with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
 
 ### JMeter Baseline Performance Test (From Repository Root)
-> **Safety Notice:** Always keep virtual users between 5 and 15 and never run stress/spike loads against public endpoints.
+
+> **Safety Notice:** Always keep virtual users between 5 and 15 and never run stress/spike loads against public
+> endpoints. Ensure `jmeter --version` works first (see Step 4).
+
 ```bash
+mkdir -p jmeter/execution-results
 rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
 jmeter -n \
   -t jmeter/performance-test.jmx \
@@ -185,9 +242,12 @@ jmeter -n \
 ---
 
 ## 6. Security Verification Before Commit
+
 Run a quick search before pushing to ensure zero real keys or credentials exist in tracked files:
+
 ```bash
 git grep -i "reqres" -- ':!.env'
 git status
 ```
+
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
