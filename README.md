@@ -21,7 +21,7 @@ A complete, single-repository QA engineering capstone demonstrating **Manual QA*
 ## 2. Repository Structure
 
 ```text
-final-qa-report/
+final-qa-project/
 ├── documentation/
 │   ├── test-plan/
 │   │   ├── Test-Plan.docx
@@ -38,9 +38,10 @@ final-qa-report/
 │   ├── bug-reports/
 │   │   ├── Bug-Reports.xlsx
 │   │   └── Bug-Reports.pdf
-│   └── execution-reports/
-│       ├── Manual-Test-Execution-Report.xlsx
-│       └── Manual-Test-Execution-Report.pdf
+│   ├── execution-reports/
+│   │   ├── Manual-Test-Execution-Report.xlsx
+│   │   └── Manual-Test-Execution-Report.pdf
+│   └── Phase-7-Submission-Form.md
 ├── postman/
 │   ├── api-collection.json
 │   ├── postman-environment.json
@@ -89,6 +90,7 @@ final-qa-report/
 | **Phase 4** | API Scenarios & Report          | [API-Test-Scenarios.pdf](postman/API-Test-Scenarios.pdf) · [API-Test-Report.pdf](postman/API-Test-Report.pdf)                                                                                                 |
 | **Phase 5** | JMeter Plan & Report            | [performance-test.jmx](jmeter/performance-test.jmx) · [Performance-Test-Report.pdf](jmeter/Performance-Test-Report.pdf)                                                                                       |
 | **Phase 6** | UI & API HTML Reports           | [UI Report](evidence/reports/ui-automation-report/index.html) · [API Report](evidence/reports/api-automation-report/index.html)                                                                               |
+| **Phase 7** | Capstone Submission Form        | [Phase-7-Submission-Form.md](documentation/Phase-7-Submission-Form.md)                                                                                                                                        |
 
 ---
 
@@ -105,8 +107,8 @@ final-qa-report/
 ### Step 1: Clone & Configure Environment
 
 ```bash
-git clone <your-repo-url> final-qa-report
-cd final-qa-report
+git clone https://github.com/pratishtha021/final-qa-project.git
+cd final-qa-project
 cp .env.example .env
 ```
 
@@ -234,9 +236,8 @@ postman collection run postman/api-collection.json \
 ```
 
 *(The raw `postman/api-execution-evidence/postman-report.html` is gitignored because it contains the live `x-api-key`
-header. On the authoring workbench, run `cd scripts && npm run sanitize:postman && cd ..` to generate the committed
-`postman/api-execution-evidence/postman-report-sanitized.html`, which replaces all occurrences of the ReqRes API key
-with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
+header. The committed `postman/api-execution-evidence/postman-report-sanitized.html` replaces all occurrences of the
+ReqRes API key with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
 
 ### JMeter Baseline Performance Test (From Repository Root)
 
@@ -268,3 +269,5 @@ git status
 ```
 
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
+
+```
