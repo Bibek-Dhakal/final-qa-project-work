@@ -22,7 +22,7 @@ pulled onto `public`.**
 | **Phase 4** | **Task 5 (API):** Postman Collection v2.1, Env, Runner Evidence   | **100% Built** (`14` requests, `pm.test()`)                        | Run via Postman CLI (or Collection Runner), sanitize HTML report, export JSON to `scripts/postman-results.json`, regenerate & export `.pdf`               |
 | **Phase 5** | **Task 6 (Perf):** JMeter `.jmx`, CLI HTML Dashboard, Report      | **Auto-Injected from `statistics.json`**                           | Run JMeter CLI (`5` VUs), run `generate:docs` (auto-reads `statistics.json` & `results.csv`), export `.pdf`                                               |
 | **Phase 6** | **Task 7 & 4E (AUTOMATED):** Playwright TS UI + API + Hybrid      | **100% Built** (`typecheck`, UI, API, Hybrid, split report export) | Run `typecheck`, `test:ui`, `test:api`, `test:hybrid`, export both HTML reports                                                                           |
-| **Phase 7** | Submission Form, Root `README.md`, Security Audit                 | **100% Ready**                                                     | Fill Name/URL/Date in Submission Form & `README.md`, run `git grep` secret check & clean-clone verify                                                     |
+| **Phase 7** | Submission Form, Root `README.md`, Portal (`index.html`), Audit   | **100% Ready**                                                     | Fill Date in Submission Form, push `README.md` + `index.html` + `.nojekyll`, enable GitHub Pages, run secret check & clean-clone verify                   |
 | **Phase 8** | Live Demo Commands + 9 Defense Answers                            | **100% Ready**                                                     | Clone public `main` to a clean demo folder and practice live defense                                                                                      |
 
 ### Manual vs. Automated Testing (Course Requirement Rule)
@@ -43,7 +43,7 @@ pulled onto `public`.**
 | **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Pending` | **Phase 3 (Commit 4)**                            | After filling all 30 cases in `report-data.json`, running `npm run generate:docs` automatically updates `Execution Status` (`Pass`/`Fail`/`Blocked`) and `Bug ID(s)` in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.** |
 | **`documentation/test-plan/Test-Plan.docx` & `.pdf`**           | Phase 1 (Commit 2)                             | Only if `candidate` or tool versions change later | If you edit `candidate` in `report-data.json` after Commit 2, re-run `npm run generate:docs`, re-export `Test-Plan.pdf`, and update `public` using **Part D**.                                                                                             |
 | **`documentation/test-scenarios/Test-Scenarios.xlsx` & `.pdf`** | Phase 2 (Commit 3)                             | Only if scenarios are refined later               | If `Test-Scenarios.md` changes after Commit 3, re-run `npm run generate:docs`, re-export `Test-Scenarios.pdf`, and update `public` using **Part D**.                                                                                                       |
-| **`README.md`**                                                 | Pre-authored on `main`                         | **Phase 7 (Commit 8)**                            | Update `<your-repo-url>` and verify all deliverable links once every report/evidence folder is finalized; pushed to `public` in Commit 8.                                                                                                                  |
+| **`README.md` & `index.html`**                                  | Pre-authored on `main`                         | **Phase 7 (Commit 8)**                            | Verify all deliverable links once every report/evidence folder is finalized; pushed to `public` (alongside `.nojekyll` and `Phase-7-Submission-Form.md`) in Commit 8.                                                                                        |
 
 > **Important Note on `npm run generate:docs`:** Running `cd scripts && npm run generate:docs && cd ..` regenerates
 > **all** `.docx` and `.xlsx` files from `main`. Follow the exact `git add` and `git checkout main -- ...` paths in each
@@ -1002,22 +1002,21 @@ git checkout main
 
 ---
 
-### Commit 8 — Phase 7: Finalize README, Submission Form & Commit
+### Commit 8 — Phase 7: Finalize README, Browser Portal (`index.html`), Submission Form & Commit
 
-1. Update `documentation/Phase-7-Submission-Form.md` with Candidate Name, public GitHub URL
-   (`https://github.com/<public-owner>/final-qa-project`), and Submission Date.
-2. Review `README.md` (update `<your-repo-url>` and verify every deliverable link in Section 3).
+1. Update `documentation/Phase-7-Submission-Form.md` with Submission Date.
+2. Review `README.md` and `index.html` (test `index.html` locally via `python3 -m http.server 8080` or `npx serve . -l 8080` and verify all links in Section 3).
 
 On `main` — stage Phase 7 files:
 
 ```bash
-git add README.md documentation/Phase-7-Submission-Form.md
+git add README.md index.html .nojekyll documentation/Phase-7-Submission-Form.md
 ```
 
 On `main` — commit:
 
 ```bash
-git commit -m "docs(capstone): complete submission form and verify README links"
+git commit -m "docs(capstone): complete submission form, portal, and verify README links"
 ```
 
 On `main` — push to `origin`:
@@ -1035,19 +1034,19 @@ git checkout public
 On `public` — pull clean Phase 7 deliverables from `main`:
 
 ```bash
-git checkout main -- README.md documentation/Phase-7-Submission-Form.md
+git checkout main -- README.md index.html .nojekyll documentation/Phase-7-Submission-Form.md
 ```
 
 On `public` — commit (**Case 1**):
 
 ```bash
-git commit -m "docs(capstone): finalize README with deliverable links and submission checklist"
+git commit -m "docs(capstone): finalize README, browser portal, and submission checklist"
 ```
 
 On `public` — commit (**Case 2**):
 
 ```bash
-git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(capstone): finalize README with deliverable links and submission checklist"
+git -c user.name="pratishtha021" -c user.email="pratishthadhakal8@gmail.com" commit --author="pratishtha021 <pratishthadhakal8@gmail.com>" -m "docs(capstone): finalize README, browser portal, and submission checklist"
 ```
 
 On `public` — push to `public`:
@@ -1055,6 +1054,12 @@ On `public` — push to `public`:
 ```bash
 git push public public:main
 ```
+
+3. **Enable GitHub Pages (One-Time on Public Repo `pratishtha021/final-qa-project`):**
+   - Go to **Settings -> Pages -> Build and deployment**
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` -> `/ (root)` -> **Save**
+   - Verify `https://pratishtha021.github.io/final-qa-project/` loads cleanly with all HTML reports, PDFs, Office previews, and screenshots.
 
 Return to `main`:
 
@@ -1194,6 +1199,7 @@ git checkout main
 Double-check on GitHub in your browser:
 
 * ONLY `main` exists on `final-qa-project` (`origin` / `final-qa-project-work` keeps your full `main` workbench).
+* GitHub Pages (`https://pratishtha021.github.io/final-qa-project/`) renders `index.html`, Playwright HTML reports, JMeter dashboard, Postman report, and PDFs cleanly.
 * For **Case 2**, Settings -> Collaborators on `final-qa-project` shows **0 collaborators**, and every commit avatar
   belongs cleanly to your cousin.
 
@@ -1256,12 +1262,9 @@ If `~/capstone-defense-demo` runs cleanly out of the box, your GitHub submission
 
 ### 4. Live Defense 2-Minute Demo Routine
 
-1. Open the public GitHub repo (`final-qa-project`) -> click `Test-Plan.pdf`, `Test-Cases.pdf`, and `RTM.pdf` (GitHub
-   renders PDFs inline).
-2. Show `postman/api-execution-evidence/` screenshots and explain how `x-api-key` stays out of Git via Postman
-   Environment **Current Value**.
-3. Open `jmeter/execution-results/html-report/index.html` and explain why load was calibrated to `5` VUs + `500ms`
-   pacing (an initial `10`-VU / `30`-sample run hit ReqRes's `429` free-tier limit after 20 requests).
+1. Open the **Live Deliverables Portal** (`https://pratishtha021.github.io/final-qa-project/`) or public GitHub repo (`final-qa-project`) -> preview `Test-Plan.pdf`, `Test-Cases.pdf`, and `RTM.pdf` directly in browser.
+2. Show `postman/api-execution-evidence/` screenshots + the live sanitized Postman HTML report and explain how `x-api-key` stays out of Git via Postman Environment **Current Value** and `sanitize-postman-report.mjs`.
+3. Open `jmeter/execution-results/html-report/index.html` in the browser and explain why load was calibrated to `5` VUs + `500ms` pacing (an initial `10`-VU / `30`-sample run hit ReqRes's `429` free-tier limit after 20 requests).
 4. Inside `~/capstone-defense-demo/automation/`, run Hybrid tests live in headed mode:
 
 ```bash
@@ -1272,7 +1275,7 @@ Narrate live as the browser opens: *"First, `request` creates a unique user via 
 logs in via the UI, adds an item to cart, verifies the price against `/api/searchProduct`, and `afterEach` cleans up via
 `DELETE /api/deleteAccount`."*
 
-5. Open the report and answer the 11 review topics from your notes:
+5. Open the report and answer the 9 defense questions from your notes:
 
 ```bash
 npx playwright show-report

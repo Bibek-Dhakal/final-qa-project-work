@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Capstone Deliverables Portal — Pratishtha Dhakal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1f4e78;
+      --primary-hover: #163a59;
+      --accent: #0284c7;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #163a59 0%, #1f4e78 60%, #2b6cb0 100%);
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid #0ea5e9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .topbar-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .topbar h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .topbar p {
+      margin: 0;
+      color: #e2e8f0;
+      max-width: 720px;
+      font-size: 0.95rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-light:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: -18px auto 24px;
+      padding: 0 20px;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    main {
+      padding: 0 20px 60px;
+    }
+
+    .notice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .badge-html {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-pdf {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge-office {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-code {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .badge-bug {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .actions-cell {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-thumb {
+      height: 150px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot-fallback {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .shot-body {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .shot-id {
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 1120px;
+      height: 88vh;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-content {
+      flex: 1;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .modal-content iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 20px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-flex">
+      <div>
+        <h1>QA Apprenticeship Capstone — Interactive Deliverables Portal</h1>
+        <p>
+          Browse every report, PDF, spreadsheet, Postman HTML run, JMeter dashboard, Playwright HTML report, screenshot
+          evidence, and automation source file directly in your browser—outside GitHub's raw code view.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <a
+          class="btn btn-light"
+          href="https://github.com/pratishtha021/final-qa-project"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View GitHub Repo
+        </a>
+        <a
+          class="btn btn-outline-light"
+          href="https://github.com/pratishtha021/final-qa-project/blob/main/documentation/Phase-7-Submission-Form.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Phase 7 Submission Form
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="container meta-strip">
+    <div class="meta-card">
+      <div class="meta-label">Candidate</div>
+      <div class="meta-value">Pratishtha Dhakal</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Applications Under Test</div>
+      <div class="meta-value">Automation Exercise &amp; ReqRes API</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Automation &amp; QA Stack</div>
+      <div class="meta-value">Playwright TS · Postman · JMeter · Manual QA</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Manual Coverage</div>
+      <div class="meta-value">30/30 Test Cases · 28 Pass · 2 Bugs Logged</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="envNotice" class="notice">
+      <span>
+        <strong>Tip for Reviewers:</strong> Use <strong>Preview in Browser</strong> for interactive HTML reports, PDFs,
+        and Office Online spreadsheet/doc rendering, or <strong>GitHub Code / File</strong> to inspect source files in
+        the repository.
+      </span>
+      <span id="runtimeModeBadge" class="badge">Detecting host...</span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Filter deliverables by phase">
+      <button class="tab-btn active" data-filter="all">All Deliverables</button>
+      <button class="tab-btn" data-filter="docs">Phases 1–3: QA Docs &amp; Manual</button>
+      <button class="tab-btn" data-filter="api">Phase 4: Postman API</button>
+      <button class="tab-btn" data-filter="perf">Phase 5: JMeter Perf</button>
+      <button class="tab-btn" data-filter="auto">Phase 6: Playwright Reports &amp; Code</button>
+      <button class="tab-btn" data-filter="submit">Phase 7: Submission</button>
+    </div>
+
+    <section aria-labelledby="deliverablesHeading">
+      <h2 id="deliverablesHeading" class="section-title">
+        <span>Complete Deliverables Matrix</span>
+      </h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Deliverable</th>
+                <th>Format</th>
+                <th>Browser Preview &amp; Repository Actions</th>
+              </tr>
+            </thead>
+            <tbody id="deliverablesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="galleryHeading">
+      <h2 id="galleryHeading" class="section-title">
+        <span>Phase 3 Manual Execution &amp; Defect Screenshots (<code>evidence/screenshots/</code>)</span>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="https://github.com/pratishtha021/final-qa-project/tree/main/evidence/screenshots"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Screenshots Folder on GitHub
+        </a>
+      </h2>
+      <div class="gallery-controls">
+        <button class="tab-btn active" data-shot-filter="all">All (30)</button>
+        <button class="tab-btn" data-shot-filter="bug">Defects Only (BUG_001–002)</button>
+        <button class="tab-btn" data-shot-filter="REG">Registration (REQ-01)</button>
+        <button class="tab-btn" data-shot-filter="LOGIN">Login (REQ-02)</button>
+        <button class="tab-btn" data-shot-filter="PROD">Products (REQ-03)</button>
+        <button class="tab-btn" data-shot-filter="CART">Cart (REQ-04)</button>
+        <button class="tab-btn" data-shot-filter="CHK">Checkout (REQ-05)</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title">Preview</div>
+        <div class="actions-cell">
+          <a id="modalNewTab" class="btn btn-light btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+            Open Full Tab
+          </a>
+          <button id="modalClose" class="btn btn-outline-light btn-sm" type="button">Close</button>
+        </div>
+      </div>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <footer>
+    QA Apprenticeship Capstone Project · Repository:
+    <a href="https://github.com/pratishtha021/final-qa-project" target="_blank" rel="noopener noreferrer">
+      pratishtha021/final-qa-project
+    </a>
+    · All secrets redacted and managed locally via <code>.env</code>.
+  </footer>
+
+  <script>
+    const REPO_OWNER = 'pratishtha021';
+    const REPO_NAME = 'final-qa-project';
+    const BRANCH = 'main';
+
+    const isFileProtocol = window.location.protocol === 'file:';
+    const isGitHubPages = window.location.hostname.endsWith('github.io');
+    const isLocalServer =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+    document.getElementById('runtimeModeBadge').textContent = isGitHubPages
+      ? 'Live GitHub Pages Mode'
+      : isLocalServer
+      ? 'Local Web Server Mode'
+      : isFileProtocol
+      ? 'Local File Mode (use http server for best HTML report view)'
+      : 'Web Hosted Mode';
+
+    function githubUrl(relPath, isFolder = false) {
+      return `https://github.com/${REPO_OWNER}/${REPO_NAME}/${isFolder ? 'tree' : 'blob'}/${BRANCH}/${relPath}`;
+    }
+
+    function rawGithubUrl(relPath) {
+      return `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${relPath}`;
+    }
+
+    function officeViewerUrl(relPath) {
+      return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(rawGithubUrl(relPath))}`;
+    }
+
+    const DELIVERABLES = [
+      {
+        category: 'docs',
+        phase: 'Phase 1',
+        name: 'Master Test Plan (13 Sections)',
+        badge: { text: 'DOCX + PDF', cls: 'badge-pdf' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/test-plan/Test-Plan.pdf', primary: true },
+          { label: 'View DOCX Online', type: 'office', path: 'documentation/test-plan/Test-Plan.docx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/test-plan', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 2',
+        name: 'Test Scenarios (16 Scenarios)',
+        badge: { text: 'XLSX + PDF', cls: 'badge-office' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/test-scenarios/Test-Scenarios.pdf', primary: true },
+          { label: 'View Excel Online', type: 'office', path: 'documentation/test-scenarios/Test-Scenarios.xlsx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/test-scenarios', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 2',
+        name: 'Detailed Test Cases (30 Cases)',
+        badge: { text: 'XLSX + PDF', cls: 'badge-office' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/test-cases/Test-Cases.pdf', primary: true },
+          { label: 'View Excel Online', type: 'office', path: 'documentation/test-cases/Test-Cases.xlsx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/test-cases', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 2',
+        name: 'Requirement Traceability Matrix (RTM)',
+        badge: { text: 'XLSX + PDF', cls: 'badge-office' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/rtm/RTM.pdf', primary: true },
+          { label: 'View Excel Online', type: 'office', path: 'documentation/rtm/RTM.xlsx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/rtm', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 3',
+        name: 'Manual Test Execution Report (30/30 Executed)',
+        badge: { text: 'XLSX + PDF', cls: 'badge-office' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/execution-reports/Manual-Test-Execution-Report.pdf', primary: true },
+          { label: 'View Excel Online', type: 'office', path: 'documentation/execution-reports/Manual-Test-Execution-Report.xlsx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/execution-reports', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 3',
+        name: 'Bug Reports (BUG_001 & BUG_002)',
+        badge: { text: 'XLSX + PDF', cls: 'badge-bug' },
+        links: [
+          { label: 'Preview PDF', type: 'modal-pdf', path: 'documentation/bug-reports/Bug-Reports.pdf', primary: true },
+          { label: 'View Excel Online', type: 'office', path: 'documentation/bug-reports/Bug-Reports.xlsx' },
+          { label: 'GitHub Files', type: 'github', path: 'documentation/bug-reports', folder: true },
+        ],
+      },
+      {
+        category: 'docs',
+        phase: 'Phase 3',
+        name: 'Manual Testing Evidence Screenshots',
+        badge: { text: 'PNG Gallery', cls: 'badge' },
+        links: [
+          { label: 'Jump to Gallery Below', type: 'scroll', target: 'galleryHeading', primary: true },
+          { label: 'GitHub Folder', type: 'github', path: 'evidence/screenshots', folder: true },
+        ],
+      },
+      {
+        category: 'api',
+        phase: 'Phase 4',
+        name: 'Postman Sanitized HTML Runner Report',
+        badge: { text: 'Interactive HTML', cls: 'badge-html' },
+        links: [
+          { label: 'Preview HTML Report', type: 'modal-html', path: 'postman/api-execution-evidence/postman-report-sanitized.html', primary: true },
+          { label: 'Open Full Tab', type: 'direct', path: 'postman/api-execution-evidence/postman-report-sanitized.html' },
+          { label: 'GitHub Evidence Folder', type: 'github', path: 'postman/api-execution-evidence', folder: true },
+        ],
+      },
+      {
+        category: 'api',
+        phase: 'Phase 4',
+        name: 'API Test Scenarios & Execution Report',
+        badge: { text: 'PDF', cls: 'badge-pdf' },
+        links: [
+          { label: 'Scenarios PDF', type: 'modal-pdf', path: 'postman/API-Test-Scenarios.pdf', primary: true },
+          { label: 'Report PDF', type: 'modal-pdf', path: 'postman/API-Test-Report.pdf', primary: true },
+          { label: 'GitHub Folder', type: 'github', path: 'postman', folder: true },
+        ],
+      },
+      {
+        category: 'api',
+        phase: 'Phase 4',
+        name: 'Postman Collection & Environment JSON',
+        badge: { text: 'JSON', cls: 'badge-code' },
+        links: [
+          { label: 'Collection on GitHub', type: 'github', path: 'postman/api-collection.json' },
+          { label: 'Environment on GitHub', type: 'github', path: 'postman/postman-environment.json' },
+        ],
+      },
+      {
+        category: 'perf',
+        phase: 'Phase 5',
+        name: 'JMeter Interactive HTML Dashboard (5 VUs, 0% Error)',
+        badge: { text: 'Interactive HTML', cls: 'badge-html' },
+        links: [
+          { label: 'Open JMeter Dashboard', type: 'direct', path: 'jmeter/execution-results/html-report/index.html', primary: true },
+          { label: 'Preview in Modal', type: 'modal-html', path: 'jmeter/execution-results/html-report/index.html' },
+          { label: 'Raw results.csv (GitHub)', type: 'github', path: 'jmeter/execution-results/results.csv' },
+        ],
+      },
+      {
+        category: 'perf',
+        phase: 'Phase 5',
+        name: 'JMeter Test Plan (.jmx) & Performance Report',
+        badge: { text: 'JMX + PDF', cls: 'badge-pdf' },
+        links: [
+          { label: 'Preview Report PDF', type: 'modal-pdf', path: 'jmeter/Performance-Test-Report.pdf', primary: true },
+          { label: 'View .jmx on GitHub', type: 'github', path: 'jmeter/performance-test.jmx' },
+        ],
+      },
+      {
+        category: 'auto',
+        phase: 'Phase 6',
+        name: 'Playwright UI Automation HTML Report (Chromium + Firefox)',
+        badge: { text: 'Interactive HTML', cls: 'badge-html' },
+        links: [
+          { label: 'Open UI Report', type: 'direct', path: 'evidence/reports/ui-automation-report/index.html', primary: true },
+          { label: 'Preview in Modal', type: 'modal-html', path: 'evidence/reports/ui-automation-report/index.html' },
+          { label: 'GitHub Folder', type: 'github', path: 'evidence/reports/ui-automation-report', folder: true },
+        ],
+      },
+      {
+        category: 'auto',
+        phase: 'Phase 6',
+        name: 'Playwright API Automation HTML Report',
+        badge: { text: 'Interactive HTML', cls: 'badge-html' },
+        links: [
+          { label: 'Open API Report', type: 'direct', path: 'evidence/reports/api-automation-report/index.html', primary: true },
+          { label: 'Preview in Modal', type: 'modal-html', path: 'evidence/reports/api-automation-report/index.html' },
+          { label: 'GitHub Folder', type: 'github', path: 'evidence/reports/api-automation-report', folder: true },
+        ],
+      },
+      {
+        category: 'auto',
+        phase: 'Phase 6',
+        name: 'Playwright TypeScript Source (UI, API, Hybrid, POM, Services)',
+        badge: { text: 'TypeScript', cls: 'badge-code' },
+        links: [
+          { label: 'UI Tests', type: 'github', path: 'automation/ui-tests', folder: true },
+          { label: 'API Tests', type: 'github', path: 'automation/api-tests', folder: true },
+          { label: 'Hybrid Tests', type: 'github', path: 'automation/hybrid-tests', folder: true },
+          { label: 'Page Objects', type: 'github', path: 'automation/pages', folder: true },
+          { label: 'API Services', type: 'github', path: 'automation/services', folder: true },
+          { label: 'Config', type: 'github', path: 'automation/playwright.config.ts' },
+        ],
+      },
+      {
+        category: 'submit',
+        phase: 'Phase 7',
+        name: 'Capstone Final Submission Form & README',
+        badge: { text: 'Markdown', cls: 'badge-code' },
+        links: [
+          { label: 'Submission Form (GitHub)', type: 'github', path: 'documentation/Phase-7-Submission-Form.md', primary: true },
+          { label: 'Repository README', type: 'github', path: 'README.md' },
+        ],
+      },
+    ];
+
+    const SCREENSHOTS = [
+      { id: 'TC_REG_001_001', mod: 'REG', title: 'Home Page Loaded', file: 'evidence/screenshots/TC_REG_001_001_home_page.png' },
+      { id: 'TC_REG_001_002', mod: 'REG', title: 'Valid Account Created', file: 'evidence/screenshots/TC_REG_001_002_account_created.png' },
+      { id: 'TC_REG_001_003', mod: 'REG', title: 'Account Deleted', file: 'evidence/screenshots/TC_REG_001_003_account_deleted.png' },
+      { id: 'TC_REG_002_001', mod: 'REG', title: 'Duplicate Email Rejected', file: 'evidence/screenshots/TC_REG_002_001_duplicate_email_error.png' },
+      { id: 'TC_REG_003_001', mod: 'REG', title: 'Signup Empty Name Validation', file: 'evidence/screenshots/TC_REG_003_001_signup_empty_name.png' },
+      { id: 'TC_REG_003_002', mod: 'REG', title: 'Signup Invalid Email Format', file: 'evidence/screenshots/TC_REG_003_002_signup_invalid_email.png' },
+      { id: 'TC_REG_003_003', mod: 'REG', title: 'Signup Missing Mandatory Address', file: 'evidence/screenshots/TC_REG_003_003_signup_missing_address.png' },
+      { id: 'TC_LOGIN_001_001', mod: 'LOGIN', title: 'Valid Login Session', file: 'evidence/screenshots/TC_LOGIN_001_001_valid_login.png' },
+      { id: 'TC_LOGIN_002_001', mod: 'LOGIN', title: 'Invalid Password Error', file: 'evidence/screenshots/TC_LOGIN_002_001_invalid_password.png' },
+      { id: 'TC_LOGIN_002_002', mod: 'LOGIN', title: 'Unregistered Email Error', file: 'evidence/screenshots/TC_LOGIN_002_002_unregistered_email.png' },
+      { id: 'TC_LOGIN_003_001', mod: 'LOGIN', title: 'Blank Login Validation', file: 'evidence/screenshots/TC_LOGIN_003_001_blank_login.png' },
+      { id: 'TC_LOGIN_003_002', mod: 'LOGIN', title: 'Logout Redirect to /login', file: 'evidence/screenshots/TC_LOGIN_003_002_logout_redirect.png' },
+      { id: 'TC_PROD_001_001', mod: 'PROD', title: 'All Products Page', file: 'evidence/screenshots/TC_PROD_001_001_all_products.png' },
+      { id: 'TC_PROD_001_002', mod: 'PROD', title: 'Product Detail Page', file: 'evidence/screenshots/TC_PROD_001_002_product_detail.png' },
+      { id: 'TC_PROD_002_001', mod: 'PROD', title: 'Search Valid Product', file: 'evidence/screenshots/TC_PROD_002_001_search_valid.png' },
+      { id: 'TC_PROD_002_002', mod: 'PROD', title: 'Search Partial Keyword', file: 'evidence/screenshots/TC_PROD_002_002_search_partial.png' },
+      { id: 'TC_PROD_003_001', mod: 'PROD', title: 'Search Non-Existent Product', file: 'evidence/screenshots/TC_PROD_003_001_search_nonexistent.png' },
+      { id: 'TC_PROD_003_002', mod: 'PROD', title: 'Empty Search Graceful Handling', file: 'evidence/screenshots/TC_PROD_003_002_search_empty.png' },
+      { id: 'TC_PROD_004_001', mod: 'PROD', title: 'Category Filter (Women > Dress)', file: 'evidence/screenshots/TC_PROD_004_001_category_filter.png' },
+      { id: 'TC_PROD_004_002', mod: 'PROD', title: 'Brand Filter (Polo)', file: 'evidence/screenshots/TC_PROD_004_002_brand_filter.png' },
+      { id: 'TC_CART_001_001', mod: 'CART', title: 'Single Product in Cart', file: 'evidence/screenshots/TC_CART_001_001_cart_single_item.png' },
+      { id: 'TC_CART_001_002', mod: 'CART', title: 'Two Products in Cart', file: 'evidence/screenshots/TC_CART_001_002_cart_two_items.png' },
+      { id: 'TC_CART_002_001', mod: 'CART', title: 'Boundary Quantity = 4', file: 'evidence/screenshots/TC_CART_002_001_cart_qty_4.png' },
+      { id: 'BUG_001 / TC_CART_002_002', mod: 'CART', bug: true, title: 'Negative Qty (-1) Accepted', file: 'evidence/screenshots/BUG_001_cart_negative_qty.png' },
+      { id: 'TC_CART_003_001', mod: 'CART', title: 'Remove Item / Empty Cart', file: 'evidence/screenshots/TC_CART_003_001_cart_empty.png' },
+      { id: 'TC_CHK_001_001', mod: 'CHK', title: 'Authenticated Order Placed', file: 'evidence/screenshots/TC_CHK_001_001_order_placed.png' },
+      { id: 'TC_CHK_001_002', mod: 'CHK', title: 'Invoice Downloaded', file: 'evidence/screenshots/TC_CHK_001_002_invoice_downloaded.png' },
+      { id: 'TC_CHK_002_001', mod: 'CHK', title: 'Guest Checkout Login Prompt', file: 'evidence/screenshots/TC_CHK_002_001_guest_checkout_modal.png' },
+      { id: 'TC_CHK_003_001', mod: 'CHK', title: 'Blank Payment Fields Blocked', file: 'evidence/screenshots/TC_CHK_003_001_payment_blank_fields.png' },
+      { id: 'BUG_002 / TC_CHK_003_002', mod: 'CHK', bug: true, title: 'Invalid Card/CVC/Month Accepted', file: 'evidence/screenshots/BUG_002_payment_invalid_card.png' },
+    ];
+
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const modalNewTab = document.getElementById('modalNewTab');
+
+    function openPreviewModal(title, url, kind) {
+      modalTitle.textContent = title;
+      modalNewTab.href = url;
+      modalContent.innerHTML = '';
+
+      if (kind === 'image') {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = title;
+        modalContent.appendChild(img);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = title;
+        modalContent.appendChild(iframe);
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closePreviewModal() {
+      modal.classList.remove('open');
+      modalContent.innerHTML = '';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closePreviewModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePreviewModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
+
+    function buildActionElement(item, link) {
+      const cls = `btn btn-sm ${link.primary ? 'btn-primary' : 'btn-secondary'}`;
+
+      if (link.type === 'modal-pdf' || link.type === 'modal-html') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cls;
+        btn.textContent = link.label;
+        btn.addEventListener('click', () => {
+          openPreviewModal(`${item.phase} — ${item.name}`, `./${link.path}`, 'iframe');
+        });
+        return btn;
+      }
+
+      if (link.type === 'scroll') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cls;
+        btn.textContent = link.label;
+        btn.addEventListener('click', () => {
+          document.getElementById(link.target)?.scrollIntoView({ behavior: 'smooth' });
+        });
+        return btn;
+      }
+
+      const a = document.createElement('a');
+      a.className = cls;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = link.label;
+
+      if (link.type === 'direct') {
+        a.href = `./${link.path}`;
+      } else if (link.type === 'office') {
+        a.href = officeViewerUrl(link.path);
+        a.title = 'Opens public GitHub file in Microsoft Office Web Viewer';
+      } else if (link.type === 'github') {
+        a.href = githubUrl(link.path, Boolean(link.folder));
+      }
+      return a;
+    }
+
+    function renderDeliverables(filter = 'all') {
+      const tbody = document.getElementById('deliverablesBody');
+      tbody.innerHTML = '';
+
+      const filtered =
+        filter === 'all' ? DELIVERABLES : DELIVERABLES.filter((d) => d.category === filter);
+
+      for (const item of filtered) {
+        const tr = document.createElement('tr');
+
+        const tdPhase = document.createElement('td');
+        tdPhase.innerHTML = `<strong>${item.phase}</strong>`;
+
+        const tdName = document.createElement('td');
+        tdName.textContent = item.name;
+
+        const tdBadge = document.createElement('td');
+        tdBadge.innerHTML = `<span class="badge ${item.badge.cls}">${item.badge.text}</span>`;
+
+        const tdActions = document.createElement('td');
+        const wrap = document.createElement('div');
+        wrap.className = 'actions-cell';
+        for (const link of item.links) {
+          wrap.appendChild(buildActionElement(item, link));
+        }
+        tdActions.appendChild(wrap);
+
+        tr.append(tdPhase, tdName, tdBadge, tdActions);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+
+      const filtered = SCREENSHOTS.filter((s) => {
+        if (filter === 'all') return true;
+        if (filter === 'bug') return Boolean(s.bug);
+        return s.mod === filter;
+      });
+
+      for (const shot of filtered) {
+        const card = document.createElement('div');
+        card.className = 'shot-card';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'shot-thumb';
+
+        const img = document.createElement('img');
+        img.src = `./${shot.file}`;
+        img.alt = `${shot.id} — ${shot.title}`;
+        img.loading = 'lazy';
+
+        img.addEventListener('error', () => {
+          thumb.innerHTML = `<div class="shot-fallback">Screenshot not found locally.<br><a href="${githubUrl(shot.file)}" target="_blank" rel="noopener noreferrer">Check on GitHub</a></div>`;
+        });
+
+        thumb.addEventListener('click', () => {
+          if (thumb.querySelector('img')) {
+            openPreviewModal(`${shot.id} — ${shot.title}`, `./${shot.file}`, 'image');
+          }
+        });
+
+        thumb.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'shot-body';
+        body.innerHTML = `
+          <div class="shot-id">
+            <span>${shot.id}</span>
+            <span class="badge ${shot.bug ? 'badge-bug' : ''}">${shot.bug ? 'Defect' : shot.mod}</span>
+          </div>
+          <div>${shot.title}</div>
+          <div>
+            <a href="${githubUrl(shot.file)}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        `;
+
+        card.append(thumb, body);
+        grid.appendChild(card);
+      }
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDeliverables(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll('[data-shot-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-shot-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.dataset.shotFilter);
+      });
+    });
+
+    renderDeliverables('all');
+    renderGallery('all');
+  </script>
+</body>
+</html>

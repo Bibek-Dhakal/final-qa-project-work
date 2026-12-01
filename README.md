@@ -4,6 +4,10 @@ A complete, single-repository QA engineering capstone demonstrating **Manual QA*
 **Controlled Performance Testing (JMeter)**, and **UI / API / Hybrid Test Automation (Playwright + TypeScript)** against
 **Automation Exercise** and **ReqRes**.
 
+> **Interactive Browser Portal (Recommended for Reviewers):**  
+> Open **[https://pratishtha021.github.io/final-qa-project/](https://pratishtha021.github.io/final-qa-project/)** (powered by root [`index.html`](index.html)) to view **interactive HTML reports** (Playwright, JMeter, Postman), **PDFs**, **Office Web previews**, and **screenshot evidence** directly in your browser without GitHub raw code view.  
+> **Submission Checklist:** See [Phase-7-Submission-Form.md](documentation/Phase-7-Submission-Form.md).
+
 ---
 
 ## 1. Selected Stack & Applications Under Test
@@ -53,6 +57,9 @@ final-qa-project/
 │   ├── performance-test.jmx
 │   ├── Performance-Test-Report.pdf
 │   └── execution-results/
+│       ├── results.csv
+│       └── html-report/
+│           └── index.html
 ├── automation/
 │   ├── ui-tests/
 │   ├── api-tests/
@@ -68,7 +75,11 @@ final-qa-project/
 │   ├── screenshots/
 │   └── reports/
 │       ├── ui-automation-report/
+│       │   └── index.html
 │       └── api-automation-report/
+│           └── index.html
+├── index.html
+├── .nojekyll
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -76,21 +87,45 @@ final-qa-project/
 
 ---
 
-## 3. Quick Links to Deliverables
+## 3. Quick Links to Deliverables (GitHub Repo + Live Browser Preview)
 
-| Phase       | Deliverable                     | Export Links                                                                                                                                                                                                  |
-|:------------|:--------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Phase 1** | Test Plan (13 Sections)         | [Test-Plan.docx](documentation/test-plan/Test-Plan.docx) · [Test-Plan.pdf](documentation/test-plan/Test-Plan.pdf)                                                                                             |
-| **Phase 2** | Test Scenarios                  | [Test-Scenarios.xlsx](documentation/test-scenarios/Test-Scenarios.xlsx) · [Test-Scenarios.pdf](documentation/test-scenarios/Test-Scenarios.pdf)                                                               |
-| **Phase 2** | Test Cases (30 Cases)           | [Test-Cases.xlsx](documentation/test-cases/Test-Cases.xlsx) · [Test-Cases.pdf](documentation/test-cases/Test-Cases.pdf)                                                                                       |
-| **Phase 2** | Requirement Traceability Matrix | [RTM.xlsx](documentation/rtm/RTM.xlsx) · [RTM.pdf](documentation/rtm/RTM.pdf)                                                                                                                                 |
-| **Phase 3** | Manual Test Execution Report    | [Manual-Test-Execution-Report.xlsx](documentation/execution-reports/Manual-Test-Execution-Report.xlsx) · [Manual-Test-Execution-Report.pdf](documentation/execution-reports/Manual-Test-Execution-Report.pdf) |
-| **Phase 3** | Bug Reports                     | [Bug-Reports.xlsx](documentation/bug-reports/Bug-Reports.xlsx) · [Bug-Reports.pdf](documentation/bug-reports/Bug-Reports.pdf)                                                                                 |
-| **Phase 4** | Postman Collection & Env        | [api-collection.json](postman/api-collection.json) · [postman-environment.json](postman/postman-environment.json)                                                                                             |
-| **Phase 4** | API Scenarios & Report          | [API-Test-Scenarios.pdf](postman/API-Test-Scenarios.pdf) · [API-Test-Report.pdf](postman/API-Test-Report.pdf)                                                                                                 |
-| **Phase 5** | JMeter Plan & Report            | [performance-test.jmx](jmeter/performance-test.jmx) · [Performance-Test-Report.pdf](jmeter/Performance-Test-Report.pdf)                                                                                       |
-| **Phase 6** | UI & API HTML Reports           | [UI Report](evidence/reports/ui-automation-report/index.html) · [API Report](evidence/reports/api-automation-report/index.html)                                                                               |
-| **Phase 7** | Capstone Submission Form        | [Phase-7-Submission-Form.md](documentation/Phase-7-Submission-Form.md)                                                                                                                                        |
+> **Why two link columns?** GitHub renders `.md` and `.pdf` natively, but displays `.html` reports as raw source code and prompts to download `.xlsx`/`.docx` files. Use **GitHub Repo Links** to inspect files/source code in the repository, and **Browser Preview Links** to open interactive HTML dashboards, PDFs, and spreadsheets cleanly in your browser.
+
+| Phase | Deliverable | GitHub Repo Links (Code & Files) | Browser Preview (Outside GitHub Code View) |
+|:---|:---|:---|:---|
+| **Portal** | **All-in-One QA Showcase** | [`index.html`](index.html) | [Open Interactive Deliverables Portal](https://pratishtha021.github.io/final-qa-project/) |
+| **Phase 1** | **Test Plan (13 Sections)** | [Test-Plan.docx](documentation/test-plan/Test-Plan.docx) · [Test-Plan.pdf](documentation/test-plan/Test-Plan.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/test-plan/Test-Plan.pdf) · [DOCX (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Ftest-plan%2FTest-Plan.docx) |
+| **Phase 2** | **Test Scenarios (16 Scenarios)** | [Test-Scenarios.xlsx](documentation/test-scenarios/Test-Scenarios.xlsx) · [Test-Scenarios.pdf](documentation/test-scenarios/Test-Scenarios.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/test-scenarios/Test-Scenarios.pdf) · [Excel (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Ftest-scenarios%2FTest-Scenarios.xlsx) |
+| **Phase 2** | **Test Cases (30 Cases)** | [Test-Cases.xlsx](documentation/test-cases/Test-Cases.xlsx) · [Test-Cases.pdf](documentation/test-cases/Test-Cases.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/test-cases/Test-Cases.pdf) · [Excel (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Ftest-cases%2FTest-Cases.xlsx) |
+| **Phase 2** | **Requirement Traceability Matrix** | [RTM.xlsx](documentation/rtm/RTM.xlsx) · [RTM.pdf](documentation/rtm/RTM.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/rtm/RTM.pdf) · [Excel (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Frtm%2FRTM.xlsx) |
+| **Phase 3** | **Manual Test Execution Report** | [Manual-Test-Execution-Report.xlsx](documentation/execution-reports/Manual-Test-Execution-Report.xlsx) · [Manual-Test-Execution-Report.pdf](documentation/execution-reports/Manual-Test-Execution-Report.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/execution-reports/Manual-Test-Execution-Report.pdf) · [Excel (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Fexecution-reports%2FManual-Test-Execution-Report.xlsx) |
+| **Phase 3** | **Bug Reports (`BUG_001`–`BUG_002`)** | [Bug-Reports.xlsx](documentation/bug-reports/Bug-Reports.xlsx) · [Bug-Reports.pdf](documentation/bug-reports/Bug-Reports.pdf) | [PDF in Browser](https://pratishtha021.github.io/final-qa-project/documentation/bug-reports/Bug-Reports.pdf) · [Excel (Office Viewer)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fpratishtha021%2Ffinal-qa-project%2Fmain%2Fdocumentation%2Fbug-reports%2FBug-Reports.xlsx) |
+| **Phase 3** | **Manual Screenshots & Evidence** | [`evidence/screenshots/`](evidence/screenshots/) | [Screenshot Gallery (Portal)](https://pratishtha021.github.io/final-qa-project/#galleryHeading) |
+| **Phase 4** | **Postman Collection & Env** | [api-collection.json](postman/api-collection.json) · [postman-environment.json](postman/postman-environment.json) | [Raw Collection JSON](https://raw.githubusercontent.com/pratishtha021/final-qa-project/main/postman/api-collection.json) |
+| **Phase 4** | **API Scenarios & Report** | [API-Test-Scenarios.pdf](postman/API-Test-Scenarios.pdf) · [API-Test-Report.pdf](postman/API-Test-Report.pdf) | [Scenarios PDF](https://pratishtha021.github.io/final-qa-project/postman/API-Test-Scenarios.pdf) · [Report PDF](https://pratishtha021.github.io/final-qa-project/postman/API-Test-Report.pdf) |
+| **Phase 4** | **Postman Execution Evidence** | [postman-report-sanitized.html](postman/api-execution-evidence/postman-report-sanitized.html) · [`api-execution-evidence/`](postman/api-execution-evidence/) | [Live Postman HTML Report](https://pratishtha021.github.io/final-qa-project/postman/api-execution-evidence/postman-report-sanitized.html) |
+| **Phase 5** | **JMeter Plan & Perf Report** | [performance-test.jmx](jmeter/performance-test.jmx) · [Performance-Test-Report.pdf](jmeter/Performance-Test-Report.pdf) | [Perf Report PDF](https://pratishtha021.github.io/final-qa-project/jmeter/Performance-Test-Report.pdf) |
+| **Phase 5** | **JMeter Results & Dashboard** | [results.csv](jmeter/execution-results/results.csv) · [html-report/index.html](jmeter/execution-results/html-report/index.html) | [Live JMeter HTML Dashboard](https://pratishtha021.github.io/final-qa-project/jmeter/execution-results/html-report/index.html) |
+| **Phase 6** | **Playwright Automation Code** | [`ui-tests/`](automation/ui-tests/) · [`api-tests/`](automation/api-tests/) · [`hybrid-tests/`](automation/hybrid-tests/) · [`pages/`](automation/pages/) · [`services/`](automation/services/) · [`test-data/`](automation/test-data/) · [playwright.config.ts](automation/playwright.config.ts) | [Browse Full `automation/` Source](https://github.com/pratishtha021/final-qa-project/tree/main/automation) |
+| **Phase 6** | **UI & API HTML Reports** | [UI Report](evidence/reports/ui-automation-report/index.html) · [API Report](evidence/reports/api-automation-report/index.html) | [Live Playwright UI Report](https://pratishtha021.github.io/final-qa-project/evidence/reports/ui-automation-report/index.html) · [Live Playwright API Report](https://pratishtha021.github.io/final-qa-project/evidence/reports/api-automation-report/index.html) |
+| **Phase 7** | **Capstone Submission Form** | [Phase-7-Submission-Form.md](documentation/Phase-7-Submission-Form.md) | [Submission Summary (GitHub)](https://github.com/pratishtha021/final-qa-project/blob/main/documentation/Phase-7-Submission-Form.md) |
+
+### Enabling & Using the Browser Preview Portal
+
+1. **Hosted (GitHub Pages — Zero Setup for Reviewers):**
+   In the GitHub repository (`pratishtha021/final-qa-project`), go to **Settings -> Pages -> Build and deployment**:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` / `/ (root)` -> **Save**
+   Once published (usually ~30 seconds), `https://pratishtha021.github.io/final-qa-project/` serves the interactive [`index.html`](index.html) portal, all interactive HTML reports (Playwright, JMeter, Postman), all PDFs, and all screenshots cleanly in the browser (`.nojekyll` ensures asset folders load without Jekyll interference).
+2. **Local Preview Server (When Reviewing Locally After Cloning):**
+   Run any lightweight static server from the repository root and open `http://localhost:8080`:
+   ```bash
+   # Using Python 3 (built-in on macOS/Linux)
+   python3 -m http.server 8080
+
+   # Or using Node.js
+   npx serve . -l 8080
+   ```
 
 ---
 
@@ -269,5 +304,3 @@ git status
 ```
 
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.
-
-```
