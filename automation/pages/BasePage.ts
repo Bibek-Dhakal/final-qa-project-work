@@ -8,6 +8,8 @@ const BLOCKED_AD_DOMAINS = [
   'adtrafficquality.google',
 ];
 
+const initializedPages = new WeakSet<Page>();
+
 export class BasePage {
   readonly page: Page;
   readonly signupLoginLink: Locator;
@@ -34,6 +36,11 @@ export class BasePage {
    * on automationexercise.com without affecting application functionality.
    */
   async enableAdBlocker(): Promise<void> {
+    if (initializedPages.has(this.page)) {
+      return;
+    }
+    initializedPages.add(this.page);
+
     await this.page.route('**/*', (route) => {
       const url = route.request().url();
       if (BLOCKED_AD_DOMAINS.some((domain) => url.includes(domain))) {
@@ -41,11 +48,15 @@ export class BasePage {
       }
       return route.continue();
     });
+
+    await this.page.addLocatorHandler(this.consentAcceptButton, async () => {
+      await this.consentAcceptButton.click().catch(() => undefined);
+    });
   }
 
   async dismissConsentIfPresent(): Promise<void> {
-    if (await this.consentAcceptButton.isVisible({ timeout: 2000 }).catch(() => false)) {
-      await this.consentAcceptButton.click();
+    if (await this.consentAcceptButton.isVisible().catch(() => false)) {
+      await this.consentAcceptButton.click().catch(() => undefined);
     }
   }
 

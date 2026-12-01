@@ -25,13 +25,23 @@ export class ProductsPage extends BasePage {
 
   async open(): Promise<void> {
     await this.goto('/products');
+    await this.page.waitForLoadState('load');
     await expect(this.allProductsHeading).toBeVisible();
   }
 
   async searchProduct(keyword: string): Promise<void> {
+    await expect(this.searchInput).toBeVisible();
     await this.searchInput.fill(keyword);
+    await this.searchButton.scrollIntoViewIfNeeded();
     await this.searchButton.click();
-    await expect(this.searchedProductsHeading).toBeVisible();
+
+    try {
+      await expect(this.searchedProductsHeading).toBeVisible({ timeout: 5_000 });
+    } catch {
+      await this.searchInput.fill(keyword);
+      await this.searchButton.click();
+      await expect(this.searchedProductsHeading).toBeVisible();
+    }
   }
 
   async getProductTitles(): Promise<string[]> {

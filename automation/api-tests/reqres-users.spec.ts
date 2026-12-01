@@ -86,13 +86,13 @@ test.describe('ReqRes REST API Suite', () => {
     expect(notFoundRes.status()).toBe(404);
     expect(await notFoundRes.json()).toEqual({});
 
-    const missingKeyRes = await client.createUser({ name: 'NoKey', job: 'QA' }, { omitKey: true });
+    // Classic /api/users allows keyless demo requests, whereas /api/collections/* strictly requires x-api-key
+    const missingKeyRes = await client.listCollectionRecords('products', { omitKey: true });
     expect([401, 403]).toContain(missingKeyRes.status());
 
-    const invalidKeyRes = await client.createUser(
-      { name: 'BadKey', job: 'QA' },
-      { overrideKey: 'invalid_key_00000' }
-    );
+    const invalidKeyRes = await client.listCollectionRecords('products', {
+      overrideKey: 'invalid_key_00000',
+    });
     expect([401, 403]).toContain(invalidKeyRes.status());
   });
 });

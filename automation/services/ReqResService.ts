@@ -78,4 +78,13 @@ export class ReqResService {
       data: payload,
     });
   }
+
+  async listCollectionRecords(
+    collection = 'products',
+    options?: { omitKey?: boolean; overrideKey?: string }
+  ): Promise<APIResponse> {
+    return this.request.get(`${this.baseUrl}/api/collections/${collection}/records`, {
+      headers: this.buildHeaders(!options?.omitKey, options?.overrideKey),
+    });
+  }
 }
