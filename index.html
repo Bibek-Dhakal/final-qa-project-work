@@ -628,7 +628,8 @@
     const isLocalServer =
       window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-    document.getElementById('runtimeModeBadge').textContent = isGitHubPages
+    const runtimeModeBadge = document.getElementById('runtimeModeBadge');
+    runtimeModeBadge.textContent = isGitHubPages
       ? 'Live GitHub Pages Mode'
       : isLocalServer
       ? 'Local Web Server Mode'
@@ -866,6 +867,10 @@
     const modalAlert = document.getElementById('modalAlert');
     const modalAlertText = document.getElementById('modalAlertText');
 
+    const rewrittenHtmlCache = new Map();
+    const cleanUrlBlobCache = new Map();
+    let currentModalRawPath = '';
+
     function showModalAlert(message) {
       modalAlertText.textContent = message;
       modalAlert.classList.add('visible');
@@ -881,7 +886,7 @@
     function rewriteRelativeAssetUrls(html, targetUrl) {
       const baseDir = new URL('.', new URL(targetUrl, window.location.href)).href;
       return html.replace(
-        /(<(?:link|script|img|source|a)\b[^>]*?\s(?:href|src)=["'])(?!#|\/|https?:|data:|blob:|mailto:|javascript:)([^"']+)(["'])/gi,
+        /(<(?:link|script|img|source|a)\b[^>]*?\s(?:href|src)\s*=\s*["'])(?!#|\/|https?:|data:|blob:|mailto:|javascript:)([^"']+)(["'])/gi,
         (match, prefix, relPath, suffix) => {
           try {
             return `${prefix}${new URL(relPath, baseDir).href}${suffix}`;
@@ -892,14 +897,16 @@
       );
     }
 
-    function iframeHasBrokenStylesheets(iframe) {
+    function getBrokenStylesheets(iframe) {
       try {
         const doc = iframe.contentDocument;
-        if (!doc) return false;
+        if (!doc) return [];
         const links = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
-        return links.some((link) => !link.sheet);
+        return links
+          .filter((link) => !link.sheet)
+          .map((link) => link.getAttribute('href') || '(unknown stylesheet)');
       } catch {
-        return false;
+        return [];
       }
     }
 
@@ -912,9 +919,63 @@
       }
     }
 
-    function openPreviewModal(title, url, kind) {
+    async function ensureRewrittenReport(relPath) {
+      if (isFileProtocol) return null;
+      if (rewrittenHtmlCache.has(relPath)) {
+        return {
+          html: rewrittenHtmlCache.get(relPath),
+          blobUrl: cleanUrlBlobCache.get(relPath),
+        };
+      }
+
+      const targetUrl = `./${relPath}`;
+      const res = await fetch(targetUrl, { cache: 'no-store' });
+      if (!res.ok) return null;
+
+      const rawHtml = await res.text();
+      const rewrittenHtml = rewriteRelativeAssetUrls(rawHtml, targetUrl);
+      const blobUrl = URL.createObjectURL(new Blob([rewrittenHtml], { type: 'text/html' }));
+
+      rewrittenHtmlCache.set(relPath, rewrittenHtml);
+      cleanUrlBlobCache.set(relPath, blobUrl);
+
+      document.querySelectorAll('a[data-report-path]').forEach((anchor) => {
+        if (anchor.dataset.reportPath === relPath) {
+          anchor.href = blobUrl;
+        }
+      });
+
+      if (currentModalRawPath === relPath) {
+        modalNewTab.href = blobUrl;
+      }
+
+      return { html: rewrittenHtml, blobUrl };
+    }
+
+    async function initCleanUrlWorkaround() {
+      if (isFileProtocol) return;
+
+      const probePath = 'jmeter/execution-results/html-report/index.html';
+      try {
+        const probe = await fetch(`./${probePath}`, { method: 'HEAD', cache: 'no-store' });
+        if (!probe.ok || !probe.url) return;
+
+        const finalPathname = new URL(probe.url).pathname;
+        const strippedIndex = !finalPathname.endsWith('/') && !finalPathname.endsWith('.html');
+        if (!strippedIndex) return;
+
+        runtimeModeBadge.textContent = `${runtimeModeBadge.textContent} (Clean-URL Auto-Fix)`;
+        await ensureRewrittenReport(probePath);
+      } catch {
+        // Ignore network errors during background probe
+      }
+    }
+
+    function openPreviewModal(title, relPath, kind) {
+      const url = `./${relPath}`;
+      currentModalRawPath = relPath;
       modalTitle.textContent = title;
-      modalNewTab.href = url;
+      modalNewTab.href = cleanUrlBlobCache.get(relPath) || url;
       modalContent.innerHTML = '';
       hideModalAlert();
 
@@ -931,7 +992,8 @@
         iframe.addEventListener('load', async () => {
           if (kind !== 'html') return;
 
-          const missingCss = iframeHasBrokenStylesheets(iframe);
+          const brokenCss = getBrokenStylesheets(iframe);
+          const missingCss = brokenCss.length > 0;
           const strippedIndex = iframeLostFolderSlash(iframe);
 
           if ((missingCss || strippedIndex) && !attemptedSrcdocFallback) {
@@ -939,11 +1001,10 @@
 
             if (!isFileProtocol) {
               try {
-                const res = await fetch(url, { cache: 'no-store' });
-                if (res.ok) {
-                  const rawHtml = await res.text();
+                const cached = await ensureRewrittenReport(relPath);
+                if (cached) {
                   iframe.removeAttribute('src');
-                  iframe.srcdoc = rewriteRelativeAssetUrls(rawHtml, url);
+                  iframe.srcdoc = cached.html;
                   return;
                 }
               } catch {
@@ -952,19 +1013,24 @@
             }
 
             showModalAlert(
-              'Some report stylesheets could not load. If using GitHub Pages, ensure .nojekyll is pushed to the repo root; if testing locally, run "python3 -m http.server 8080" or "npx http-server . -p 8080".'
+              `Some report stylesheets could not load (${brokenCss.slice(0, 2).join(', ') || 'relative CSS'}). If using GitHub Pages, ensure .nojekyll is pushed to the public repo root; if testing locally, run "python3 -m http.server 8080" or "npx http-server . -p 8080".`
             );
             return;
           }
 
           if (attemptedSrcdocFallback && missingCss) {
             showModalAlert(
-              'Report stylesheets returned 404. Ensure .nojekyll is committed at the repository root and the report asset folders (e.g., sbadmin2-1.0.7/ and content/) are present.'
+              `Stylesheet 404 detected (${brokenCss.slice(0, 2).join(', ')}). Ensure .nojekyll is pushed at the repository root (if using GitHub Pages) and the report asset folders (sbadmin2-1.0.7/ and content/) are present.`
             );
           }
         });
 
-        iframe.src = url;
+        if (kind === 'html' && rewrittenHtmlCache.has(relPath)) {
+          attemptedSrcdocFallback = true;
+          iframe.srcdoc = rewrittenHtmlCache.get(relPath);
+        } else {
+          iframe.src = url;
+        }
         modalContent.appendChild(iframe);
       }
 
@@ -974,6 +1040,7 @@
     function closePreviewModal() {
       modal.classList.remove('open');
       modalContent.innerHTML = '';
+      currentModalRawPath = '';
       hideModalAlert();
     }
 
@@ -995,7 +1062,7 @@
         btn.textContent = link.label;
         btn.addEventListener('click', () => {
           const modalKind = link.type === 'modal-html' ? 'html' : 'pdf';
-          openPreviewModal(`${item.phase} — ${item.name}`, `./${link.path}`, modalKind);
+          openPreviewModal(`${item.phase} — ${item.name}`, link.path, modalKind);
         });
         return btn;
       }
@@ -1018,7 +1085,8 @@
       a.textContent = link.label;
 
       if (link.type === 'direct') {
-        a.href = `./${link.path}`;
+        a.dataset.reportPath = link.path;
+        a.href = cleanUrlBlobCache.get(link.path) || `./${link.path}`;
       } else if (link.type === 'office') {
         a.href = officeViewerUrl(link.path);
         a.title = 'Opens public GitHub file in Microsoft Office Web Viewer';
@@ -1088,7 +1156,7 @@
 
         thumb.addEventListener('click', () => {
           if (thumb.querySelector('img')) {
-            openPreviewModal(`${shot.id} — ${shot.title}`, `./${shot.file}`, 'image');
+            openPreviewModal(`${shot.id} — ${shot.title}`, shot.file, 'image');
           }
         });
 
@@ -1130,6 +1198,7 @@
 
     renderDeliverables('all');
     renderGallery('all');
+    initCleanUrlWorkaround();
   </script>
 </body>
 </html>
