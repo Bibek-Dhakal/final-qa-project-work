@@ -187,7 +187,7 @@ $(document).ready(function() {
     }, [[0, 0]], 3);
 
     // Create statistics table
-    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 15, 0, 0.0, 272.3333333333333, 186, 1091, 205.0, 599.0000000000002, 1091.0, 1091.0, 1.5728216420257943, 6.169536246985425, 0.3363749410191884], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET List Users Page 2", 15, 0, 0.0, 272.3333333333333, 186, 1091, 205.0, 599.0000000000002, 1091.0, 1091.0, 1.5728216420257943, 6.169536246985425, 0.3363749410191884], "isController": false}]}, function(index, item){
+    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 15, 0, 0.0, 248.20000000000002, 189, 611, 208.0, 484.4000000000001, 611.0, 611.0, 1.5638031693077565, 6.1404726920871555, 0.3344461856234362], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET List Users Page 2", 15, 0, 0.0, 248.20000000000002, 189, 611, 208.0, 484.4000000000001, 611.0, 611.0, 1.5638031693077565, 6.1404726920871555, 0.3344461856234362], "isController": false}]}, function(index, item){
         switch(index){
             // Errors pct
             case 3:

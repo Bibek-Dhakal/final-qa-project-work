@@ -139,7 +139,7 @@ final-qa-project/
 - **Node.js** >= 18.x (recommended 20.x+)
 - **npm** >= 9.x
 - **Postman** (Desktop app or [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation/))
-- **Java (JDK/JRE)** >= 8 (Java 17+ recommended; required by Apache JMeter)
+- **Java (JDK/JRE)** >= 8 (Java 17+ recommended; required by Apache JMeter — install the **full non-headless** package if launching JMeter GUI on Linux)
 - **Apache JMeter** >= 5.6 (tested with `5.6.3` for CLI performance execution)
 
 ### Step 1: Clone & Configure Environment
@@ -207,7 +207,7 @@ java -version; jmeter --version
 
 #### Linux
 
-1. Verify Java 8+ is installed (install OpenJDK via your distro package manager if missing):
+1. Verify Java 8+ is installed (for **JMeter GUI** mode, install the **full non-headless** OpenJDK package — e.g., Fedora: `sudo dnf install -y java-21-openjdk`, Ubuntu/Debian: `sudo apt update && sudo apt install -y openjdk-21-jre`, Arch: `sudo pacman -S jre-openjdk`; `-headless` packages only support JMeter CLI mode):
    ```bash
    java -version
    ```
@@ -285,6 +285,8 @@ ReqRes API key with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
   ```
 
 #### GUI Mode (Open & Inspect/Run `performance-test.jmx` in Apache JMeter GUI)
+
+> **Linux Note:** GUI mode requires a **non-headless** Java package (`java-21-openjdk` on Fedora / `openjdk-21-jre` on Ubuntu/Debian / `jre-openjdk` on Arch) and an active X11/XWayland `DISPLAY` (if `DISPLAY` is unset on a local desktop, prefix with `DISPLAY=:0`). On headless/SSH environments without X11, use CLI mode above.
 
 - **Option A — Open in JMeter GUI with `REQRES_API_KEY` auto-loaded from `.env` (macOS / Linux / Git Bash — single line):**
   ```bash

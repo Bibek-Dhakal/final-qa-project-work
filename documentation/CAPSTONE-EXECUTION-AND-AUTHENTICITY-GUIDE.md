@@ -773,7 +773,7 @@ git checkout main
 
 1. **Install & Verify Java + Apache JMeter (`5.6.3`)** (skip if `jmeter --version` already works):
     * **Linux (Fedora / Ubuntu / Debian / Arch):**
-      1. Verify Java 8+ (Java 17+ recommended; Fedora: `sudo dnf install -y java-21-openjdk`, Ubuntu/Debian: `sudo apt update && sudo apt install -y openjdk-21-jre`):
+      1. Verify Java 8+ (Java 17+ recommended; for **JMeter GUI** mode, install the **full non-headless** package — Fedora: `sudo dnf install -y java-21-openjdk`, Ubuntu/Debian: `sudo apt update && sudo apt install -y openjdk-21-jre`, Arch: `sudo pacman -S jre-openjdk`; `-headless` packages only support JMeter CLI mode):
          ```bash
          java -version
          ```
@@ -801,7 +801,7 @@ git checkout main
       mkdir -p jmeter/execution-results && rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv && jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
       ```
 
-3. *(Optional)* Open `jmeter/performance-test.jmx` in **JMeter GUI** to visually inspect or run the Thread Group, Headers, and Assertions:
+3. *(Optional)* Open `jmeter/performance-test.jmx` in **JMeter GUI** to visually inspect or run the Thread Group, Headers, and Assertions *(on Linux, requires non-headless Java and an active `DISPLAY`; prefix with `DISPLAY=:0` if unset on a local desktop)*:
     * **GUI with `.env` key auto-loaded (macOS / Linux / Git Bash — single line):**
       ```bash
       bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; jmeter -t jmeter/performance-test.jmx -Japi_key="$REQRES_API_KEY" -Jusers=5 -Jrampup=10 -Jloops=3'
