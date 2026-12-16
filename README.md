@@ -116,15 +116,18 @@ final-qa-project/
    In the GitHub repository (`pratishtha021/final-qa-project`), go to **Settings -> Pages -> Build and deployment**:
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` / `/ (root)` -> **Save**
-   Once published (usually ~30 seconds), `https://pratishtha021.github.io/final-qa-project/` serves the interactive [`index.html`](index.html) portal, all interactive HTML reports (Playwright, JMeter, Postman), all PDFs, and all screenshots cleanly in the browser (`.nojekyll` ensures asset folders load without Jekyll interference).
+   Once published (usually ~30 seconds), `https://pratishtha021.github.io/final-qa-project/` serves the interactive [`index.html`](index.html) portal, all interactive HTML reports (Playwright, JMeter, Postman), all PDFs, and all screenshots cleanly in the browser (`.nojekyll` disables Jekyll so JMeter's `sbadmin2-1.0.7/` and `content/` CSS/JS folders load verbatim).
 2. **Local Preview Server (When Reviewing Locally After Cloning):**
-   Run any lightweight static server from the repository root and open `http://localhost:8080`:
-   ```bash
-   # Using Python 3 (built-in on macOS/Linux)
-   python3 -m http.server 8080
+   Run a static server from the repository root and open `http://localhost:8080` *(use `python3 -m http.server` or `npx http-server` rather than `npx serve`, because `serve`'s default clean-URL redirect strips `/index.html` and breaks JMeter dashboard's relative CSS/JS paths)*:
 
-   # Or using Node.js
-   npx serve . -l 8080
+   Using Python 3 (built-in on macOS/Linux):
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+   Or using Node.js (`http-server`):
+   ```bash
+   npx http-server . -p 8080
    ```
 
 ---
@@ -142,9 +145,7 @@ final-qa-project/
 ### Step 1: Clone & Configure Environment
 
 ```bash
-git clone https://github.com/pratishtha021/final-qa-project.git
-cd final-qa-project
-cp .env.example .env
+git clone https://github.com/pratishtha021/final-qa-project.git && cd final-qa-project && cp .env.example .env
 ```
 
 Edit `.env` and add your free ReqRes API key from `https://app.reqres.in/?next=/api-keys`:
@@ -156,80 +157,68 @@ REQRES_API_KEY=your_real_reqres_key
 ### Step 2: Install Automation Dependencies & Browsers
 
 ```bash
-cd automation
-npm install
-npx playwright install
+cd automation && npm install && npx playwright install && cd ..
 ```
 
 ### Step 3: Install Postman CLI (Optional — For CLI API Execution)
 
 Install the official Postman CLI globally (keep `postman/` free of `package.json` / `node_modules`):
 
-```bash
-# Using npm (recommended)
-npm install -g postman-cli
+- Using `npm` (recommended):
+  ```bash
+  npm install -g postman-cli
+  ```
+- Or using `pnpm` (approve build scripts so the native `postman` binary downloads):
+  ```bash
+  pnpm add -g postman-cli && pnpm approve-builds -g
+  ```
+- Verify installation:
+  ```bash
+  postman --version
+  ```
 
-# Or using pnpm (approve build scripts so the native postman binary downloads)
-pnpm add -g postman-cli
-pnpm approve-builds -g
-
-# Verify installation
-postman --version
-```
-
-### Step 4: Install Apache JMeter (For CLI Performance Execution)
+### Step 4: Install Apache JMeter (For CLI & GUI Performance Execution)
 
 Apache JMeter requires Java 8+ (Java 17+ recommended).
 
 #### macOS (Primary Environment — Homebrew)
 
+Install OpenJDK and Apache JMeter:
 ```bash
-# Install OpenJDK and Apache JMeter
 brew install openjdk jmeter
-
-# Verify Java and JMeter CLI
-java -version
-jmeter --version
 ```
-
-*(If Homebrew reports `openjdk` as keg-only, follow the `PATH` export printed by `brew info openjdk` or symlink it so
-`java -version` resolves cleanly. Alternatively, you can download the official `apache-jmeter-5.6.3.tgz` archive
-from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi) and add its `bin/` directory to `PATH`.)*
+Verify Java and JMeter:
+```bash
+java -version && jmeter --version
+```
+*(If Homebrew reports `openjdk` as keg-only, follow the `PATH` export printed by `brew info openjdk` or symlink it so `java -version` resolves cleanly. Alternatively, download `apache-jmeter-5.6.3.tgz` from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi) and add its `bin/` directory to `PATH`.)*
 
 #### Windows (PowerShell)
 
+Install via Scoop (or `choco install jmeter`):
 ```powershell
-# Install via Scoop (or use Chocolatey: choco install jmeter)
 scoop install openjdk jmeter
-
-# Verify installation
-java -version
-jmeter --version
 ```
-
-*(Or download `apache-jmeter-5.6.3.zip` from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi),
-extract it, and add `<JMETER_DIR>\bin` to your System `PATH`.)*
+Verify installation:
+```powershell
+java -version; jmeter --version
+```
+*(Or download `apache-jmeter-5.6.3.zip` from [Apache JMeter Downloads](https://jmeter.apache.org/download_jmeter.cgi), extract it, and add `<JMETER_DIR>\bin` to your System `PATH`.)*
 
 #### Linux
 
-```bash
-# 1. Verify Java 8+ is installed (install OpenJDK via your distro package manager if missing)
-java -version
-
-# 2. Download and extract official Apache JMeter 5.6.3 binary
-mkdir -p ~/tools
-curl -fsSL https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
-tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools
-rm -f /tmp/apache-jmeter-5.6.3.tgz
-
-# 3. Add JMeter to PATH (use ~/.zshrc instead of ~/.bashrc if using Zsh)
-echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc
-echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-
-# 4. Verify installation
-jmeter --version
-```
+1. Verify Java 8+ is installed (install OpenJDK via your distro package manager if missing):
+   ```bash
+   java -version
+   ```
+2. Download and extract official Apache JMeter 5.6.3 binary:
+   ```bash
+   mkdir -p ~/tools && curl -fsSL https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz && tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools && rm -f /tmp/apache-jmeter-5.6.3.tgz
+   ```
+3. Add JMeter to `PATH` (replace `~/.bashrc` with `~/.zshrc` if using Zsh) and verify:
+   ```bash
+   echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc && echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc && jmeter --version
+   ```
 
 ---
 
@@ -237,38 +226,42 @@ jmeter --version
 
 ### Playwright Automation (`cd automation`)
 
+Type-check TypeScript without emitting files:
 ```bash
-# Type-check TypeScript without emitting files
 npm run typecheck
-
-# Run ALL tests (UI across Chromium & Firefox + API + Hybrid)
+```
+Run ALL tests (UI across Chromium & Firefox + API + Hybrid):
+```bash
 npm test
-
-# Run UI E2E tests and export UI HTML report
-npm run test:ui
-npm run export:ui-report
-
-# Run API tests and export API HTML report
-npm run test:api
-npm run export:api-report
-
-# Run Hybrid API + UI tests only
+```
+Run UI E2E tests and export UI HTML report:
+```bash
+npm run test:ui && npm run export:ui-report
+```
+Run API tests and export API HTML report:
+```bash
+npm run test:api && npm run export:api-report
+```
+Run Hybrid API + UI tests only:
+```bash
 npm run test:hybrid
-
-# Open interactive Playwright HTML report
+```
+Open interactive Playwright HTML report:
+```bash
 npm run report
 ```
 
 ### Postman API Collection (From Repository Root)
 
-```bash
-mkdir -p postman/api-execution-evidence
-postman collection run postman/api-collection.json \
-  -e postman/postman-environment.json \
-  --env-var "api_key=YOUR_REQRES_API_KEY" \
-  -r cli,html \
-  --reporter-html-export postman/api-execution-evidence/postman-report.html
-```
+- **Option A — Auto-read `REQRES_API_KEY` from `.env` (macOS / Linux / Git Bash — single line):**
+  ```bash
+  bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; mkdir -p postman/api-execution-evidence && postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=$REQRES_API_KEY" -r cli,html --reporter-html-export postman/api-execution-evidence/postman-report.html'
+  ```
+
+- **Option B — Pass API key inline (Any OS — single line):**
+  ```bash
+  mkdir -p postman/api-execution-evidence && postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=YOUR_REQRES_API_KEY" -r cli,html --reporter-html-export postman/api-execution-evidence/postman-report.html
+  ```
 
 *(The raw `postman/api-execution-evidence/postman-report.html` is gitignored because it contains the live `x-api-key`
 header. The committed `postman/api-execution-evidence/postman-report-sanitized.html` replaces all occurrences of the
@@ -279,18 +272,34 @@ ReqRes API key with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`.)*
 > **Safety Notice:** Always keep virtual users between 5 and 15 and never run stress/spike loads against public
 > endpoints. Ensure `jmeter --version` works first (see Step 4).
 
-```bash
-mkdir -p jmeter/execution-results
-rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
-jmeter -n \
-  -t jmeter/performance-test.jmx \
-  -Japi_key=YOUR_REQRES_API_KEY \
-  -Jusers=5 \
-  -Jrampup=10 \
-  -Jloops=3 \
-  -l jmeter/execution-results/results.csv \
-  -e -o jmeter/execution-results/html-report
-```
+#### CLI Mode (Generates `results.csv` + HTML Dashboard)
+
+- **Option A — Auto-read `REQRES_API_KEY` from `.env` (macOS / Linux / Git Bash — single line):**
+  ```bash
+  bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; mkdir -p jmeter/execution-results && rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv && jmeter -n -t jmeter/performance-test.jmx -Japi_key="$REQRES_API_KEY" -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report'
+  ```
+
+- **Option B — Pass API key inline (Any OS — single line):**
+  ```bash
+  mkdir -p jmeter/execution-results && rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv && jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
+  ```
+
+#### GUI Mode (Open & Inspect/Run `performance-test.jmx` in Apache JMeter GUI)
+
+- **Option A — Open in JMeter GUI with `REQRES_API_KEY` auto-loaded from `.env` (macOS / Linux / Git Bash — single line):**
+  ```bash
+  bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; jmeter -t jmeter/performance-test.jmx -Japi_key="$REQRES_API_KEY" -Jusers=5 -Jrampup=10 -Jloops=3'
+  ```
+
+- **Option B — Open in JMeter GUI with inline API key (Any OS — single line):**
+  ```bash
+  jmeter -t jmeter/performance-test.jmx -Japi_key=YOUR_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3
+  ```
+
+- **Option C — Open `.jmx` in JMeter GUI for inspection only (no `.env` or key needed):**
+  ```bash
+  jmeter -t jmeter/performance-test.jmx
+  ```
 
 ---
 
@@ -299,8 +308,7 @@ jmeter -n \
 Run a quick search before pushing to ensure zero real keys or credentials exist in tracked files:
 
 ```bash
-git grep -i "reqres" -- ':!.env'
-git status
+git grep -i "reqres" -- ':!.env' && git status
 ```
 
 Verify `.env` and `postman/api-execution-evidence/postman-report.html` never appear in `git status`.

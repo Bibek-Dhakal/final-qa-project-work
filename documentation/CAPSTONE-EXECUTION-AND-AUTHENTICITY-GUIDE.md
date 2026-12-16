@@ -43,7 +43,7 @@ pulled onto `public`.**
 | **`documentation/rtm/RTM.xlsx` & `RTM.pdf`**                    | Phase 2 (Commit 3) — initially shows `Pending` | **Phase 3 (Commit 4)**                            | After filling all 30 cases in `report-data.json`, running `npm run generate:docs` automatically updates `Execution Status` (`Pass`/`Fail`/`Blocked`) and `Bug ID(s)` in `RTM.xlsx`. **Re-export `RTM.pdf` in LibreOffice Calc and push both in Commit 4.** |
 | **`documentation/test-plan/Test-Plan.docx` & `.pdf`**           | Phase 1 (Commit 2)                             | Only if `candidate` or tool versions change later | If you edit `candidate` in `report-data.json` after Commit 2, re-run `npm run generate:docs`, re-export `Test-Plan.pdf`, and update `public` using **Part D**.                                                                                             |
 | **`documentation/test-scenarios/Test-Scenarios.xlsx` & `.pdf`** | Phase 2 (Commit 3)                             | Only if scenarios are refined later               | If `Test-Scenarios.md` changes after Commit 3, re-run `npm run generate:docs`, re-export `Test-Scenarios.pdf`, and update `public` using **Part D**.                                                                                                       |
-| **`README.md` & `index.html`**                                  | Pre-authored on `main`                         | **Phase 7 (Commit 8)**                            | Verify all deliverable links once every report/evidence folder is finalized; pushed to `public` (alongside `.nojekyll` and `Phase-7-Submission-Form.md`) in Commit 8.                                                                                        |
+| **`README.md`, `index.html`, `.nojekyll`**                      | Pre-authored on `main`                         | **Phase 7 (Commit 8)**                            | Verify all deliverable links once every report/evidence folder is finalized; pushed to `public` (alongside `.nojekyll` and `Phase-7-Submission-Form.md`) in Commit 8 so GitHub Pages serves JMeter & Playwright CSS/JS assets cleanly.                      |
 
 > **Important Note on `npm run generate:docs`:** Running `cd scripts && npm run generate:docs && cd ..` regenerates
 > **all** `.docx` and `.xlsx` files from `main`. Follow the exact `git add` and `git checkout main -- ...` paths in each
@@ -654,8 +654,7 @@ git checkout main
       ```
     * **Option 2 (`pnpm` — requires approving the binary download script in pnpm v10+):**
       ```bash
-      pnpm add -g postman-cli
-      pnpm approve-builds -g
+      pnpm add -g postman-cli && pnpm approve-builds -g
       ```
     * **Option 3 (Official shell installer without Node.js — macOS / Linux / WSL):**
       ```bash
@@ -666,16 +665,16 @@ git checkout main
       postman --version
       ```
 
-2. Run the exported v2.1 collection locally with Postman CLI from the repository root (pass your real `REQRES_API_KEY`
-   inline via `--env-var` so it is never saved into `postman/postman-environment.json`):
+2. Run the exported v2.1 collection locally with Postman CLI from the repository root (`REQRES_API_KEY` is never saved into `postman/postman-environment.json`):
 
-```bash
-mkdir -p postman/api-execution-evidence
-```
-
-```bash
-postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=YOUR_REAL_REQRES_API_KEY" -r cli,json,html --reporter-json-export scripts/postman-results.json --reporter-html-export postman/api-execution-evidence/postman-report.html
-```
+    * **Auto-read `REQRES_API_KEY` from `.env` (macOS / Linux / Git Bash — single line):**
+      ```bash
+      bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; mkdir -p postman/api-execution-evidence && postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=$REQRES_API_KEY" -r cli,json,html --reporter-json-export scripts/postman-results.json --reporter-html-export postman/api-execution-evidence/postman-report.html'
+      ```
+    * **Or pass `REQRES_API_KEY` inline (Any OS — single line):**
+      ```bash
+      mkdir -p postman/api-execution-evidence && postman collection run postman/api-collection.json -e postman/postman-environment.json --env-var "api_key=YOUR_REAL_REQRES_API_KEY" -r cli,json,html --reporter-json-export scripts/postman-results.json --reporter-html-export postman/api-execution-evidence/postman-report.html
+      ```
 
 *(Note: `scripts/generate-docs.mjs` automatically parses both the default Postman CLI JSON structure and
 `--reporter-json-structure newman`.)*
@@ -684,8 +683,7 @@ postman collection run postman/api-collection.json -e postman/postman-environmen
    `scripts/postman-results.json` and `postman/api-execution-evidence/postman-report.html` are both **gitignored**
    because raw Postman reports contain unmasked `x-api-key` headers. Run the sanitizer script from `scripts/` to
    generate the safe, committable `postman/api-execution-evidence/postman-report-sanitized.html` (which replaces all
-   real
-   ReqRes API key occurrences with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`):
+   real ReqRes API key occurrences with `{{REQRES_API_KEY__REDACTED_FOR_PUBLIC_SECURITY}}`):
 
 ```bash
 cd scripts && npm run sanitize:postman && cd ..
@@ -775,47 +773,43 @@ git checkout main
 
 1. **Install & Verify Java + Apache JMeter (`5.6.3`)** (skip if `jmeter --version` already works):
     * **Linux (Fedora / Ubuntu / Debian / Arch):**
-      ```bash
-      # 1. Verify Java 8+ (Java 17+ recommended). If missing:
-      #    Fedora: sudo dnf install -y java-21-openjdk
-      #    Ubuntu/Debian: sudo apt update && sudo apt install -y openjdk-21-jre
-      java -version
-
-      # 2. Download and extract official Apache JMeter 5.6.3 binary
-      mkdir -p ~/tools
-      curl -fSL --progress-bar https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz
-      tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools
-      rm -f /tmp/apache-jmeter-5.6.3.tgz
-
-      # 3. Add JMeter to PATH (use ~/.zshrc instead of ~/.bashrc if using Zsh)
-      echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc
-      echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc
-      source ~/.bashrc
-
-      # 4. Verify installation
-      jmeter --version
-      ```
-      *(Fallback mirror if `dlcdn.apache.org` fails:
-      `https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz`. Alternatively, invoke
-      `~/tools/apache-jmeter-5.6.3/bin/jmeter` directly without editing `PATH`.)*
+      1. Verify Java 8+ (Java 17+ recommended; Fedora: `sudo dnf install -y java-21-openjdk`, Ubuntu/Debian: `sudo apt update && sudo apt install -y openjdk-21-jre`):
+         ```bash
+         java -version
+         ```
+      2. Download and extract official Apache JMeter 5.6.3 binary *(fallback mirror if `dlcdn.apache.org` fails: `https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz`)*:
+         ```bash
+         mkdir -p ~/tools && curl -fSL --progress-bar https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz -o /tmp/apache-jmeter-5.6.3.tgz && tar -xzf /tmp/apache-jmeter-5.6.3.tgz -C ~/tools && rm -f /tmp/apache-jmeter-5.6.3.tgz
+         ```
+      3. Add JMeter to `PATH` (use `~/.zshrc` instead of `~/.bashrc` if using Zsh) and verify:
+         ```bash
+         echo 'export JMETER_HOME="$HOME/tools/apache-jmeter-5.6.3"' >> ~/.bashrc && echo 'export PATH="$JMETER_HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc && jmeter --version
+         ```
     * **macOS (Homebrew):**
       ```bash
-      brew install jmeter
-      jmeter --version
+      brew install jmeter && jmeter --version
       ```
 
-2. Clean any previous JMeter output before running:
+2. Run JMeter CLI from repo root (`-Japi_key` is passed at runtime and never saved inside `.jmx`):
 
-```bash
-mkdir -p jmeter/execution-results
-rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv
-```
+    * **Auto-read `REQRES_API_KEY` from `.env` (macOS / Linux / Git Bash — single line):**
+      ```bash
+      bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; mkdir -p jmeter/execution-results && rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv && jmeter -n -t jmeter/performance-test.jmx -Japi_key="$REQRES_API_KEY" -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report'
+      ```
+    * **Or pass `REQRES_API_KEY` inline (Any OS — single line):**
+      ```bash
+      mkdir -p jmeter/execution-results && rm -rf jmeter/execution-results/html-report jmeter/execution-results/results.csv && jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
+      ```
 
-3. Run JMeter CLI from repo root (replace `YOUR_REAL_REQRES_API_KEY` with your actual key; never save it inside `.jmx`):
-
-```bash
-jmeter -n -t jmeter/performance-test.jmx -Japi_key=YOUR_REAL_REQRES_API_KEY -Jusers=5 -Jrampup=10 -Jloops=3 -l jmeter/execution-results/results.csv -e -o jmeter/execution-results/html-report
-```
+3. *(Optional)* Open `jmeter/performance-test.jmx` in **JMeter GUI** to visually inspect or run the Thread Group, Headers, and Assertions:
+    * **GUI with `.env` key auto-loaded (macOS / Linux / Git Bash — single line):**
+      ```bash
+      bash -c 'set -a && [ -f .env ] && . ./.env && set +a; if [ -z "$REQRES_API_KEY" ] || [[ "$REQRES_API_KEY" == your_reqres* ]]; then echo "Error: Set REQRES_API_KEY in .env first."; exit 1; fi; jmeter -t jmeter/performance-test.jmx -Japi_key="$REQRES_API_KEY" -Jusers=5 -Jrampup=10 -Jloops=3'
+      ```
+    * **GUI for inspection only (no `.env` needed — single line):**
+      ```bash
+      jmeter -t jmeter/performance-test.jmx
+      ```
 
 4. Regenerate `jmeter/Performance-Test-Report.docx` (auto-reads `statistics.json` and `results.csv`):
 
@@ -883,64 +877,10 @@ git checkout main
 
 ### Commit 7 — Phase 6: Playwright TypeScript Automation & Split Reports *(Automated UI, API & Hybrid)*
 
-Enter the `automation/` folder:
+Enter `automation/`, install dependencies & browsers, run typecheck + UI + API + Hybrid suites, export split reports, and return to root:
 
 ```bash
-cd automation
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Install Playwright browsers:
-
-```bash
-npx playwright install
-```
-
-Verify TypeScript types:
-
-```bash
-npm run typecheck
-```
-
-Run UI tests (Chromium & Firefox):
-
-```bash
-npm run test:ui
-```
-
-Export UI HTML report:
-
-```bash
-npm run export:ui-report
-```
-
-Run API tests:
-
-```bash
-npm run test:api
-```
-
-Export API HTML report:
-
-```bash
-npm run export:api-report
-```
-
-Run Hybrid API + UI tests:
-
-```bash
-npm run test:hybrid
-```
-
-Return to repo root:
-
-```bash
-cd ..
+cd automation && npm install && npx playwright install && npm run typecheck && npm run test:ui && npm run export:ui-report && npm run test:api && npm run export:api-report && npm run test:hybrid && cd ..
 ```
 
 Open `evidence/reports/ui-automation-report/index.html` and `evidence/reports/api-automation-report/index.html` in your
@@ -1002,10 +942,10 @@ git checkout main
 
 ---
 
-### Commit 8 — Phase 7: Finalize README, Browser Portal (`index.html`), Submission Form & Commit
+### Commit 8 — Phase 7: Finalize README, Browser Portal (`index.html`), `.nojekyll`, Submission Form & Commit
 
 1. Update `documentation/Phase-7-Submission-Form.md` with Submission Date.
-2. Review `README.md` and `index.html` (test `index.html` locally via `python3 -m http.server 8080` or `npx serve . -l 8080` and verify all links in Section 3).
+2. Review `README.md`, `index.html`, and `.nojekyll` (test `index.html` locally via `python3 -m http.server 8080` or `npx http-server . -p 8080` — avoid `npx serve` because its clean-URL redirect strips `/index.html` and breaks JMeter dashboard's relative `sbadmin2-1.0.7/` CSS/JS paths — and verify every link and JMeter/Playwright/Postman report renders with full styles).
 
 On `main` — stage Phase 7 files:
 
@@ -1031,7 +971,7 @@ On `public` — switch to `public`:
 git checkout public
 ```
 
-On `public` — pull clean Phase 7 deliverables from `main`:
+On `public` — pull clean Phase 7 deliverables from `main` (including `.nojekyll` so GitHub Pages skips Jekyll and serves JMeter/Playwright CSS & JS assets cleanly):
 
 ```bash
 git checkout main -- README.md index.html .nojekyll documentation/Phase-7-Submission-Form.md
@@ -1059,7 +999,7 @@ git push public public:main
    - Go to **Settings -> Pages -> Build and deployment**
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` -> `/ (root)` -> **Save**
-   - Verify `https://pratishtha021.github.io/final-qa-project/` loads cleanly with all HTML reports, PDFs, Office previews, and screenshots.
+   - Verify `https://pratishtha021.github.io/final-qa-project/` loads cleanly with all HTML reports (including styled JMeter dashboard), PDFs, Office previews, and screenshots.
 
 Return to `main`:
 
@@ -1139,7 +1079,7 @@ git checkout main
 
 ### 1. Mandatory Pre-Push Audit on `public` (Run Before Pushing)
 
-Confirm ZERO `scripts/`, cheat sheets, `.env`, or intermediate `.md` drafts exist on `public`:
+Confirm ZERO `scripts/`, cheat sheets, `.env`, or intermediate `.md` drafts exist on `public` (and confirm `.nojekyll` IS present):
 
 ```bash
 git ls-tree -r --name-only public
@@ -1199,7 +1139,7 @@ git checkout main
 Double-check on GitHub in your browser:
 
 * ONLY `main` exists on `final-qa-project` (`origin` / `final-qa-project-work` keeps your full `main` workbench).
-* GitHub Pages (`https://pratishtha021.github.io/final-qa-project/`) renders `index.html`, Playwright HTML reports, JMeter dashboard, Postman report, and PDFs cleanly.
+* GitHub Pages (`https://pratishtha021.github.io/final-qa-project/`) renders `index.html`, Playwright HTML reports, JMeter dashboard (with full CSS/charts), Postman report, and PDFs cleanly.
 * For **Case 2**, Settings -> Collaborators on `final-qa-project` shows **0 collaborators**, and every commit avatar
   belongs cleanly to your cousin.
 
@@ -1212,49 +1152,13 @@ Clone the public repository into a spotless defense folder (replace `<public-own
 `pratishtha021` in Case 2):
 
 ```bash
-git clone https://github.com/<public-owner>/final-qa-project.git ~/capstone-defense-demo
+git clone https://github.com/<public-owner>/final-qa-project.git ~/capstone-defense-demo && cd ~/capstone-defense-demo && cp .env.example .env
 ```
 
-Enter the clean defense folder:
+Paste your real `REQRES_API_KEY` into `~/capstone-defense-demo/.env`, then install & run Hybrid tests in one command:
 
 ```bash
-cd ~/capstone-defense-demo
-```
-
-Create local `.env` (then paste your real `REQRES_API_KEY` into `.env`):
-
-```bash
-cp .env.example .env
-```
-
-Enter `automation/`:
-
-```bash
-cd automation
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Install Playwright browsers:
-
-```bash
-npx playwright install
-```
-
-Verify TypeScript compiles cleanly:
-
-```bash
-npm run typecheck
-```
-
-Run Hybrid tests in the clean clone:
-
-```bash
-npm run test:hybrid
+cd ~/capstone-defense-demo/automation && npm install && npx playwright install && npm run typecheck && npm run test:hybrid
 ```
 
 If `~/capstone-defense-demo` runs cleanly out of the box, your GitHub submission is 100% verified—and you can open

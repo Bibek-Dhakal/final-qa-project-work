@@ -612,7 +612,7 @@
       : isLocalServer
       ? 'Local Web Server Mode'
       : isFileProtocol
-      ? 'Local File Mode (use http server for best HTML report view)'
+      ? 'Local File Mode (run python3 -m http.server 8080 or npx http-server . -p 8080)'
       : 'Web Hosted Mode';
 
     function githubUrl(relPath, isFolder = false) {
