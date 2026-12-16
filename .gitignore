@@ -31,6 +31,10 @@ postman/api-execution-evidence/postman-report.html
 
 # Build & Runtime Outputs
 dist
+!jmeter/execution-results/html-report/sbadmin2-1.0.7/dist/
+!jmeter/execution-results/html-report/sbadmin2-1.0.7/dist/**
+!jmeter/execution-results/html-report/sbadmin2-1.0.7/bower_components/**/dist/
+!jmeter/execution-results/html-report/sbadmin2-1.0.7/bower_components/**/dist/**
 automation_profile
 automation/playwright-report
 automation/test-results
