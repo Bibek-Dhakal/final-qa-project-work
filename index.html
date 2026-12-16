@@ -428,8 +428,25 @@
       white-space: nowrap;
     }
 
+    .modal-alert {
+      display: none;
+      padding: 10px 16px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 1px solid #fde68a;
+      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-alert.visible {
+      display: flex;
+    }
+
     .modal-content {
       flex: 1;
+      min-height: 0;
       background: #0f172a;
       display: flex;
       align-items: center;
@@ -584,6 +601,10 @@
           </a>
           <button id="modalClose" class="btn btn-outline-light btn-sm" type="button">Close</button>
         </div>
+      </div>
+      <div id="modalAlert" class="modal-alert" role="status">
+        <span id="modalAlertText"></span>
+        <button id="modalAlertClose" class="btn btn-secondary btn-sm" type="button">Dismiss</button>
       </div>
       <div id="modalContent" class="modal-content"></div>
     </div>
@@ -842,11 +863,60 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalContent = document.getElementById('modalContent');
     const modalNewTab = document.getElementById('modalNewTab');
+    const modalAlert = document.getElementById('modalAlert');
+    const modalAlertText = document.getElementById('modalAlertText');
+
+    function showModalAlert(message) {
+      modalAlertText.textContent = message;
+      modalAlert.classList.add('visible');
+    }
+
+    function hideModalAlert() {
+      modalAlert.classList.remove('visible');
+      modalAlertText.textContent = '';
+    }
+
+    document.getElementById('modalAlertClose').addEventListener('click', hideModalAlert);
+
+    function rewriteRelativeAssetUrls(html, targetUrl) {
+      const baseDir = new URL('.', new URL(targetUrl, window.location.href)).href;
+      return html.replace(
+        /(<(?:link|script|img|source|a)\b[^>]*?\s(?:href|src)=["'])(?!#|\/|https?:|data:|blob:|mailto:|javascript:)([^"']+)(["'])/gi,
+        (match, prefix, relPath, suffix) => {
+          try {
+            return `${prefix}${new URL(relPath, baseDir).href}${suffix}`;
+          } catch {
+            return match;
+          }
+        }
+      );
+    }
+
+    function iframeHasBrokenStylesheets(iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return false;
+        const links = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
+        return links.some((link) => !link.sheet);
+      } catch {
+        return false;
+      }
+    }
+
+    function iframeLostFolderSlash(iframe) {
+      try {
+        const pathname = iframe.contentWindow?.location?.pathname || '';
+        return Boolean(pathname && !pathname.endsWith('/') && !pathname.endsWith('.html'));
+      } catch {
+        return false;
+      }
+    }
 
     function openPreviewModal(title, url, kind) {
       modalTitle.textContent = title;
       modalNewTab.href = url;
       modalContent.innerHTML = '';
+      hideModalAlert();
 
       if (kind === 'image') {
         const img = document.createElement('img');
@@ -855,8 +925,46 @@
         modalContent.appendChild(img);
       } else {
         const iframe = document.createElement('iframe');
-        iframe.src = url;
         iframe.title = title;
+
+        let attemptedSrcdocFallback = false;
+        iframe.addEventListener('load', async () => {
+          if (kind !== 'html') return;
+
+          const missingCss = iframeHasBrokenStylesheets(iframe);
+          const strippedIndex = iframeLostFolderSlash(iframe);
+
+          if ((missingCss || strippedIndex) && !attemptedSrcdocFallback) {
+            attemptedSrcdocFallback = true;
+
+            if (!isFileProtocol) {
+              try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) {
+                  const rawHtml = await res.text();
+                  iframe.removeAttribute('src');
+                  iframe.srcdoc = rewriteRelativeAssetUrls(rawHtml, url);
+                  return;
+                }
+              } catch {
+                // Fall through to alert below if fetch fails
+              }
+            }
+
+            showModalAlert(
+              'Some report stylesheets could not load. If using GitHub Pages, ensure .nojekyll is pushed to the repo root; if testing locally, run "python3 -m http.server 8080" or "npx http-server . -p 8080".'
+            );
+            return;
+          }
+
+          if (attemptedSrcdocFallback && missingCss) {
+            showModalAlert(
+              'Report stylesheets returned 404. Ensure .nojekyll is committed at the repository root and the report asset folders (e.g., sbadmin2-1.0.7/ and content/) are present.'
+            );
+          }
+        });
+
+        iframe.src = url;
         modalContent.appendChild(iframe);
       }
 
@@ -866,6 +974,7 @@
     function closePreviewModal() {
       modal.classList.remove('open');
       modalContent.innerHTML = '';
+      hideModalAlert();
     }
 
     document.getElementById('modalClose').addEventListener('click', closePreviewModal);
@@ -885,7 +994,8 @@
         btn.className = cls;
         btn.textContent = link.label;
         btn.addEventListener('click', () => {
-          openPreviewModal(`${item.phase} — ${item.name}`, `./${link.path}`, 'iframe');
+          const modalKind = link.type === 'modal-html' ? 'html' : 'pdf';
+          openPreviewModal(`${item.phase} — ${item.name}`, `./${link.path}`, modalKind);
         });
         return btn;
       }
